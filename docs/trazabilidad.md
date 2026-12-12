@@ -4,6 +4,8 @@ La columna de subfases conserva los responsables y apoyos del catálogo del plan
 
 La base de 1.3 aporta evidencia transversal de arquitectura y calidad para RF-05, RF-07 y RF-18. La prueba HTTP de salud se limita a la disponibilidad de la aplicación y no cambia el estado funcional de esos requisitos. [Arquitectura y límites](arquitectura.md)
 
+La [ficha de 2.1](contenido.md) registra el contenido confirmado, el borrador editorial y las condiciones de publicación. Las aprobaciones de los novios y las pruebas funcionales se registrarán cuando exista evidencia. Las subfases de la matriz se mantienen según el plan v1.0.
+
 | RF | Subfases dueñas o de apoyo | Verificación prevista | Evidencia esperada |
 | --- | --- | --- | --- |
 | RF-01 | 2.1, 4.1 | Revisar la ficha y comprobar que la portada muestra los dos nombres con la grafía aprobada. | Ficha editorial y resultado E2E de portada. |
