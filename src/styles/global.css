@@ -1,1 +1,13 @@
 @import "tailwindcss";
+@import './fonts.css';
+@import './tokens.css';
+@import './ui.css';
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    line-height: var(--leading-body);
+    color: var(--color-ink);
+    background: var(--color-canvas);
+  }
+}

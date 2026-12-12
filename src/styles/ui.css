@@ -1,0 +1,98 @@
+@layer components {
+  .ui-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-block-size: var(--control-height);
+    max-inline-size: 100%;
+    padding: var(--space-2) var(--space-4);
+    border: var(--border-hairline) solid var(--color-ink);
+    border-radius: var(--radius-control);
+    color: var(--color-canvas);
+    background: var(--color-ink);
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color var(--motion-control) var(--ease-out);
+  }
+
+  .ui-button[data-variant='secondary'] {
+    color: var(--color-ink);
+    background: var(--color-canvas);
+  }
+
+  .ui-button[data-variant='secondary']:hover:not(:disabled) {
+    background: var(--color-paper);
+  }
+
+  .ui-button:hover:not(:disabled) {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .ui-button:focus-visible,
+  .ui-field__input:focus-visible {
+    outline: var(--focus-width) solid var(--color-ink);
+    outline-offset: var(--focus-offset);
+  }
+
+  .ui-button:disabled,
+  .ui-field__input:disabled {
+    color: var(--color-ink);
+    background: var(--color-paper);
+    border-style: dashed;
+    cursor: not-allowed;
+  }
+
+  .ui-field {
+    display: grid;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+
+  .ui-field__label {
+    font-weight: 500;
+  }
+
+  .ui-field__input {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--control-height);
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-hairline) solid var(--color-ink);
+    border-radius: var(--radius-control);
+    color: var(--color-ink);
+    background: var(--color-canvas);
+    font-size: var(--text-body);
+  }
+
+  .ui-field__input[aria-invalid='true'] {
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+  }
+
+  .ui-field__help,
+  .ui-field__error {
+    font-size: var(--text-small);
+  }
+
+  .ui-field__error {
+    font-weight: 600;
+  }
+
+  .ui-message {
+    background: var(--color-paper);
+    border-inline-start: var(--focus-width) solid var(--color-gold);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .ui-message[data-tone='error'] {
+    border-inline-start-color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  .ui-separator {
+    border: 0;
+    border-block-start: var(--border-hairline) solid var(--color-gold);
+  }
+}
