@@ -1,0 +1,50 @@
+{
+  "name": "boda-portillo-espa-a",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x",
+    "npm": "11.x"
+  },
+  "packageManager": "npm@11.17.0",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/netlify": "8.2.15",
+    "@astrojs/react": "7.1.10",
+    "@fontsource-variable/bodoni-moda": "5.3.1",
+    "@fontsource-variable/jost": "5.3.1",
+    "@gsap/react": "2.1.2",
+    "@hookform/resolvers": "7.0.15",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.5.1",
+    "gsap": "3.15.1",
+    "lucide-react": "1.91.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.93.0",
+    "tailwindcss": "4.3.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.17.0",
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "supabase": "3.6.0",
+    "svgo": "4.1.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
