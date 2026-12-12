@@ -1,1 +1,29 @@
 # boda-portillo-espa-a
+
+Invitación digital para Mario Portillo y Dorita España. La subfase 1.1 prepara el entorno local y una página de verificación técnica de Astro, React y Tailwind.
+
+## Instalación local
+
+Usa Node.js 24.19.0, fijado en `.nvmrc`, y npm 11.17.0. En Windows con nvm-windows, selecciona Node con `nvm use 24.19.0` después de instalar esa versión mediante nvm.
+
+```bash
+npm ci
+npm exec -- playwright install chromium
+npm run dev
+```
+
+Abre [la página de verificación](http://127.0.0.1:4321/) y pulsa **Comprobar React**. La página funciona sin archivo `.env`, cuentas externas ni Docker. `.env.example` documenta las variables previstas para las futuras integraciones.
+
+## Comandos de verificación
+
+| Comando | Propósito |
+| --- | --- |
+| `npm run check` | Verificar tipos de Astro, React y pruebas en modo estricto. |
+| `npm run build` | Generar los artefactos locales de Netlify. |
+| `npm test` | Verificar con Vitest que GSAP incluye los plugins seleccionados. |
+| `npm run test:e2e` | Arrancar Astro en el puerto 4321 y verificar HTML, Tailwind, hidratación y reglas axe en Chromium. Ejecutar con ese puerto libre. |
+| `npm audit` | Revisar los avisos del árbol completo de dependencias. |
+| `npm audit --omit=dev` | Revisar los avisos de dependencias de ejecución. |
+| `npm exec -- supabase --version` | Verificar el binario local de Supabase. |
+
+Consulta [el diagnóstico de la subfase 1.1](docs/diagnostico-stack.md) para ver versiones, compatibilidad y resultados.
