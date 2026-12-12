@@ -1,0 +1,171 @@
+---
+import Button from '../components/ui/Button';
+import Message from '../components/ui/Message';
+import Separator from '../components/ui/Separator.astro';
+import TextField from '../components/ui/TextField';
+import '../styles/global.css';
+
+const palette = [
+  { label: 'Lienzo', token: 'canvas' },
+  { label: 'Papel', token: 'paper' },
+  { label: 'Champán', token: 'champagne' },
+  { label: 'Oro', token: 'gold' },
+  { label: 'Tinta', token: 'ink' },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Champagne Luxury · Catálogo local</title>
+  </head>
+  <body>
+    <main class="catalog">
+      <header class="intro">
+        <div class="intro__copy">
+          <p class="eyebrow">Catálogo local · Mario &amp; Dorita</p>
+          <h1>Champagne Luxury</h1>
+          <p class="intro__sample">Bodoni Moda <em>y Jost</em></p>
+          <p>Muestra de tipografía, papelería y controles.</p>
+        </div>
+        <div class="paper" aria-hidden="true">
+          <img class="paper__branch" src="/illustrations/filigrana.svg" alt="" width="120" height="190" />
+          <img class="paper__seal" src="/illustrations/sello.svg" alt="" width="88" height="88" />
+        </div>
+      </header>
+
+      <Separator />
+
+      <section aria-labelledby="palette-title">
+        <h2 id="palette-title">Paleta</h2>
+        <ul class="palette" role="list">
+          {palette.map(({ label, token }) => (
+            <li>
+              <span class="palette__sample" style={`--sample: var(--color-${token});`} aria-hidden="true"></span>
+              <span>{label}</span>
+              <span class="sample-code">--color-{token}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Separator />
+
+      <section aria-labelledby="controls-title">
+        <h2 id="controls-title">Controles y mensajes</h2>
+        <div class="controls">
+          <div class="catalog-panel">
+            <h3>Acciones</h3>
+            <div class="buttons">
+              <Button>Acción principal</Button>
+              <Button variant="secondary">Acción secundaria</Button>
+              <Button variant="secondary" disabled>Acción no disponible</Button>
+            </div>
+            <Message>Ejemplo de mensaje de estado.</Message>
+            <Message tone="error">Error de ejemplo. Revisa el campo indicado.</Message>
+          </div>
+          <div class="catalog-panel">
+            <h3>Campos</h3>
+            <TextField id="group" label="Nombre del grupo" help="Nombre de demostración." />
+            <TextField id="passes" label="Cantidad de pases" inputMode="numeric" defaultValue="0" error="Ingresa al menos un pase." />
+            <TextField id="locked" label="Campo no disponible" defaultValue="Valor deshabilitado" disabled />
+          </div>
+        </div>
+      </section>
+
+      <Separator />
+
+      <section aria-labelledby="art-title">
+        <h2 id="art-title">Papelería digital</h2>
+        <div class="artwork">
+          <figure>
+            <img src="/illustrations/monograma.svg" alt="Monograma M y D" width="88" height="88" />
+            <figcaption>Monograma</figcaption>
+          </figure>
+          <figure>
+            <img src="/illustrations/sello.svg" alt="Sello de tinta con el monograma M y D" width="88" height="88" />
+            <figcaption>Sello</figcaption>
+          </figure>
+          <figure>
+            <img src="/illustrations/filigrana.svg" alt="" width="120" height="190" />
+            <figcaption>Filigrana</figcaption>
+          </figure>
+          <figure>
+            <img src="/illustrations/diamante.svg" alt="" width="20" height="20" />
+            <figcaption>Diamante</figcaption>
+          </figure>
+        </div>
+        <img
+          class="og"
+          src="/og/mario-y-dorita.png"
+          alt="Gráfica de enlace con monograma, Mario y Dorita y la fecha de la boda"
+          width="1200"
+          height="630"
+          loading="lazy"
+        />
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  .catalog {
+    width: min(100% - 2.5rem, 69rem);
+    margin-inline: auto;
+    padding-block: var(--space-8) var(--space-12);
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .intro { display: grid; gap: var(--space-6); }
+  .intro__copy { display: grid; align-content: center; gap: var(--space-3); }
+  .intro__sample { font-family: var(--font-display); font-size: var(--text-heading); }
+  .eyebrow { font-size: var(--text-small); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  h1, h2 { font-family: var(--font-display); line-height: var(--leading-display); }
+  h1 { font-size: var(--text-display); letter-spacing: -0.035em; }
+  h2 { font-size: var(--text-heading); }
+  h3 { font-weight: 600; }
+  section { display: grid; gap: var(--space-4); min-inline-size: 0; }
+
+  .paper {
+    display: grid;
+    place-items: center;
+    position: relative;
+    min-block-size: 13rem;
+    isolation: isolate;
+    border: var(--border-hairline) solid var(--color-gold);
+    border-radius: var(--radius-card);
+    background: var(--color-paper);
+    box-shadow: var(--shadow-paper);
+  }
+
+  .paper::before {
+    content: '';
+    position: absolute;
+    inset: var(--space-2);
+    border: var(--border-hairline) solid var(--color-gold);
+    pointer-events: none;
+  }
+
+  .paper__branch { position: absolute; inset-block-end: 1rem; inset-inline-end: 1rem; inline-size: 3.5rem; block-size: auto; }
+  .paper__seal { inline-size: 5.5rem; block-size: auto; }
+  .palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: var(--space-3); }
+  .palette li { display: grid; gap: var(--space-1); }
+  .palette__sample { block-size: 3rem; background: var(--sample); border: var(--border-hairline) solid var(--color-gold); }
+  .sample-code, figcaption { font-size: var(--text-small); overflow-wrap: anywhere; }
+  .controls { display: grid; gap: var(--space-6); align-items: start; }
+  .catalog-panel { display: grid; gap: var(--space-3); min-inline-size: 0; }
+  .buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .artwork { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: var(--space-3); }
+  figure { display: grid; gap: var(--space-2); justify-items: center; align-content: end; padding: var(--space-4) var(--space-2); background: var(--color-paper); }
+  figure img { inline-size: auto; max-inline-size: 100%; block-size: 3.5rem; }
+  .og { inline-size: min(100%, 42rem); block-size: auto; }
+
+  @media (min-width: 46rem) {
+    .intro, .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .intro { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  }
+</style>

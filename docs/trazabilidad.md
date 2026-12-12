@@ -8,6 +8,8 @@ La [ficha de 2.1](contenido.md) registra el contenido confirmado, el borrador ed
 
 La [dirección visual de 2.2](diseno-uiux.md) aporta evidencia de diseño para RF-03–04, RF-05, RF-07 y RF-12–14 en Figma y en el boceto local. Los datos sintéticos y las etiquetas de demostración se conservan para revisión. La implementación productiva y sus pruebas siguen en las subfases ya asignadas.
 
+La subfase 2.3 aporta a RF-03–04 los [tokens, recursos originales y catálogo local](recursos-visuales.md). Las verificaciones de la base técnica dejan pendiente la aceptación visual de las vistas de invitación en sus respectivas subfases.
+
 | RF | Subfases dueñas o de apoyo | Verificación prevista | Evidencia esperada |
 | --- | --- | --- | --- |
 | RF-01 | 2.1, 4.1 | Revisar la ficha y comprobar que la portada muestra los dos nombres con la grafía aprobada. | Ficha editorial y resultado E2E de portada. |

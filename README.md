@@ -16,6 +16,8 @@ Abre [la página de verificación](http://127.0.0.1:4321/) y pulsa **Comprobar R
 
 Con Astro en ejecución, [la ruta de salud](http://127.0.0.1:4321/api/health) devuelve HTTP 200 y `{"status":"ok"}`. Su respuesta comprueba disponibilidad HTTP.
 
+En desarrollo, [el catálogo local](http://127.0.0.1:4321/__ui) muestra la paleta Champagne Luxury, los recursos y los estados de los controles. La ruta se registra únicamente con `npm run dev`.
+
 ```bash
 curl -i http://127.0.0.1:4321/api/health
 ```

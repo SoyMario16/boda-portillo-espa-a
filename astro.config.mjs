@@ -7,7 +7,22 @@ import { envSchema } from './src/config/env.mjs';
 export default defineConfig({
   adapter: netlify({ devFeatures: { edgeFunctions: false } }),
   env: { schema: envSchema },
-  integrations: [react()],
+  integrations: [
+    react(),
+    {
+      name: 'local-ui-preview',
+      hooks: {
+        'astro:config:setup': ({ command, injectRoute }) => {
+          if (command === 'dev') {
+            injectRoute({
+              pattern: '/__ui',
+              entrypoint: './src/dev/ui-preview.astro',
+            });
+          }
+        },
+      },
+    },
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
