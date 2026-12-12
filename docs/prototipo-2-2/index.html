@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mario &amp; Dorita · Prototipo de invitación</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="prototipo.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <span class="mark" aria-hidden="true">M&amp;D</span>
+        <span class="eyebrow">Invitación de boda</span>
+      </header>
+      <main id="view"></main>
+      <footer class="foot">
+        <p class="eyebrow">Prototipo · Datos de demostración</p>
+        <details class="review">
+          <summary>Revisar estados</summary>
+          <nav aria-label="Estados del prototipo">
+            <button type="button" data-view="loading" data-reset>Iniciar recorrido</button>
+            <button type="button" data-view="error" data-reset>Error de carga</button>
+            <button type="button" data-view="invalid" data-reset>Enlace inválido</button>
+            <button type="button" data-view="pending" data-reset>Respuesta pendiente</button>
+            <button type="button" data-view="confirmed" data-sample="2">Asistencia confirmada</button>
+            <button type="button" data-view="declined" data-sample="0">Respuesta declinada</button>
+            <button type="button" data-view="closed" data-sample="closed">Confirmaciones cerradas</button>
+          </nav>
+        </details>
+      </footer>
+    </div>
+  </body>
+</html>

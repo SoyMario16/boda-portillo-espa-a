@@ -5,7 +5,8 @@
 | 1.1 · Diagnóstico, CLI e instalación del stack | Aprobada e integrada | `feature/fase-1-1-diagnostico-stack`, merge `ab920d2` en `develop` | Mario Palma aprobó subir la rama e integrarla en `develop` en la conversación del proyecto. [Diagnóstico y verificaciones](diagnostico-stack.md). |
 | 1.2 · Fuentes de verdad, alcance y reglas de Codex | Aprobada e integrada | `feature/fase-1-2-gobierno-proyecto`, merge `005b747` en `develop` | Mario Palma aprobó la subfase y autorizó la publicación y la integración en la conversación del proyecto el 12 de diciembre de 2026. [Alcance](alcance.md), [RF](requerimientos.md), [trazabilidad](trazabilidad.md) y [pendientes](decisiones-pendientes.md). |
 | 1.3 · Arquitectura, configuración y pipeline de calidad | Aprobada e integrada | `feature/fase-1-3-arquitectura`, merge `ebf629d` en `develop` | Mario Palma aprobó la subfase y autorizó su integración el 12 de diciembre de 2026. [Arquitectura y entornos](arquitectura.md), [ADR-001](adr/001-astro-netlify.md) y [ADR-002](adr/002-dependencias-ci.md). |
-| 2.1 · Validación de requisitos y contenido editorial | Aprobada | `feature/fase-2-1-requisitos-contenido`, base `develop` en `ebf629d` | Mario Palma aprobó la entrega documental y autorizó integrarla en `develop` en la conversación del proyecto el 12 de diciembre de 2026. [Ficha de decisiones y borradores](contenido.md). |
+| 2.1 · Validación de requisitos y contenido editorial | Aprobada e integrada | `feature/fase-2-1-requisitos-contenido`, merge `3a43f19` en `develop` | Mario Palma aprobó la entrega documental y autorizó su integración el 12 de diciembre de 2026. [Ficha de decisiones y borradores](contenido.md). |
+| 2.2 · Sistema de diseño y prototipo Figma | Aprobada | `feature/fase-2-2-diseno-prototipo`, base `develop` en `3a43f19` | Mario Palma confirmó la rama y autorizó publicar su integración en `develop` el 12 de diciembre de 2026. [Diseño y prototipo](diseno-uiux.md) y [recursos visuales](recursos-visuales.md). |
 
 ### Evidencia de la subfase 1.2
 
@@ -26,6 +27,13 @@
 - La revisión documental comprobó 18 estados de requisitos, sus asignaciones de subfase, 15 decisiones con responsable y condición de cierre y 24 enlaces o anclas locales. Los documentos v1.0 conservaron sus hashes SHA-256.
 - `git diff --check`, `npm run check`, `npm test` (3/3) y `npm run build` pasaron. Playwright y las verificaciones con datos reales quedaron fuera de esta comprobación documental.
 - La ficha registra los bloqueos de publicación. Los acuerdos de los novios y la aprobación de los textos siguen pendientes.
+
+### Evidencia de la subfase 2.2
+
+- Se verificaron cinco colores, Bodoni Moda y Jost, y se inspeccionaron capturas del sobre, portada, detalles y formulario en Figma. La lectura de interacciones confirmó 60 conexiones. El plan Starter rechazó las acciones condicionales y el límite de llamadas dejó incompleto el enlace nativo del formulario y del índice de estados.
+- La alternativa local pasó en Chromium a 320, 390, 430 y 1440 px sin desbordamiento horizontal. Se comprobaron carga, error y reintento, enlace inválido, apertura y omisión, respuestas de una y dos personas, negativa, cierre y conservación de la respuesta de prueba al volver a la portada. También se verificaron WhatsApp y audio simulados, las fuentes locales, el foco al navegar con teclado y la reducción de movimiento.
+- Axe reportó cero incidencias de las reglas WCAG seleccionadas en el estado RSVP pendiente del boceto local. `node --check`, `git diff --check` y la comprobación de enlaces locales pasaron. Las fuentes v1.0 y la aplicación Astro conservaron su contenido.
+- Mario Palma aprobó la entrega de diseño. Los textos editoriales, la pista musical y los datos del evento que requieren confirmación siguen pendientes. [Archivo Figma](https://www.figma.com/design/a1KoNrjq3UNW6R2F38gM1D/Mario-Dorita-Champagne-Luxury) · [Boceto local](prototipo-2-2/index.html)
 
 ## Cómo registrar una entrega
 
