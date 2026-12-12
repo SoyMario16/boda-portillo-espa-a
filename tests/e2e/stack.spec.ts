@@ -1,6 +1,15 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+test('el endpoint de salud responde sin datos privados y sin caché', async ({ request }) => {
+  const response = await request.get('/api/health');
+
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toMatch(/^application\/json\b/);
+  expect(response.headers()['cache-control']).toBe('no-store');
+  expect(await response.json()).toEqual({ status: 'ok' });
+});
+
 test('sirve HTML, carga Tailwind e hidrata React', async ({ page, request }) => {
   const response = await request.get('/');
   expect(response.ok()).toBe(true);

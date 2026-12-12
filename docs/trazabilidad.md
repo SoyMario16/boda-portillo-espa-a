@@ -2,6 +2,8 @@
 
 La columna de subfases conserva los responsables y apoyos del catálogo del plan. La fase 7 valida la regresión de todos los RF y la fase 8 comprueba entrega, operación y cierre. Cada fila tiene evidencia funcional **pendiente**. Las pruebas de arranque de 1.1 y la revisión documental de 1.2 verifican la base técnica y la cobertura del catálogo, respectivamente.
 
+La base de 1.3 aporta evidencia transversal de arquitectura y calidad para RF-05, RF-07 y RF-18. La prueba HTTP de salud se limita a la disponibilidad de la aplicación y no cambia el estado funcional de esos requisitos. [Arquitectura y límites](arquitectura.md)
+
 | RF | Subfases dueñas o de apoyo | Verificación prevista | Evidencia esperada |
 | --- | --- | --- | --- |
 | RF-01 | 2.1, 4.1 | Revisar la ficha y comprobar que la portada muestra los dos nombres con la grafía aprobada. | Ficha editorial y resultado E2E de portada. |

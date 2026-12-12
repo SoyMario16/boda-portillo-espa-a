@@ -14,6 +14,12 @@ npm run dev
 
 Abre [la página de verificación](http://127.0.0.1:4321/) y pulsa **Comprobar React**. La página funciona sin archivo `.env`, cuentas externas ni Docker. `.env.example` documenta las variables previstas para las futuras integraciones.
 
+Con Astro en ejecución, [la ruta de salud](http://127.0.0.1:4321/api/health) devuelve HTTP 200 y `{"status":"ok"}`. Su respuesta comprueba disponibilidad HTTP.
+
+```bash
+curl -i http://127.0.0.1:4321/api/health
+```
+
 ## Comandos de verificación
 
 | Comando | Propósito |
@@ -28,9 +34,12 @@ Abre [la página de verificación](http://127.0.0.1:4321/) y pulsa **Comprobar R
 
 Consulta [el diagnóstico de la subfase 1.1](docs/diagnostico-stack.md) para ver versiones, compatibilidad y resultados.
 
+El workflow de GitHub Actions instala Chromium y sus dependencias del sistema en el runner Linux. Reproduce los chequeos con `npm ci`, `npm run check`, `npm test`, `npm run build` y `npm run test:e2e`. El informe de CI usa `npm audit --audit-level=none` para mostrar hallazgos durante el desarrollo.
+
 ## Documentación del proyecto
 
 - [Alcance y fuentes de verdad](docs/alcance.md)
 - [Requerimientos](docs/requerimientos.md) y [trazabilidad](docs/trazabilidad.md)
 - [Decisiones pendientes](docs/decisiones-pendientes.md) y [registro de subfases](docs/registro-subfases.md)
+- [Arquitectura, entornos y pipeline](docs/arquitectura.md)
 - [Reglas del repositorio para Codex](AGENTS.md)
