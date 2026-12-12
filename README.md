@@ -27,3 +27,10 @@ Abre [la página de verificación](http://127.0.0.1:4321/) y pulsa **Comprobar R
 | `npm exec -- supabase --version` | Verificar el binario local de Supabase. |
 
 Consulta [el diagnóstico de la subfase 1.1](docs/diagnostico-stack.md) para ver versiones, compatibilidad y resultados.
+
+## Documentación del proyecto
+
+- [Alcance y fuentes de verdad](docs/alcance.md)
+- [Requerimientos](docs/requerimientos.md) y [trazabilidad](docs/trazabilidad.md)
+- [Decisiones pendientes](docs/decisiones-pendientes.md) y [registro de subfases](docs/registro-subfases.md)
+- [Reglas del repositorio para Codex](AGENTS.md)
