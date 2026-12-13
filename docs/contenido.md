@@ -22,13 +22,10 @@ Las casillas están abiertas. Mario coordina la validación y registra el acuerd
 
 ### Lugares y horarios
 
-- [ ] **DP-01 · Ceremonia y recepción.** La entrevista vincula Salón Los Abuelos con ambas actividades y también indica que se celebran en lugares distintos. Confirmar la respuesta definitiva y completar cada fila, aunque las dos coincidan. **Valida:** Mario con los novios.
-- [ ] **DP-02 · Horario del evento.** Identificar qué ocurre a las 18:00. Confirmar el inicio oficial que debe usar el contador, la hora de cada actividad que se mostrará y la hora final si existe. **Valida:** Mario con los novios.
+**Confirmación del 13 de diciembre de 2026.** Mario Palma confirmó una única celebración el 16 de enero de 2027 a las 18:00 en Balneario Atulapa, Aldea Atulapa, Esquipulas, Chiquimula. Esta confirmación sustituye las ubicaciones y actividades planteadas en la entrevista. La hora final queda pendiente. [Mapa confirmado](https://maps.app.goo.gl/sy5NQehZ2EcwDmUq7).
 
-| Actividad | Lugar y dirección aprobados | Enlace de Google Maps | Hora que se mostrará en Guatemala |
-| --- | --- | --- | --- |
-| Ceremonia | Por confirmar | Por confirmar | Por confirmar |
-| Recepción | Por confirmar | Por confirmar | Por confirmar |
+- [x] **DP-01 · Lugar.** Balneario Atulapa.
+- [x] **DP-02 · Inicio.** 18:00 en `America/Guatemala`.
 
 ### Confirmaciones y operación
 
@@ -70,7 +67,7 @@ Las casillas están abiertas. Mario coordina la validación y registra el acuerd
 
 | Función | Cuándo queda bloqueada y cómo se habilita |
 | --- | --- |
-| Detalles del evento y Maps | Cada ubicación y su enlace pueden mostrarse cuando se confirme el lugar correspondiente en DP-01. Los horarios se habilitan al validar qué actividad corresponde a cada hora en DP-02. |
+| Detalles del evento y Maps | La celebración, las 18:00 y el enlace al Balneario Atulapa están confirmados en DP-01 y DP-02. |
 | Calendario con hora | Mientras falte el inicio real o la ubicación aplicable. El archivo ICS y el enlace de Google Calendar deben coincidir con los datos aprobados. La hora final se incluye únicamente si fue confirmada. Un evento de día completo requiere aprobación específica y usa únicamente datos validados. DP-01, DP-02 y DP-11. |
 | Cuenta regresiva | Mientras falte el instante real de inicio en Guatemala. Una entrada de calendario de día completo no resuelve el inicio del contador. DP-02 y DP-11. |
 | RSVP web para invitados | Mientras falten la lista y los pases validados, el cómputo de niños, la hora de corte, la política de cambios y conflictos, o la vigencia de los enlaces. Habilitar después de comprobar esas reglas en servidor y obtener autorización de publicación. DP-03, DP-06–DP-08 y DP-12. |

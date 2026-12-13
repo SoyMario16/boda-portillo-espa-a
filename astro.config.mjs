@@ -18,6 +18,14 @@ export default defineConfig({
               pattern: '/__ui',
               entrypoint: './src/dev/ui-preview.astro',
             });
+            injectRoute({
+              pattern: '/__evento',
+              entrypoint: './src/dev/event-preview.astro',
+            });
+            injectRoute({
+              pattern: '/__evento/boda.ics',
+              entrypoint: './src/dev/calendar-preview.ts',
+            });
           }
         },
       },

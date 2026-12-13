@@ -2,6 +2,10 @@
 import InvitationLayout from '../../layouts/InvitationLayout.astro';
 import Envelope from '../../components/sections/Envelope/Envelope.astro';
 import Hero from '../../components/sections/Hero/Hero.astro';
+import EventDetails from '../../components/sections/EventDetails/EventDetails.astro';
+import Gifts from '../../components/sections/Gifts/Gifts.astro';
+import Finale from '../../components/sections/Finale/Finale.astro';
+import { eventDetails } from '../../config/event-details';
 import { resolveInvitationPage } from '../../server/services/resolveInvitationPage';
 
 export const prerender = false;
@@ -24,6 +28,9 @@ if (result.kind === 'rate-limited') Astro.response.headers.set('Retry-After', '6
       <>
         <Envelope />
         <Hero {...result.invitation} />
+        <EventDetails details={eventDetails} />
+        <Gifts message={eventDetails.giftMessage} />
+        <Finale message={eventDetails.farewell} />
       </>
     ) : (
       <section>

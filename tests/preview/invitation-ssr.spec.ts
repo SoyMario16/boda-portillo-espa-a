@@ -133,6 +133,16 @@ test('alterna enlaces, recarga en el mismo navegador y mantiene la portada gené
   expectPrivate(new Headers(response?.headers()))
   await expect(page.getByRole('heading', { name: familyA, exact: true })).toBeVisible()
   await expect(page.getByText('Hemos reservado 1 pase para ti.')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'El gran día' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Celebración' })).toBeVisible()
+  await expect(page.locator('time[datetime="2027-01-17T00:00:00Z"]').first()).toHaveText('18:00')
+  const maps = page.getByRole('link', { name: 'Ver en Google Maps · celebración' })
+  await expect(maps).toHaveAttribute('href', 'https://maps.app.goo.gl/sy5NQehZ2EcwDmUq7')
+  await expect(maps).toHaveAttribute('referrerpolicy', 'no-referrer')
+  await expect(page.getByRole('link', { name: /Descargar calendario/ })).toHaveAttribute('href', '/api/calendar.ics')
+  await expect(page.getByRole('link', { name: /Google Calendar/ })).toHaveCount(0)
+  await expect(page.locator('.countdown-units')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Lluvia de sobres' })).toHaveCount(0)
   await expect(page.locator('main em')).toHaveCount(0)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 
@@ -194,7 +204,7 @@ test('abre con teclado, reproduce la transición local y mueve el foco sin cambi
   await expect(page.locator('[data-letter]')).toHaveAttribute('transform', /matrix|translate/)
   await expect(page.locator('[data-envelope]')).toBeHidden()
   await expect(page.locator('#portada')).toBeFocused()
-  await expect(page.locator('time').last()).toHaveText('16 de enero de 2027')
+  await expect(page.locator('section[aria-labelledby="portada"] time')).toHaveText('16 de enero de 2027')
   expect(await invitationState()).toEqual(before)
 })
 
@@ -268,7 +278,18 @@ test('los recursos públicos y los logs de la función excluyen credenciales y d
   const token = linkA.pathname.slice(3)
   const sensitive = [familyA, familyB, invitationA, invitationB, token, linkB.pathname.slice(3), hashInvitationToken(token),
     secret, accessSecret, eventId]
-  const clientOnlyForbidden = [...sensitive, 'resolve_invitation', 'consume_invitation_access']
+  const clientOnlyForbidden = [...sensitive, 'resolve_invitation', 'consume_invitation_access', 'Salón de demostración']
+  for (const path of ['/__evento', '/__evento/boda.ics']) {
+    const response = await invoke(new Request(new URL(path, siteUrl)), { ip: '192.0.2.38' })
+    expect(response.status).toBe(404)
+    expect(await response.text()).not.toContain('Salón de demostración')
+  }
+  const calendar = await invoke(new Request(new URL('/api/calendar.ics', siteUrl)), { ip: '192.0.2.38' })
+  expect(calendar.status).toBe(200)
+  const ical = await calendar.text()
+  expect(ical).toContain('DTSTART:20270117T000000Z')
+  expect(ical).toContain('LOCATION:Balneario Atulapa')
+  expect(ical).not.toContain('DTEND:')
   for (const file of await readdir(dist, { recursive: true, withFileTypes: true })) {
     if (!file.isFile()) continue
     const contents = await readFile(resolve(file.parentPath, file.name))
