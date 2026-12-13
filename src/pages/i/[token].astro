@@ -5,7 +5,10 @@ import Hero from '../../components/sections/Hero/Hero.astro';
 import EventDetails from '../../components/sections/EventDetails/EventDetails.astro';
 import Gifts from '../../components/sections/Gifts/Gifts.astro';
 import Finale from '../../components/sections/Finale/Finale.astro';
+import EditorialMotion from '../../components/interactive/EditorialMotion.astro';
+import Music from '../../components/interactive/Music.astro';
 import { eventDetails } from '../../config/event-details';
+import { approvedMusic } from '../../config/music';
 import { resolveInvitationPage } from '../../server/services/resolveInvitationPage';
 
 export const prerender = false;
@@ -28,9 +31,11 @@ if (result.kind === 'rate-limited') Astro.response.headers.set('Retry-After', '6
       <>
         <Envelope />
         <Hero {...result.invitation} />
+        {approvedMusic && <Music track={approvedMusic} />}
         <EventDetails details={eventDetails} />
         <Gifts message={eventDetails.giftMessage} />
         <Finale message={eventDetails.farewell} />
+        <EditorialMotion />
       </>
     ) : (
       <section>

@@ -26,6 +26,14 @@ export default defineConfig({
               pattern: '/__evento/boda.ics',
               entrypoint: './src/dev/calendar-preview.ts',
             });
+            injectRoute({
+              pattern: '/__movimiento',
+              entrypoint: './src/dev/motion-preview.astro',
+            });
+            injectRoute({
+              pattern: '/audio/prueba-43.wav',
+              entrypoint: './src/dev/audio-preview.ts',
+            });
           }
         },
       },
@@ -33,5 +41,6 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    optimizeDeps: { include: ['gsap', 'gsap/ScrollTrigger', 'gsap/SplitText', 'gsap/DrawSVGPlugin'] },
   },
 });

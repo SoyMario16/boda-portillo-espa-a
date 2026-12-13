@@ -12,7 +12,8 @@
 | 3.2 · Servicio de invitaciones y tokens opacos | Aprobada e integrada | `feature/fase-3-2-invitaciones-tokens`, merge `ac02470` en `develop` | Mario Palma aprobó la subfase y autorizó su integración en `develop` en la conversación del proyecto el 12 de diciembre de 2026. [Servicio y verificación](servicio-invitaciones.md). |
 | 3.3 · Ruta SSR privada y contrato de presentación | Aprobada e integrada | `feature/fase-3-3-ruta-ssr-privada`, merge `03b6286` en `develop` | Mario Palma aprobó la subfase y autorizó su integración en `develop` el 13 de diciembre de 2026. [Contrato y verificación](ruta-privada.md). |
 | 4.1 · Sobre interactivo, portada y personalización | Aprobada e integrada | `feature/fase-4-1-sobre-portada`, merge `32ab271` en `develop` | Mario Palma aprobó la subfase y autorizó su integración en `develop` el 13 de diciembre de 2026. [Sobre y portada](sobre-portada.md). |
-| 4.2 · Secciones del evento, regalos, cuenta regresiva y calendario | Aprobada | `feature/fase-4-2-detalles-calendario`, base `develop` en `32ab271` | Mario Palma confirmó el 13 de diciembre de 2026 una única celebración a las 18:00 en Balneario Atulapa, aprobó la subfase y autorizó su integración en `develop`. [Detalle, decisiones y verificación](evento-calendario.md). |
+| 4.2 · Secciones del evento, regalos, cuenta regresiva y calendario | Aprobada e integrada | `feature/fase-4-2-detalles-calendario`, merge `e8d0160` en `develop` | Mario Palma confirmó el 13 de diciembre de 2026 una única celebración a las 18:00 en Balneario Atulapa, aprobó la subfase y autorizó su integración en `develop`. [Detalle, decisiones y verificación](evento-calendario.md). |
+| 4.3 · Animaciones editoriales y música | Aprobada | `feature/fase-4-3-movimiento-audio`, base `develop` en `e8d0160` | Mario Palma aprobó la subfase y autorizó su integración en `develop` el 13 de diciembre de 2026. La pista definitiva sigue pendiente. [Movimiento y audio](movimiento-audio.md). |
 
 ### Evidencia de la subfase 1.2
 
@@ -75,6 +76,12 @@
 
 - Pasaron 16 pruebas unitarias, 8 pruebas de navegador en desarrollo y 7 pruebas de la ruta privada empaquetada. Astro revisó 52 archivos sin observaciones y el build generó la función SSR de Netlify.
 - Se comprobó el contador en el instante de inicio, la descarga ICS con `DTSTART:20270117T000000Z` y los enlaces externos sin referente. El calendario confirmado carece de hora de fin y el artefacto excluye las rutas de demostración. [Detalles y verificación](evento-calendario.md).
+
+### Evidencia de la subfase 4.3
+
+- Chromium verificó la restauración del título y la filigrana con movimiento reducido, la descarga de audio tras pulsar, la pausa y los fallos de permiso y red. La suite de desarrollo pasó 11 pruebas. La precarga de dependencias de Vite se ajustó tras una contención del caché en Windows.
+- Pasaron 16 pruebas unitarias, 7 pruebas de la ruta privada y el build aislado de Netlify. Se capturaron los detalles y el cierre a 390 px y se midió la carga diferida. El artefacto excluye la página y el tono ficticios. [Capturas y medición](movimiento-audio.md#medición-preliminar).
+- DP-05 sigue pendiente. La verificación en iOS y WhatsApp está programada para la regresión en dispositivos.
 
 ## Cómo registrar una entrega
 
