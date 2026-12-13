@@ -11,7 +11,8 @@
 | 3.1 · Supabase local y modelo de datos | Aprobada e integrada | `feature/fase-3-1-supabase-modelo-datos`, merge `400516c` en `develop` | Mario Palma aprobó la subfase y autorizó su integración en `develop` en la conversación del proyecto el 12 de diciembre de 2026. [Entorno local y verificación](supabase-local.md). |
 | 3.2 · Servicio de invitaciones y tokens opacos | Aprobada e integrada | `feature/fase-3-2-invitaciones-tokens`, merge `ac02470` en `develop` | Mario Palma aprobó la subfase y autorizó su integración en `develop` en la conversación del proyecto el 12 de diciembre de 2026. [Servicio y verificación](servicio-invitaciones.md). |
 | 3.3 · Ruta SSR privada y contrato de presentación | Aprobada e integrada | `feature/fase-3-3-ruta-ssr-privada`, merge `03b6286` en `develop` | Mario Palma aprobó la subfase y autorizó su integración en `develop` el 13 de diciembre de 2026. [Contrato y verificación](ruta-privada.md). |
-| 4.1 · Sobre interactivo, portada y personalización | Aprobada | `feature/fase-4-1-sobre-portada`, base `develop` en `03b6286` | Mario Palma aprobó la subfase y autorizó su integración en `develop` el 13 de diciembre de 2026. [Sobre y portada](sobre-portada.md). |
+| 4.1 · Sobre interactivo, portada y personalización | Aprobada e integrada | `feature/fase-4-1-sobre-portada`, merge `32ab271` en `develop` | Mario Palma aprobó la subfase y autorizó su integración en `develop` el 13 de diciembre de 2026. [Sobre y portada](sobre-portada.md). |
+| 4.2 · Secciones del evento, regalos, cuenta regresiva y calendario | Aprobada | `feature/fase-4-2-detalles-calendario`, base `develop` en `32ab271` | Mario Palma confirmó el 13 de diciembre de 2026 una única celebración a las 18:00 en Balneario Atulapa, aprobó la subfase y autorizó su integración en `develop`. [Detalle, decisiones y verificación](evento-calendario.md). |
 
 ### Evidencia de la subfase 1.2
 
@@ -69,6 +70,11 @@
 - Las siete pruebas del artefacto SSR local pasaron. Cubrieron dos familias, nombre largo, uno y varios pases, anchos de 320, 390 y 430 px, teclado, foco, movimiento reducido y acceso con JavaScript desactivado o con la descarga de GSAP interrumpida.
 - La apertura conservó la invitación, el RSVP y su historial. Las cabeceras privadas, los metadatos genéricos y la ausencia de datos de familia en los recursos públicos también se comprobaron. La política de contenido permite el módulo externo local en la vista válida. [Verificación del sobre](sobre-portada.md#verificación).
 - El build de Netlify y las diez pruebas unitarias pasaron. Astro revisó 37 archivos sin errores, advertencias ni sugerencias.
+
+### Evidencia de la subfase 4.2
+
+- Pasaron 16 pruebas unitarias, 8 pruebas de navegador en desarrollo y 7 pruebas de la ruta privada empaquetada. Astro revisó 52 archivos sin observaciones y el build generó la función SSR de Netlify.
+- Se comprobó el contador en el instante de inicio, la descarga ICS con `DTSTART:20270117T000000Z` y los enlaces externos sin referente. El calendario confirmado carece de hora de fin y el artefacto excluye las rutas de demostración. [Detalles y verificación](evento-calendario.md).
 
 ## Cómo registrar una entrega
 

@@ -1,0 +1,21 @@
+---
+import InvitationLayout from '../layouts/InvitationLayout.astro';
+import EventDetails from '../components/sections/EventDetails/EventDetails.astro';
+import Gifts from '../components/sections/Gifts/Gifts.astro';
+import Finale from '../components/sections/Finale/Finale.astro';
+import { eventFixture } from './event-fixture';
+
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+---
+
+<InvitationLayout opening>
+  <h1>Datos de demostración</h1>
+  <EventDetails details={eventFixture} calendarPath="/__evento/boda.ics" />
+  <Gifts message={eventFixture.giftMessage} />
+  <Finale message={eventFixture.farewell} />
+</InvitationLayout>
+
+<style>
+  h1 { margin-block: var(--space-6); font: 400 var(--text-heading) / 1.2 var(--font-display); }
+</style>

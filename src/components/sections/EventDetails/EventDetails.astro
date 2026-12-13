@@ -1,0 +1,85 @@
+---
+import type { EventDetails } from '../../../config/event-details';
+import { createCalendarEvent, googleCalendarLink } from '../../../utils/calendar';
+import { guatemalaTime, utcInstant } from '../../../utils/event-time';
+import Venue from './Venue.astro';
+
+interface Props {
+  details: EventDetails;
+  calendarPath?: string;
+}
+
+const { details, calendarPath = '/api/calendar.ics' } = Astro.props;
+const { startsAt } = details.calendar;
+const start = startsAt ? utcInstant(startsAt) : null;
+const calendar = createCalendarEvent(details.calendar);
+const googleCalendar = calendar && googleCalendarLink(calendar);
+---
+
+<section class="details" aria-labelledby="detalles-evento">
+  <header class="section-heading">
+    <img src="/illustrations/diamante.svg" width="20" height="20" alt="" />
+    <h2 id="detalles-evento">El gran día</h2>
+  </header>
+
+  <div class="activities">
+    {details.activities.map(({ label, startsAt, venue }) => {
+      const time = guatemalaTime(startsAt);
+      return (
+        <article class="activity">
+          <h3>{label}</h3>
+          {venue ? <Venue venue={venue} mapLabel={`Ver en Google Maps · ${label.toLowerCase()}`} /> : <p>Lugar por confirmar</p>}
+          {time ? <p><time datetime={startsAt}>{time}</time> · Guatemala</p> : <p>Horario por confirmar</p>}
+        </article>
+      );
+    })}
+  </div>
+
+  <div class="date-actions">
+    <h3>Cuenta regresiva</h3>
+    {start ? (
+      <>
+        <p>Inicio a las <time datetime={startsAt}>{guatemalaTime(startsAt)}</time> · Guatemala</p>
+        <div data-countdown-start={start.getTime()}></div>
+      </>
+    ) : <p>El inicio de la cuenta regresiva está por confirmar.</p>}
+    {calendar ? (
+      <div class="calendar-links">
+        <a class="ui-button" data-variant="secondary" href={calendarPath} download>Descargar calendario (.ics)</a>
+        {googleCalendar && (
+          <a class="ui-button" data-variant="secondary" href={googleCalendar} target="_blank"
+            rel="noopener noreferrer" referrerpolicy="no-referrer">Añadir a Google Calendar</a>
+        )}
+      </div>
+    ) : <p>Podrás guardar la fecha cuando se confirmen el horario y el lugar.</p>}
+  </div>
+</section>
+
+<script>
+  import { createElement } from 'react';
+  import { createRoot } from 'react-dom/client';
+
+  const countdown = document.querySelector<HTMLElement>('[data-countdown-start]');
+  if (countdown) {
+    const start = Number(countdown.dataset.countdownStart);
+    void import('../../interactive/Countdown').then(({ default: Countdown }) =>
+      createRoot(countdown).render(createElement(Countdown, { start })),
+    ).catch(() => { /* The confirmed start time is already in the document. */ });
+  }
+</script>
+
+<style>
+  .details { border-block-start: 1px solid var(--color-gold); padding-block: var(--space-12); }
+  .section-heading, .date-actions { display: grid; gap: var(--space-3); justify-items: center; text-align: center; }
+  .section-heading { margin-block-end: var(--space-8); }
+  h2 { font: 400 var(--text-display) / var(--leading-display) var(--font-display); }
+  h3 { font: 400 var(--text-heading) / 1.2 var(--font-display); }
+  .activities { display: grid; gap: var(--space-4); }
+  .activity { display: grid; justify-items: start; align-content: start; gap: var(--space-3); padding: var(--space-6); background: var(--color-paper); }
+  .date-actions { margin-block-start: var(--space-12); }
+  .calendar-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+  :global(.countdown-units) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); font-variant-numeric: tabular-nums; }
+  :global(.countdown-units > div) { display: grid; background: var(--color-paper); padding: var(--space-2); }
+  :global(.countdown-units dd) { grid-row: 1; font-size: var(--text-heading); }
+  @media (min-width: 42rem) { .activities:has(> :nth-child(2)) { grid-template-columns: 1fr 1fr; } }
+</style>

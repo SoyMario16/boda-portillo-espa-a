@@ -1,0 +1,24 @@
+---
+const { message } = Astro.props as { message?: string };
+---
+
+{message && (
+  <section class="gift" aria-labelledby="regalos">
+    <img src="/illustrations/diamante.svg" width="24" height="24" alt="" />
+    <h2 id="regalos">Lluvia de sobres</h2>
+    <p>{message}</p>
+  </section>
+)}
+
+<style>
+  .gift {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    text-align: center;
+    padding: var(--space-8) var(--space-6);
+    background: var(--color-paper);
+  }
+  h2 { font: 400 var(--text-heading) / 1.2 var(--font-display); }
+  p { max-inline-size: 42ch; }
+</style>
