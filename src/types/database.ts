@@ -195,7 +195,26 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      consume_invitation_access: {
+        Args: { p_client_key: string }
+        Returns: boolean
+      }
+      resolve_invitation: {
+        Args: { p_event_id: string; p_token_hash: string }
+        Returns: {
+          display_name: string
+          reserved_passes: number
+        }[]
+      }
+      rotate_invitation_token: {
+        Args: {
+          p_event_id: string
+          p_expected_hash: string
+          p_invitation_id: string
+          p_new_hash: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
       event_admin_role: 'admin' | 'operator'

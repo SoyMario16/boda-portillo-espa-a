@@ -8,7 +8,8 @@
 | 2.1 · Validación de requisitos y contenido editorial | Aprobada e integrada | `feature/fase-2-1-requisitos-contenido`, merge `3a43f19` en `develop` | Mario Palma aprobó la entrega documental y autorizó su integración el 12 de diciembre de 2026. [Ficha de decisiones y borradores](contenido.md). |
 | 2.2 · Sistema de diseño y prototipo Figma | Aprobada e integrada | `feature/fase-2-2-diseno-prototipo`, merge `19fc9f6` en `develop` | Mario Palma confirmó la rama y autorizó publicar su integración en `develop` el 12 de diciembre de 2026. [Diseño y prototipo](diseno-uiux.md) y [recursos visuales](recursos-visuales.md). |
 | 2.3 · Tokens visuales y recursos originales | Aprobada e integrada | `feature/fase-2-3-tokens-recursos`, merge `186d26b` en `develop` | Mario Palma aprobó los cambios y autorizó integrarlos en `develop` el 12 de diciembre de 2026. [Recursos y catálogo local](recursos-visuales.md). |
-| 3.1 · Supabase local y modelo de datos | Aprobada | `feature/fase-3-1-supabase-modelo-datos`, base `develop` en `186d26b` | Mario Palma aprobó la subfase y autorizó su integración en `develop` en la conversación del proyecto el 12 de diciembre de 2026. [Entorno local y verificación](supabase-local.md). |
+| 3.1 · Supabase local y modelo de datos | Aprobada e integrada | `feature/fase-3-1-supabase-modelo-datos`, merge `400516c` en `develop` | Mario Palma aprobó la subfase y autorizó su integración en `develop` en la conversación del proyecto el 12 de diciembre de 2026. [Entorno local y verificación](supabase-local.md). |
+| 3.2 · Servicio de invitaciones y tokens opacos | Aprobada | `feature/fase-3-2-invitaciones-tokens`, base `develop` en `400516c` | Mario Palma aprobó la subfase y autorizó su integración en `develop` en la conversación del proyecto el 12 de diciembre de 2026. [Servicio y verificación](servicio-invitaciones.md). |
 
 ### Evidencia de la subfase 1.2
 
@@ -49,6 +50,12 @@
 - Supabase CLI 3.6.0 y PostgreSQL 17 aplicaron las dos migraciones y el seed al iniciar y al reiniciar la base local. Se verificaron un evento y dos familias ficticias. Los tipos regenerados coincidieron con los entregados.
 - Las 45 aserciones pgTAP pasaron. PostgREST devolvió HTTP 401 y SQLSTATE `42501` tanto para la lectura como para la escritura anónimas. Cuatro pruebas con dos conexiones verificaron ambas órdenes de confirmación y reducción de cupo bajo `READ COMMITTED` y `REPEATABLE READ`.
 - Vitest pasó 3/3, Astro revisó 18 archivos sin observaciones y el build generó la función SSR. La ejecución se limitó al entorno local. [Comandos y modelo](supabase-local.md).
+
+### Evidencia de la subfase 3.2
+
+- La base local recibió la migración nueva sobre 3.1. La regeneración de tipos incorporó las tres RPC y el acceso a esas funciones quedó reservado al servidor.
+- Vitest pasó 10 pruebas unitarias y cinco de integración a través de PostgREST. Se comprobó aislamiento entre grupos y eventos, caducidad, revocación, conservación del RSVP y del historial, colisiones, reemisión concurrente y uso del límite desde dos conexiones.
+- pgTAP pasó 53 aserciones, incluidas las 45 de 3.1. Astro revisó 25 archivos sin observaciones y el build generó la función SSR. La prueba de la ruta privada y de los logs del hosting corresponde a 3.3. [Comandos de verificación](servicio-invitaciones.md#verificación-local).
 
 ## Cómo registrar una entrega
 
