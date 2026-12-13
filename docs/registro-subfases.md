@@ -10,7 +10,8 @@
 | 2.3 · Tokens visuales y recursos originales | Aprobada e integrada | `feature/fase-2-3-tokens-recursos`, merge `186d26b` en `develop` | Mario Palma aprobó los cambios y autorizó integrarlos en `develop` el 12 de diciembre de 2026. [Recursos y catálogo local](recursos-visuales.md). |
 | 3.1 · Supabase local y modelo de datos | Aprobada e integrada | `feature/fase-3-1-supabase-modelo-datos`, merge `400516c` en `develop` | Mario Palma aprobó la subfase y autorizó su integración en `develop` en la conversación del proyecto el 12 de diciembre de 2026. [Entorno local y verificación](supabase-local.md). |
 | 3.2 · Servicio de invitaciones y tokens opacos | Aprobada e integrada | `feature/fase-3-2-invitaciones-tokens`, merge `ac02470` en `develop` | Mario Palma aprobó la subfase y autorizó su integración en `develop` en la conversación del proyecto el 12 de diciembre de 2026. [Servicio y verificación](servicio-invitaciones.md). |
-| 3.3 · Ruta SSR privada y contrato de presentación | Aprobada | `feature/fase-3-3-ruta-ssr-privada`, base `develop` en `ac02470` | Mario Palma aprobó la subfase y autorizó su integración en `develop` el 13 de diciembre de 2026. [Contrato y verificación](ruta-privada.md). |
+| 3.3 · Ruta SSR privada y contrato de presentación | Aprobada e integrada | `feature/fase-3-3-ruta-ssr-privada`, merge `03b6286` en `develop` | Mario Palma aprobó la subfase y autorizó su integración en `develop` el 13 de diciembre de 2026. [Contrato y verificación](ruta-privada.md). |
+| 4.1 · Sobre interactivo, portada y personalización | Aprobada | `feature/fase-4-1-sobre-portada`, base `develop` en `03b6286` | Mario Palma aprobó la subfase y autorizó su integración en `develop` el 13 de diciembre de 2026. [Sobre y portada](sobre-portada.md). |
 
 ### Evidencia de la subfase 1.2
 
@@ -62,6 +63,12 @@
 
 - Cuatro pruebas de Chromium y del artefacto SSR local verificaron navegación alternada y recarga con dos familias, escapado de HTML, portada genérica y cabeceras privadas. También comprobaron estados HTTP 404, 405, 429 y 503.
 - La vista previa de mensajería y las consultas GET y HEAD conservaron el RSVP. Se inspeccionaron los metadatos, los recursos públicos y la salida de la función para verificar la ausencia de datos de familias y credenciales. El CDN y la retención real de logs del hosting requieren un Deploy Preview autorizado. [Verificación y retención](ruta-privada.md).
+
+### Evidencia de la subfase 4.1
+
+- Las siete pruebas del artefacto SSR local pasaron. Cubrieron dos familias, nombre largo, uno y varios pases, anchos de 320, 390 y 430 px, teclado, foco, movimiento reducido y acceso con JavaScript desactivado o con la descarga de GSAP interrumpida.
+- La apertura conservó la invitación, el RSVP y su historial. Las cabeceras privadas, los metadatos genéricos y la ausencia de datos de familia en los recursos públicos también se comprobaron. La política de contenido permite el módulo externo local en la vista válida. [Verificación del sobre](sobre-portada.md#verificación).
+- El build de Netlify y las diez pruebas unitarias pasaron. Astro revisó 37 archivos sin errores, advertencias ni sugerencias.
 
 ## Cómo registrar una entrega
 

@@ -25,7 +25,7 @@ const client = createClient<Database>(url.origin, secret, {
 })
 const service = new InvitationService(new SupabaseInvitationRepository(client), { eventId, siteUrl, accessSecret })
 const dist = resolve('dist')
-const familyA = 'Familia ficticia A <em>invitada</em>'
+const familyA = 'Familia ficticia A <em>invitada</em> ' + 'NombreLargo'.repeat(8)
 const familyB = 'Familia ficticia B'
 const privateHeaders = {
   'cache-control': 'private, no-store',
@@ -71,7 +71,8 @@ test.beforeAll(async () => {
   const entry: { default: Handler } = await import(moduleUrl)
   invoke = entry.default
   const mime = new Map([
-    ['.css', 'text/css'], ['.js', 'text/javascript'], ['.png', 'image/png'], ['.woff2', 'font/woff2'],
+    ['.css', 'text/css'], ['.js', 'text/javascript'], ['.png', 'image/png'],
+    ['.svg', 'image/svg+xml'], ['.woff2', 'font/woff2'],
   ])
   server = createServer(async (request, outgoing) => {
     try {
@@ -132,7 +133,7 @@ test('alterna enlaces, recarga en el mismo navegador y mantiene la portada gené
   expectPrivate(new Headers(response?.headers()))
   await expect(page.getByRole('heading', { name: familyA, exact: true })).toBeVisible()
   await expect(page.getByText('Hemos reservado 1 pase para ti.')).toBeVisible()
-  await expect(page.locator('main em, main script')).toHaveCount(0)
+  await expect(page.locator('main em')).toHaveCount(0)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 
   await page.goto(origin + linkB.pathname)
@@ -166,7 +167,9 @@ test('las vistas previas usan metadatos genéricos y GET, HEAD y POST preservan 
     expect(head).toContain('name="robots" content="noindex, nofollow"')
     expect([familyA, familyB, '/i/', invitationA, invitationB].some((value) => head.includes(value))).toBe(false)
     expect(html.includes(link.pathname.slice(3))).toBe(false)
-    expect(html).not.toContain('<script')
+    const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
+    expect(scripts.length).toBeGreaterThan(0)
+    expect(scripts.every(([, attributes, code]) => /\bsrc="\/_astro\//.test(attributes) && !code.trim())).toBe(true)
   }
   const head = await invoke(new Request(linkB, { method: 'HEAD' }), { ip: '192.0.2.31' })
   expect(head.status).toBe(200)
@@ -177,6 +180,64 @@ test('las vistas previas usan metadatos genéricos y GET, HEAD y POST preservan 
   expect(post.headers.get('allow')).toBe('GET, HEAD')
   expectPrivate(post.headers)
   expect(await invitationState()).toEqual(before)
+})
+
+test('abre con teclado, reproduce la transición local y mueve el foco sin cambiar el RSVP', async ({ page }) => {
+  const before = await invitationState()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(origin + linkA.pathname)
+  const open = page.getByRole('button', { name: 'Abrir invitación' })
+  await expect(open).toBeVisible()
+  await page.keyboard.press('Tab')
+  await expect(open).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('[data-letter]')).toHaveAttribute('transform', /matrix|translate/)
+  await expect(page.locator('[data-envelope]')).toBeHidden()
+  await expect(page.locator('#portada')).toBeFocused()
+  await expect(page.locator('time').last()).toHaveText('16 de enero de 2027')
+  expect(await invitationState()).toEqual(before)
+})
+
+test('omitir y movimiento reducido revelan la portada sin descargar GSAP', async ({ page }) => {
+  const animation = /\/_astro\/envelope\.[\w-]+\.js$/i
+  let loads = 0
+  page.on('request', (request) => { if (animation.test(request.url())) loads++ })
+  await page.setViewportSize({ width: 430, height: 850 })
+  await page.goto(origin + linkB.pathname)
+  await expect(page.getByRole('button', { name: 'Abrir invitación' })).toBeVisible()
+  await page.getByRole('link', { name: 'Omitir apertura' }).click()
+  await expect(page.locator('#portada')).toBeFocused()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(430)
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(origin + linkB.pathname)
+  await page.getByRole('button', { name: 'Abrir invitación' }).click()
+  await expect(page.locator('[data-envelope]')).toBeHidden()
+  await expect(page.locator('#portada')).toBeFocused()
+  expect(loads).toBe(0)
+})
+
+test('el acceso directo funciona sin JavaScript y si falla la carga de la animación', async ({ browser, page }) => {
+  const noJs = await browser.newContext({ javaScriptEnabled: false })
+  try {
+    const guest = await noJs.newPage()
+    await guest.goto(origin + linkA.pathname)
+    await guest.getByRole('link', { name: 'Omitir apertura' }).click()
+    await expect(guest.locator('#portada')).toBeInViewport()
+    await expect(guest.getByText('Hemos reservado 1 pase para ti.')).toBeVisible()
+  } finally {
+    await noJs.close()
+  }
+
+  let attempted = false
+  await page.route(/\/_astro\/envelope\.[\w-]+\.js$/i, (route) => {
+    attempted = true
+    return route.abort()
+  })
+  await page.goto(origin + linkA.pathname)
+  await page.getByRole('button', { name: 'Abrir invitación' }).click()
+  await expect(page.locator('#portada')).toBeFocused()
+  expect(attempted).toBe(true)
 })
 
 test('presenta un error uniforme y mantiene las cabeceras ante limitación o fallo', async () => {

@@ -1,0 +1,19 @@
+---
+const { primary = false } = Astro.props;
+const Title = primary ? 'h1' : 'p';
+---
+
+<p class="occasion">Invitación de boda</p>
+<Title class="couple" id={primary ? 'portada' : undefined} tabindex={primary ? -1 : undefined}>
+  <span>Mario Portillo</span>
+  <span><span class="ampersand">&amp;</span> Dorita España</span>
+</Title>
+<time datetime="2027-01-16">16 de enero de 2027</time>
+
+<style>
+  .occasion, time { letter-spacing: .16em; text-transform: uppercase; font-size: var(--text-small); }
+  .couple { font: 400 var(--text-display) / var(--leading-display) var(--font-display); }
+  .couple > span { display: block; }
+  .ampersand { font-style: italic; }
+  .couple:focus-visible { outline: var(--focus-width) solid var(--color-ink); outline-offset: var(--focus-offset); }
+</style>

@@ -1,0 +1,49 @@
+---
+import WeddingTitle from './WeddingTitle.astro';
+
+interface Props {
+  displayName: string;
+  reservedPasses: number;
+}
+
+const { displayName, reservedPasses } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="portada">
+  <header>
+    <img src="/illustrations/monograma.svg" width="72" height="72" alt="" />
+    <WeddingTitle primary />
+  </header>
+  <div class="passes">
+    <img src="/illustrations/diamante.svg" width="20" height="20" alt="" />
+    <h2>{displayName}</h2>
+    <p>{reservedPasses === 1
+      ? 'Hemos reservado 1 pase para ti.'
+      : `Hemos reservado ${reservedPasses} pases para ustedes.`}</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+    align-content: center;
+    min-block-size: min(44rem, 100svh);
+    padding-block: var(--space-12);
+    text-align: center;
+  }
+  header, .passes { display: grid; justify-items: center; gap: var(--space-4); min-inline-size: 0; }
+  .passes {
+    padding: var(--space-8) var(--space-6);
+    border: 1px solid var(--color-gold);
+    background: var(--color-paper);
+    box-shadow: var(--shadow-paper);
+  }
+  h2 { font: 400 var(--text-heading) / 1.2 var(--font-display); overflow-wrap: anywhere; }
+  @media (min-width: 48rem) {
+    .hero { grid-template-columns: 1fr minmax(0, .8fr); text-align: start; }
+    header { justify-items: start; }
+    .passes { text-align: center; }
+  }
+</style>

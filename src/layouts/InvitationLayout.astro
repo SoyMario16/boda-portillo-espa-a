@@ -1,6 +1,8 @@
 ---
 import InvitationMetadata from '../components/InvitationMetadata.astro';
 import '../styles/global.css';
+
+const { opening = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -13,7 +15,7 @@ import '../styles/global.css';
     <InvitationMetadata />
   </head>
   <body>
-    <main class="invitation">
+    <main class:list={['invitation', { opening }]}>
       <slot />
     </main>
   </body>
@@ -27,5 +29,10 @@ import '../styles/global.css';
     max-inline-size: 34rem;
     margin-inline: auto;
     padding: var(--space-12) var(--space-6);
+  }
+  .opening {
+    display: block;
+    max-inline-size: 70rem;
+    padding-block: 0;
   }
 </style>
