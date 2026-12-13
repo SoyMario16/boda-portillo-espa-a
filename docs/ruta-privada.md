@@ -10,7 +10,7 @@
 | Integración sin configurar o temporalmente indisponible | HTTP 503 con un mensaje genérico |
 | Método distinto de GET o HEAD | HTTP 405 |
 
-La ruta aplica `Cache-Control: private, no-store`, `CDN-Cache-Control: no-store` y `Netlify-CDN-Cache-Control: no-store`. También aplica `X-Robots-Tag: noindex, nofollow`, `Referrer-Policy: no-referrer` y una política de contenido que bloquea scripts, formularios y recursos de otros orígenes. Las vistas previas de mensajería reciben metadatos genéricos. Cuando se configura un origen HTTPS, Open Graph apunta a la portada y a la gráfica de boda aprobada. [Precedencia de caché en Netlify](https://docs.netlify.com/build/caching/caching-overview/#header-precedence)
+La ruta aplica `Cache-Control: private, no-store`, `CDN-Cache-Control: no-store` y `Netlify-CDN-Cache-Control: no-store`. También aplica `X-Robots-Tag: noindex, nofollow` y `Referrer-Policy: no-referrer`. La política de contenido permite scripts del mismo origen en la respuesta válida para abrir el sobre. Bloquea scripts en línea, formularios y recursos de otros orígenes. Las vistas previas de mensajería reciben metadatos genéricos. Cuando se configura un origen HTTPS, Open Graph apunta a la portada y a la gráfica de boda aprobada. [Precedencia de caché en Netlify](https://docs.netlify.com/build/caching/caching-overview/#header-precedence)
 
 ## Verificación local
 

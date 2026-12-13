@@ -1,0 +1,125 @@
+---
+import WeddingTitle from '../Hero/WeddingTitle.astro';
+---
+
+<section class="envelope-screen" data-envelope aria-label="Sobre de la invitación">
+  <div class="envelope-copy">
+    <WeddingTitle />
+  </div>
+
+  <div class="envelope-stage">
+    <div class="envelope-art" aria-hidden="true">
+      <svg class="papeterie" viewBox="0 0 480 322" fill="none" focusable="false">
+        <defs>
+          <linearGradient id="sobre-fondo" x2="0" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#AE9678" /><stop offset="1" stop-color="#DFCFB8" />
+          </linearGradient>
+          <linearGradient id="sobre-frente" x1=".24" y1="0" x2=".76" y2="1">
+            <stop stop-color="#F4ECD9" /><stop offset="1" stop-color="#D4BE9F" />
+          </linearGradient>
+          <linearGradient id="sobre-solapa" x2=".36" y2="1">
+            <stop stop-color="#FBF2DE" /><stop offset="1" stop-color="#DCC5A5" />
+          </linearGradient>
+          <filter id="sobre-papel" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer><feFuncA type="linear" slope=".26" /></feComponentTransfer>
+            <feComposite in2="SourceAlpha" operator="in" result="fibra" />
+            <feBlend in="SourceGraphic" in2="fibra" mode="multiply" />
+          </filter>
+        </defs>
+        <rect x="2" y="52" width="476" height="267" rx="10" fill="url(#sobre-fondo)" filter="url(#sobre-papel)" />
+        <g data-letter>
+          <rect x="51" y="66" width="378" height="235" rx="3" fill="#FCF7EC" stroke="#B49767" />
+          <rect x="62" y="77" width="356" height="213" rx="2" stroke="#B49767" opacity=".65" />
+          <path d="m240 92 7 7-7 7-7-7z" fill="#B49767" />
+          <text x="240" y="154" text-anchor="middle" class="letter-mark">M &amp; D</text>
+          <path d="M206 171h68" stroke="#B49767" />
+        </g>
+        <path d="M2 64Q2 52 14 52L240 216 466 52Q478 52 478 64V307Q478 319 466 319H14Q2 319 2 307Z" fill="url(#sobre-frente)" filter="url(#sobre-papel)" />
+        <path d="M8 311 217 156Q240 139 263 156L472 311" stroke="#AE9270" stroke-opacity=".5" stroke-width="2" />
+        <path d="M9 309 218 154Q240 137 262 154L471 309" stroke="#FFF9E9" stroke-opacity=".8" />
+        <g class="flap" data-flap>
+          <path d="M2 61Q2 52 13 52H467Q478 52 478 61Q476 87 450 108L268 226Q240 245 212 226L30 108Q4 87 2 61Z" fill="url(#sobre-solapa)" filter="url(#sobre-papel)" />
+          <path d="M12 62H468M14 75Q20 90 36 101L215 219Q240 236 265 219L444 101Q460 90 466 75" stroke="#FFF8E6" stroke-opacity=".85" />
+        </g>
+      </svg>
+      <span class="seal" data-seal><img src="/illustrations/sello.svg" alt="" width="88" height="88" /></span>
+    </div>
+    <div data-envelope-controls></div>
+  </div>
+
+  <div class="actions">
+    <a href="#portada" data-envelope-skip class="ui-button" data-variant="secondary">Omitir apertura</a>
+  </div>
+</section>
+
+<script>
+  import { createElement } from 'react';
+  import { createRoot } from 'react-dom/client';
+  import EnvelopeControls from './EnvelopeControls';
+
+  const envelope = document.querySelector<HTMLElement>('[data-envelope]');
+  const controls = envelope?.querySelector('[data-envelope-controls]');
+  const skip = envelope?.querySelector<HTMLAnchorElement>('[data-envelope-skip]');
+  const heading = document.getElementById('portada');
+  if (envelope && controls && skip && heading && location.hash !== '#portada') {
+    createRoot(controls).render(createElement(EnvelopeControls, { envelope, heading, skip }));
+  }
+</script>
+
+<style>
+  .envelope-screen {
+    display: grid;
+    gap: var(--space-8);
+    align-content: center;
+    justify-items: center;
+    min-block-size: 100svh;
+    padding-block: var(--space-8);
+    text-align: center;
+  }
+  .envelope-screen[hidden] { display: none; }
+  .envelope-copy { display: grid; gap: var(--space-4); }
+  .envelope-stage { position: relative; inline-size: min(100%, 37rem); isolation: isolate; }
+  .envelope-art { position: relative; filter: drop-shadow(0 1.1rem 1.35rem rgb(81 67 51 / 22%)); }
+  .papeterie { display: block; inline-size: 100%; overflow: visible; }
+  .flap { filter: drop-shadow(0 5px 4px rgb(81 67 51 / 30%)); }
+  .letter-mark { fill: var(--color-ink); font: 44px var(--font-display); }
+  .seal {
+    position: absolute;
+    display: grid;
+    inline-size: 21%;
+    padding: .25rem;
+    border: 1px solid #DCCAAB;
+    border-radius: 47% 53% 46% 54% / 53% 46% 54% 47%;
+    background: linear-gradient(145deg, #EBD7AF, #986D41 64%, #C29D65);
+    box-shadow: inset 0 0 0 2px rgb(255 248 217 / 30%), 0 .5rem .7rem rgb(72 44 20 / 35%);
+    inset-block-start: 68%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%) rotate(-7deg);
+  }
+  .seal img { inline-size: 100%; block-size: auto; }
+  .envelope-stage :global(.envelope-open.ui-button) {
+    position: absolute;
+    inset: 16% 0 0;
+    align-items: end;
+    padding-block-end: 6%;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .envelope-stage :global(.envelope-open span) {
+    padding: .22em .85em;
+    border: 1px solid rgb(81 67 51 / 35%);
+    border-radius: 2em;
+    background: var(--color-canvas);
+  }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+  [data-envelope-controls]:empty { display: none; }
+
+  @media (min-width: 48rem) {
+    .envelope-screen { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); align-items: center; justify-items: start; text-align: start; }
+    .envelope-stage { grid-area: 1 / 2 / span 2; justify-self: end; }
+    .actions { justify-content: start; }
+  }
+</style>

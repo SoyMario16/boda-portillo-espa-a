@@ -1,5 +1,7 @@
 ---
 import InvitationLayout from '../../layouts/InvitationLayout.astro';
+import Envelope from '../../components/sections/Envelope/Envelope.astro';
+import Hero from '../../components/sections/Hero/Hero.astro';
 import { resolveInvitationPage } from '../../server/services/resolveInvitationPage';
 
 export const prerender = false;
@@ -16,17 +18,13 @@ if (message) Astro.response.status = message.status;
 if (result.kind === 'rate-limited') Astro.response.headers.set('Retry-After', '60');
 ---
 
-<InvitationLayout>
+<InvitationLayout opening={result.kind === 'available'}>
   {
     result.kind === 'available' ? (
-      <section>
-        <h1>{result.invitation.displayName}</h1>
-        <p>
-          {result.invitation.reservedPasses === 1
-            ? 'Hemos reservado 1 pase para ti.'
-            : `Hemos reservado ${result.invitation.reservedPasses} pases para ustedes.`}
-        </p>
-      </section>
+      <>
+        <Envelope />
+        <Hero {...result.invitation} />
+      </>
     ) : (
       <section>
         <h1>{message?.title}</h1>
