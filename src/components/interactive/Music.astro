@@ -1,0 +1,36 @@
+---
+import type { MusicTrack } from '../../config/music';
+
+interface Props { track?: MusicTrack }
+const { track } = Astro.props;
+const valid = track && /^\/audio\/[A-Za-z0-9_-]+\.(mp3|m4a|ogg|wav)$/.test(track.path);
+---
+
+{valid && (
+  <aside class="music" aria-label="Audio de la invitación" data-music-source={track.path}>
+    <p>{track.title}</p>
+    <audio id="invitacion-audio" preload="none" loop></audio>
+    <div data-audio-controls></div>
+  </aside>
+)}
+
+<script>
+  import { createElement } from 'react';
+  import { createRoot } from 'react-dom/client';
+
+  const music = document.querySelector<HTMLElement>('[data-music-source]');
+  const source = music?.dataset.musicSource;
+  const audio = music?.querySelector('audio');
+  const controls = music?.querySelector('[data-audio-controls]');
+  if (audio && source && controls) {
+    void import('./AudioControl').then(({ default: AudioControl }) =>
+      createRoot(controls).render(createElement(AudioControl, { audio, source })),
+    ).catch(() => { /* Reading the invitation does not depend on the player. */ });
+  }
+</script>
+
+<style>
+  .music { display: grid; justify-items: center; gap: var(--space-2); text-align: center; padding-block: var(--space-6); }
+  .music :global(.audio-status:not(:empty)) { margin-block-start: var(--space-2); font-size: var(--text-small); }
+  .music :global(.audio-status:empty) { margin: 0; }
+</style>

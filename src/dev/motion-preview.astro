@@ -1,0 +1,25 @@
+---
+import InvitationLayout from '../layouts/InvitationLayout.astro';
+import EditorialMotion from '../components/interactive/EditorialMotion.astro';
+import Music from '../components/interactive/Music.astro';
+import EventDetails from '../components/sections/EventDetails/EventDetails.astro';
+import Finale from '../components/sections/Finale/Finale.astro';
+import { eventFixture } from './event-fixture';
+
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+
+<InvitationLayout opening>
+  <header>
+    <h1>Demostración de movimiento y audio</h1>
+    <Music track={{ path: '/audio/prueba-43.wav', title: 'Tono de prueba · datos ficticios' }} />
+  </header>
+  <EventDetails details={eventFixture} calendarPath="/__evento/boda.ics" />
+  <Finale />
+  <EditorialMotion />
+</InvitationLayout>
+
+<style>
+  header { padding-block: var(--space-8); }
+  h1 { text-align: center; font: 400 var(--text-heading) / 1.2 var(--font-display); }
+</style>

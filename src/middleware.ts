@@ -15,7 +15,7 @@ export const onRequest = defineMiddleware(async ({ request, routePattern, url },
   headers.set('X-Robots-Tag', 'noindex, nofollow')
   headers.set('Referrer-Policy', 'no-referrer')
   const scripts = response.status === 200 ? "'self'" : "'none'"
-  headers.set('Content-Security-Policy', `default-src 'none'; script-src ${scripts}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`)
+  headers.set('Content-Security-Policy', `default-src 'none'; script-src ${scripts}; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; media-src ${scripts}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`)
 
   return new Response(request.method === 'HEAD' ? null : response.body, {
     status: response.status,

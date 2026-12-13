@@ -1,0 +1,41 @@
+<script>
+  const scope = document.querySelector<HTMLElement>('main');
+  const title = scope?.querySelector('[data-editorial-title]');
+  const reduction = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let observer: IntersectionObserver | undefined;
+  let revert: (() => void) | undefined;
+  let generation = 0;
+
+  function stop() {
+    generation++;
+    observer?.disconnect();
+    revert?.();
+    revert = undefined;
+  }
+
+  function start() {
+    stop();
+    if (!scope || !title || reduction.matches || !('IntersectionObserver' in window)) return;
+    const revision = generation;
+    observer = new IntersectionObserver((entries) => {
+      if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
+      observer?.disconnect();
+      void import('../../animations/editorial').then(({ animateEditorial }) => {
+        if (revision === generation && !reduction.matches) revert = animateEditorial(scope);
+      }).catch(() => { /* The original markup stays visible. */ });
+    }, { rootMargin: '160px 0px' });
+    observer.observe(title);
+  }
+
+  reduction.addEventListener('change', start);
+  window.addEventListener('pagehide', () => {
+    stop();
+    reduction.removeEventListener('change', start);
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    reduction.addEventListener('change', start);
+    start();
+  });
+  start();
+</script>

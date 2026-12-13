@@ -142,6 +142,7 @@ test('alterna enlaces, recarga en el mismo navegador y mantiene la portada gené
   await expect(page.getByRole('link', { name: /Descargar calendario/ })).toHaveAttribute('href', '/api/calendar.ics')
   await expect(page.getByRole('link', { name: /Google Calendar/ })).toHaveCount(0)
   await expect(page.locator('.countdown-units')).toBeVisible()
+  await expect(page.locator('audio, [data-music-source]')).toHaveCount(0)
   await expect(page.getByRole('heading', { name: 'Lluvia de sobres' })).toHaveCount(0)
   await expect(page.locator('main em')).toHaveCount(0)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
@@ -279,7 +280,7 @@ test('los recursos públicos y los logs de la función excluyen credenciales y d
   const sensitive = [familyA, familyB, invitationA, invitationB, token, linkB.pathname.slice(3), hashInvitationToken(token),
     secret, accessSecret, eventId]
   const clientOnlyForbidden = [...sensitive, 'resolve_invitation', 'consume_invitation_access', 'Salón de demostración']
-  for (const path of ['/__evento', '/__evento/boda.ics']) {
+  for (const path of ['/__evento', '/__evento/boda.ics', '/__movimiento', '/audio/prueba-43.wav']) {
     const response = await invoke(new Request(new URL(path, siteUrl)), { ip: '192.0.2.38' })
     expect(response.status).toBe(404)
     expect(await response.text()).not.toContain('Salón de demostración')
