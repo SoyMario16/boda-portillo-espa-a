@@ -7,7 +7,8 @@
 | 1.3 · Arquitectura, configuración y pipeline de calidad | Aprobada e integrada | `feature/fase-1-3-arquitectura`, merge `ebf629d` en `develop` | Mario Palma aprobó la subfase y autorizó su integración el 12 de diciembre de 2026. [Arquitectura y entornos](arquitectura.md), [ADR-001](adr/001-astro-netlify.md) y [ADR-002](adr/002-dependencias-ci.md). |
 | 2.1 · Validación de requisitos y contenido editorial | Aprobada e integrada | `feature/fase-2-1-requisitos-contenido`, merge `3a43f19` en `develop` | Mario Palma aprobó la entrega documental y autorizó su integración el 12 de diciembre de 2026. [Ficha de decisiones y borradores](contenido.md). |
 | 2.2 · Sistema de diseño y prototipo Figma | Aprobada e integrada | `feature/fase-2-2-diseno-prototipo`, merge `19fc9f6` en `develop` | Mario Palma confirmó la rama y autorizó publicar su integración en `develop` el 12 de diciembre de 2026. [Diseño y prototipo](diseno-uiux.md) y [recursos visuales](recursos-visuales.md). |
-| 2.3 · Tokens visuales y recursos originales | Aprobada | `feature/fase-2-3-tokens-recursos`, base `develop` en `19fc9f6` | Mario Palma aprobó los cambios y autorizó integrarlos en `develop` el 12 de diciembre de 2026. [Recursos y catálogo local](recursos-visuales.md). |
+| 2.3 · Tokens visuales y recursos originales | Aprobada e integrada | `feature/fase-2-3-tokens-recursos`, merge `186d26b` en `develop` | Mario Palma aprobó los cambios y autorizó integrarlos en `develop` el 12 de diciembre de 2026. [Recursos y catálogo local](recursos-visuales.md). |
+| 3.1 · Supabase local y modelo de datos | Aprobada | `feature/fase-3-1-supabase-modelo-datos`, base `develop` en `186d26b` | Mario Palma aprobó la subfase y autorizó su integración en `develop` en la conversación del proyecto el 12 de diciembre de 2026. [Entorno local y verificación](supabase-local.md). |
 
 ### Evidencia de la subfase 1.2
 
@@ -42,6 +43,12 @@
 - `npm run check` verificó 17 archivos sin errores ni advertencias. Vitest pasó 3/3 y Playwright 6/6. El catálogo cabe a 320, 390, 430 y 1440 px. Se verificaron el teclado, el foco visible, el movimiento reducido, las ayudas y errores de campo, y cero incidencias de axe en las reglas seleccionadas.
 - `npm run build` pasó. La función SSR empaquetada devolvió 404 para `/__ui` y 200 para `/`. El build contiene tres archivos WOFF2, ambas licencias y la gráfica Open Graph. El manifiesto de dependencias, el lockfile y las fuentes v1.0 conservaron su contenido.
 - El límite de llamadas de Figma Starter impidió repetir la exportación directa. Se usaron la geometría y las referencias visuales aprobadas en 2.2. La captura adicional del catálogo quedó sin ejecutar por el límite de la revisión automática. Las comprobaciones de navegador anteriores sí se completaron.
+
+### Evidencia de la subfase 3.1
+
+- Supabase CLI 3.6.0 y PostgreSQL 17 aplicaron las dos migraciones y el seed al iniciar y al reiniciar la base local. Se verificaron un evento y dos familias ficticias. Los tipos regenerados coincidieron con los entregados.
+- Las 45 aserciones pgTAP pasaron. PostgREST devolvió HTTP 401 y SQLSTATE `42501` tanto para la lectura como para la escritura anónimas. Cuatro pruebas con dos conexiones verificaron ambas órdenes de confirmación y reducción de cupo bajo `READ COMMITTED` y `REPEATABLE READ`.
+- Vitest pasó 3/3, Astro revisó 18 archivos sin observaciones y el build generó la función SSR. La ejecución se limitó al entorno local. [Comandos y modelo](supabase-local.md).
 
 ## Cómo registrar una entrega
 
