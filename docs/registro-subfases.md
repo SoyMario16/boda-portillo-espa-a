@@ -9,7 +9,8 @@
 | 2.2 · Sistema de diseño y prototipo Figma | Aprobada e integrada | `feature/fase-2-2-diseno-prototipo`, merge `19fc9f6` en `develop` | Mario Palma confirmó la rama y autorizó publicar su integración en `develop` el 12 de diciembre de 2026. [Diseño y prototipo](diseno-uiux.md) y [recursos visuales](recursos-visuales.md). |
 | 2.3 · Tokens visuales y recursos originales | Aprobada e integrada | `feature/fase-2-3-tokens-recursos`, merge `186d26b` en `develop` | Mario Palma aprobó los cambios y autorizó integrarlos en `develop` el 12 de diciembre de 2026. [Recursos y catálogo local](recursos-visuales.md). |
 | 3.1 · Supabase local y modelo de datos | Aprobada e integrada | `feature/fase-3-1-supabase-modelo-datos`, merge `400516c` en `develop` | Mario Palma aprobó la subfase y autorizó su integración en `develop` en la conversación del proyecto el 12 de diciembre de 2026. [Entorno local y verificación](supabase-local.md). |
-| 3.2 · Servicio de invitaciones y tokens opacos | Aprobada | `feature/fase-3-2-invitaciones-tokens`, base `develop` en `400516c` | Mario Palma aprobó la subfase y autorizó su integración en `develop` en la conversación del proyecto el 12 de diciembre de 2026. [Servicio y verificación](servicio-invitaciones.md). |
+| 3.2 · Servicio de invitaciones y tokens opacos | Aprobada e integrada | `feature/fase-3-2-invitaciones-tokens`, merge `ac02470` en `develop` | Mario Palma aprobó la subfase y autorizó su integración en `develop` en la conversación del proyecto el 12 de diciembre de 2026. [Servicio y verificación](servicio-invitaciones.md). |
+| 3.3 · Ruta SSR privada y contrato de presentación | Aprobada | `feature/fase-3-3-ruta-ssr-privada`, base `develop` en `ac02470` | Mario Palma aprobó la subfase y autorizó su integración en `develop` el 13 de diciembre de 2026. [Contrato y verificación](ruta-privada.md). |
 
 ### Evidencia de la subfase 1.2
 
@@ -56,6 +57,11 @@
 - La base local recibió la migración nueva sobre 3.1. La regeneración de tipos incorporó las tres RPC y el acceso a esas funciones quedó reservado al servidor.
 - Vitest pasó 10 pruebas unitarias y cinco de integración a través de PostgREST. Se comprobó aislamiento entre grupos y eventos, caducidad, revocación, conservación del RSVP y del historial, colisiones, reemisión concurrente y uso del límite desde dos conexiones.
 - pgTAP pasó 53 aserciones, incluidas las 45 de 3.1. Astro revisó 25 archivos sin observaciones y el build generó la función SSR. La prueba de la ruta privada y de los logs del hosting corresponde a 3.3. [Comandos de verificación](servicio-invitaciones.md#verificación-local).
+
+### Evidencia de la subfase 3.3
+
+- Cuatro pruebas de Chromium y del artefacto SSR local verificaron navegación alternada y recarga con dos familias, escapado de HTML, portada genérica y cabeceras privadas. También comprobaron estados HTTP 404, 405, 429 y 503.
+- La vista previa de mensajería y las consultas GET y HEAD conservaron el RSVP. Se inspeccionaron los metadatos, los recursos públicos y la salida de la función para verificar la ausencia de datos de familias y credenciales. El CDN y la retención real de logs del hosting requieren un Deploy Preview autorizado. [Verificación y retención](ruta-privada.md).
 
 ## Cómo registrar una entrega
 

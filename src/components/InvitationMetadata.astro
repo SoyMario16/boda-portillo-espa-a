@@ -1,0 +1,22 @@
+---
+import { SITE_URL } from 'astro:env/server';
+
+const configuredUrl = SITE_URL ? URL.parse(SITE_URL) : null;
+const origin = configuredUrl?.protocol === 'https:' && !configuredUrl.username && !configuredUrl.password
+  ? configuredUrl.origin
+  : null;
+---
+
+<meta name="description" content="Consulta los detalles de tu invitación." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Invitación de boda" />
+<meta property="og:description" content="Consulta los detalles de tu invitación." />
+{
+  origin && (
+    <>
+      <meta property="og:url" content={new URL('/', origin).href} />
+      <meta property="og:image" content={new URL('/og/mario-y-dorita.png', origin).href} />
+      <meta property="og:image:alt" content="Monograma de la boda" />
+    </>
+  )
+}

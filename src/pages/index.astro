@@ -1,5 +1,6 @@
 ---
 import StackCheck from '../components/StackCheck';
+import InvitationMetadata from '../components/InvitationMetadata.astro';
 import '../styles/global.css';
 
 // Ejercita el renderizado bajo demanda y el empaquetado del adaptador.
@@ -12,6 +13,7 @@ export const prerender = false;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Verificación técnica</title>
+    <InvitationMetadata />
   </head>
   <body>
     <main class="mx-auto max-w-xl p-6">

@@ -24,7 +24,8 @@ Los endpoints y el código Astro del servidor componen sus dependencias. El fluj
 | `WEDDING_TIMEZONE` | Cliente, pública | Zona de referencia con valor predeterminado `America/Guatemala`. |
 | `SITE_URL` | Servidor, pública | URL canónica del entorno cuando esté confirmada. |
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | Servidor, runtime | Configuración de Supabase con acceso restringido al servidor en esta base. La naturaleza publicable de la clave no cambia. |
-| `SUPABASE_SECRET_KEY` | Servidor, runtime | Credencial privilegiada. Su uso futuro exige autorización explícita en servidor. |
+| `SUPABASE_SECRET_KEY` | Servidor, runtime | Credencial privilegiada que usa el repositorio de invitaciones para la consulta SSR. |
+| `INVITATION_EVENT_ID`, `INVITATION_RATE_LIMIT_SECRET` | Servidor, runtime | Evento consultado por la ruta privada y secreto de 32 bytes para el limitador persistente. [Contrato de la ruta SSR](ruta-privada.md). |
 | `WHATSAPP_NUMBER` | Servidor, runtime | Número pendiente de aprobación. Se expondrá únicamente mediante el enlace autorizado cuando corresponda. |
 
 Astro separa el módulo público `astro:env/client` del módulo exclusivo de servidor `astro:env/server`. Los consumidores futuros de las variables opcionales deben validar su presencia al activar la integración. La página técnica y el endpoint de salud funcionan con las variables de servidor ausentes. Mantén los valores locales en `.env`, ignorado por Git. [Variables de entorno en Astro](https://docs.astro.build/en/guides/environment-variables/)

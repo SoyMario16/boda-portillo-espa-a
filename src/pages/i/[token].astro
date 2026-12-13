@@ -1,0 +1,47 @@
+---
+import InvitationLayout from '../../layouts/InvitationLayout.astro';
+import { resolveInvitationPage } from '../../server/services/resolveInvitationPage';
+
+export const prerender = false;
+
+const result = await resolveInvitationPage(Astro.params.token ?? '', () => Astro.clientAddress);
+const messages = {
+  invalid: { status: 404, title: 'Invitación no disponible', detail: 'Pide a quien te invitó que revise tu enlace.' },
+  'rate-limited': { status: 429, title: 'Espera un momento', detail: 'Vuelve a abrir el enlace en un minuto.' },
+  unavailable: { status: 503, title: 'Invitación temporalmente no disponible', detail: 'Vuelve a intentarlo más tarde.' },
+} as const;
+
+const message = result.kind === 'available' ? null : messages[result.kind];
+if (message) Astro.response.status = message.status;
+if (result.kind === 'rate-limited') Astro.response.headers.set('Retry-After', '60');
+---
+
+<InvitationLayout>
+  {
+    result.kind === 'available' ? (
+      <section>
+        <h1>{result.invitation.displayName}</h1>
+        <p>
+          {result.invitation.reservedPasses === 1
+            ? 'Hemos reservado 1 pase para ti.'
+            : `Hemos reservado ${result.invitation.reservedPasses} pases para ustedes.`}
+        </p>
+      </section>
+    ) : (
+      <section>
+        <h1>{message?.title}</h1>
+        <p>{message?.detail}</p>
+      </section>
+    )
+  }
+</InvitationLayout>
+
+<style>
+  h1 {
+    margin-block-end: var(--space-4);
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+    overflow-wrap: anywhere;
+  }
+</style>

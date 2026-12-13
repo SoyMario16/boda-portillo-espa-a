@@ -1,0 +1,229 @@
+import { readFile, readdir } from 'node:fs/promises'
+import { createServer } from 'node:http'
+import { extname, resolve, sep } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { format } from 'node:util'
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+import { createClient } from '@supabase/supabase-js'
+import { SupabaseInvitationRepository } from '../../src/server/repositories/SupabaseInvitationRepository'
+import { createInvitationToken, hashInvitationToken } from '../../src/server/security/invitation-token'
+import { InvitationService } from '../../src/server/services/InvitationService'
+import type { Database } from '../../src/types/database'
+
+const url = URL.parse(process.env.SUPABASE_URL ?? '')
+const secret = process.env.SUPABASE_SECRET_KEY
+const accessSecret = process.env.INVITATION_RATE_LIMIT_SECRET
+const siteUrl = process.env.SITE_URL
+const eventId = process.env.INVITATION_EVENT_ID
+if (!url || url.hostname !== '127.0.0.1' || !secret || !accessSecret || !siteUrl || !eventId) {
+  throw new Error('Prepara el Supabase local y las variables de la prueba SSR.')
+}
+
+const client = createClient<Database>(url.origin, secret, {
+  auth: { autoRefreshToken: false, persistSession: false },
+})
+const service = new InvitationService(new SupabaseInvitationRepository(client), { eventId, siteUrl, accessSecret })
+const dist = resolve('dist')
+const familyA = 'Familia ficticia A <em>invitada</em>'
+const familyB = 'Familia ficticia B'
+const privateHeaders = {
+  'cache-control': 'private, no-store',
+  'cdn-cache-control': 'no-store',
+  'netlify-cdn-cache-control': 'no-store',
+  'x-robots-tag': 'noindex, nofollow',
+  'referrer-policy': 'no-referrer',
+}
+
+type Handler = (request: Request, context: { ip?: string }) => Promise<Response>
+let invoke: Handler
+let origin: string
+let linkA: URL
+let linkB: URL
+let revokedLink: URL
+let invitationA: string
+let invitationB: string
+let server: ReturnType<typeof createServer>
+
+test.beforeAll(async () => {
+  const { error } = await client.from('events').insert({
+    id: eventId, slug: `evento-preview-${eventId}`, couple_display_name: 'Pareja ficticia',
+    rsvp_deadline_at: new Date(Date.now() - 3_600_000).toISOString(),
+    invitation_expires_at: new Date(Date.now() + 3_600_000).toISOString(),
+  })
+  if (error) throw new Error('No se pudo preparar el evento ficticio.')
+
+  const a = await service.issue({ displayName: familyA, reservedPasses: 1 })
+  const b = await service.issue({ displayName: familyB, reservedPasses: 4 })
+  const revoked = await service.issue({ displayName: 'Familia ficticia revocada', reservedPasses: 2 })
+  invitationA = a.invitationId
+  invitationB = b.invitationId
+  linkA = new URL(a.url)
+  linkB = new URL(b.url)
+  revokedLink = new URL(revoked.url)
+  const updates = await Promise.all([
+    client.from('invitations').update({ active: false }).eq('id', revoked.invitationId),
+    client.from('rsvps').insert({ invitation_id: invitationB, status: 'confirmed', attendee_count: 2, source: 'web' }),
+  ])
+  if (updates.some((update) => update.error)) throw new Error('No se pudieron completar los fixtures de SSR.')
+
+  const moduleUrl = pathToFileURL(resolve('.netlify/v1/functions/ssr/ssr.mjs')).href
+  const entry: { default: Handler } = await import(moduleUrl)
+  invoke = entry.default
+  const mime = new Map([
+    ['.css', 'text/css'], ['.js', 'text/javascript'], ['.png', 'image/png'], ['.woff2', 'font/woff2'],
+  ])
+  server = createServer(async (request, outgoing) => {
+    try {
+      const requestUrl = new URL(request.url ?? '/', origin)
+      const file = resolve(dist, `.${decodeURIComponent(requestUrl.pathname)}`)
+      const contentType = mime.get(extname(file))
+      if (contentType && file.startsWith(dist + sep)) {
+        outgoing.writeHead(200, { 'Content-Type': contentType })
+        outgoing.end(await readFile(file))
+        return
+      }
+      const headers = new Headers(Object.entries(request.headers).flatMap(([key, value]) =>
+        typeof value === 'string' ? [[key, value]] : []))
+      const response = await invoke(new Request(requestUrl, { method: request.method, headers }), {
+        ip: request.socket.remoteAddress,
+      })
+      outgoing.writeHead(response.status, Object.fromEntries(response.headers))
+      outgoing.end(Buffer.from(await response.arrayBuffer()))
+    } catch {
+      if (!outgoing.headersSent) outgoing.writeHead(500)
+      outgoing.end()
+    }
+  })
+  await new Promise<void>((ready) => server.listen(0, '127.0.0.1', ready))
+  const address = server.address()
+  if (!address || typeof address === 'string') throw new Error('No se pudo iniciar la vista previa local.')
+  origin = `http://127.0.0.1:${address.port}`
+})
+
+test.afterAll(async () => {
+  if (server) await new Promise<void>((done) => server.close(() => done()))
+})
+
+function expectPrivate(headers: Headers) {
+  for (const [key, value] of Object.entries(privateHeaders)) expect(headers.get(key)).toBe(value)
+  expect(headers.get('set-cookie')).toBeNull()
+}
+
+async function invitationState() {
+  const ids = [invitationA, invitationB]
+  const [invitations, rsvps, history] = await Promise.all([
+    client.from('invitations').select('id,updated_at,active').in('id', ids).order('id'),
+    client.from('rsvps').select('*').in('invitation_id', ids).order('invitation_id'),
+    client.from('rsvp_history').select('id').in('invitation_id', ids).order('id'),
+  ])
+  if (invitations.error || rsvps.error || history.error) throw new Error('No se pudo verificar el estado de RSVP.')
+  return { invitations: invitations.data, rsvps: rsvps.data, history: history.data }
+}
+
+test('alterna enlaces, recarga en el mismo navegador y mantiene la portada genérica', async ({ page }) => {
+  const externalRequests: string[] = []
+  page.on('request', (request) => {
+    if (new URL(request.url()).origin !== origin) externalRequests.push(request.resourceType())
+  })
+  await page.setViewportSize({ width: 320, height: 690 })
+  const response = await page.goto(origin + linkA.pathname)
+  expect(response?.status()).toBe(200)
+  expectPrivate(new Headers(response?.headers()))
+  await expect(page.getByRole('heading', { name: familyA, exact: true })).toBeVisible()
+  await expect(page.getByText('Hemos reservado 1 pase para ti.')).toBeVisible()
+  await expect(page.locator('main em, main script')).toHaveCount(0)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+
+  await page.goto(origin + linkB.pathname)
+  await expect(page.getByRole('heading', { name: familyB, exact: true })).toBeVisible()
+  await expect(page.getByText('Hemos reservado 4 pases para ustedes.')).toBeVisible()
+  await expect(page.getByRole('heading', { name: familyA })).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: familyB })).toBeVisible()
+  await page.goBack()
+  await expect(page.getByRole('heading', { name: familyA, exact: true })).toBeVisible()
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+  expect(violations).toEqual([])
+  expect(externalRequests).toEqual([])
+
+  await page.goto(origin)
+  await expect(page.getByRole('heading', { name: 'Verificación técnica' })).toBeVisible()
+  await expect(page.getByText(familyA)).toHaveCount(0)
+  await expect(page.getByText(familyB)).toHaveCount(0)
+})
+
+test('las vistas previas usan metadatos genéricos y GET, HEAD y POST preservan el RSVP', async () => {
+  const before = await invitationState()
+  const headers = { 'User-Agent': 'WhatsApp/2.26 Preview', Forwarded: 'for=192.0.2.100' }
+  for (const link of [linkA, linkB]) {
+    const preview = await invoke(new Request(link, { headers }), { ip: '192.0.2.31' })
+    expect(preview.status).toBe(200)
+    expectPrivate(preview.headers)
+    const html = await preview.text()
+    const head = html.slice(0, html.indexOf('</head>'))
+    expect(head).toContain('property="og:title" content="Invitación de boda"')
+    expect(head).toContain('name="robots" content="noindex, nofollow"')
+    expect([familyA, familyB, '/i/', invitationA, invitationB].some((value) => head.includes(value))).toBe(false)
+    expect(html.includes(link.pathname.slice(3))).toBe(false)
+    expect(html).not.toContain('<script')
+  }
+  const head = await invoke(new Request(linkB, { method: 'HEAD' }), { ip: '192.0.2.31' })
+  expect(head.status).toBe(200)
+  expectPrivate(head.headers)
+  expect(await head.text()).toBe('')
+  const post = await invoke(new Request(linkB, { method: 'POST' }), { ip: '192.0.2.31' })
+  expect(post.status).toBe(405)
+  expect(post.headers.get('allow')).toBe('GET, HEAD')
+  expectPrivate(post.headers)
+  expect(await invitationState()).toEqual(before)
+})
+
+test('presenta un error uniforme y mantiene las cabeceras ante limitación o fallo', async () => {
+  const html: string[] = []
+  for (const path of ['/i/manipulado', `/i/${createInvitationToken()}`, revokedLink.pathname]) {
+    const response = await invoke(new Request(new URL(path, siteUrl)), { ip: '192.0.2.33' })
+    expect(response.status).toBe(404)
+    expectPrivate(response.headers)
+    html.push(await response.text())
+  }
+  expect(new Set(html).size).toBe(1)
+  expect(html[0]).toContain('Invitación no disponible')
+  const unavailable = await invoke(new Request(linkA), {})
+  expect(unavailable.status).toBe(503)
+  expectPrivate(unavailable.headers)
+  const limited = await Promise.all(Array.from({ length: 61 }, (_, index) =>
+    invoke(new Request(new URL('/i/manipulado', linkA), {
+      headers: { 'X-Forwarded-For': `198.51.100.${index + 1}` },
+    }), { ip: '192.0.2.34' })))
+  const blocked = limited.find((response) => response.status === 429)
+  expect(blocked).toBeDefined()
+  if (!blocked) throw new Error('El limitador no respondió con HTTP 429.')
+  expectPrivate(blocked.headers)
+  expect(blocked.headers.get('retry-after')).toBe('60')
+})
+
+test('los recursos públicos y los logs de la función excluyen credenciales y datos de familias', async () => {
+  const token = linkA.pathname.slice(3)
+  const sensitive = [familyA, familyB, invitationA, invitationB, token, linkB.pathname.slice(3), hashInvitationToken(token),
+    secret, accessSecret, eventId]
+  const clientOnlyForbidden = [...sensitive, 'resolve_invitation', 'consume_invitation_access']
+  for (const file of await readdir(dist, { recursive: true, withFileTypes: true })) {
+    if (!file.isFile()) continue
+    const contents = await readFile(resolve(file.parentPath, file.name))
+    expect(clientOnlyForbidden.some((value) => contents.includes(value))).toBe(false)
+  }
+
+  const calls: string[] = []
+  const methods = ['log', 'debug', 'info', 'warn', 'error'] as const
+  const originals = methods.map((method) => console[method])
+  try {
+    for (const method of methods) console[method] = (...args: unknown[]) => { calls.push(format(...args)) }
+    const results = await Promise.all([linkA, revokedLink].map((link) => invoke(new Request(link), { ip: '192.0.2.35' })))
+    expect(results.map((item) => item.status)).toEqual([200, 404])
+    await Promise.all(results.map((item) => item.text()))
+  } finally {
+    methods.forEach((method, index) => { console[method] = originals[index]! })
+  }
+  expect(calls.some((entry) => sensitive.some((value) => entry.includes(value ?? '')))).toBe(false)
+})
