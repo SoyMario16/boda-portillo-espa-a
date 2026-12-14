@@ -1,11 +1,11 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(45);
+select plan(49);
 
 select is(current_setting('TimeZone'), 'UTC', 'the database runs in UTC');
 select is((select count(*) from events where slug = 'evento-demo'), 1::bigint, 'seed has one demo event');
-select is((select count(*) from invitations), 2::bigint, 'seed has two demo families');
+select is((select count(*) from invitations where event_id = '00000000-0000-4000-8000-000000000001'), 2::bigint, 'seed has two demo families');
 select is((select count(*) from pg_class where oid in (
   'events'::regclass, 'invitations'::regclass, 'rsvps'::regclass,
   'rsvp_history'::regclass, 'event_admins'::regclass
@@ -118,8 +118,15 @@ select throws_ok('select id from invitations', '42501', null, 'anon read fails')
 select throws_ok('insert into rsvps default values', '42501', null, 'anon write fails');
 reset role;
 
+-- Synthetic sessions with matching JWT claims for the restrictive membership policy.
+insert into auth.sessions(id,user_id,created_at)
+select id,id,now() from auth.users where id in (
+  '00000000-0000-4000-8000-000000000021','00000000-0000-4000-8000-000000000022',
+  '00000000-0000-4000-8000-000000000023'
+);
 set local role authenticated;
 do $$ begin perform set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000021', true); end $$;
+do $$ begin perform set_config('request.jwt.claims',json_build_object('session_id',auth.uid())::text,true); end $$;
 select results_eq('select slug from events', array['evento-demo'], 'an admin reads only their own event');
 select is((select count(id) from invitations), 2::bigint, 'invitations are limited to the assigned event');
 select is((select count(*) from rsvps), 1::bigint, 'RSVPs are limited to the assigned event');
@@ -127,12 +134,27 @@ select is((select count(*) from rsvp_history), 1::bigint, 'an admin can read onl
 select is((select count(*) from event_admins), 1::bigint, 'memberships are private to each assigned user');
 select throws_ok('select token_hash from invitations', '42501', null, 'an admin cannot read hashes as authenticated');
 select throws_ok('update invitations set active = false', '42501', null, 'an admin cannot write directly');
+reset role;
+update auth.sessions set created_at=now()-interval '8 hours' where id='00000000-0000-4000-8000-000000000021';
+set local role authenticated;
+select is((select count(*) from events),0::bigint,'expired session loses the event');
+do $$ begin perform set_config('request.jwt.claims','{}',true); end $$;
+select is((select count(*) from event_admins),0::bigint,'no membership without session');
 
 do $$ begin perform set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000022', true); end $$;
+do $$ begin perform set_config('request.jwt.claims',json_build_object('session_id',auth.uid())::text,true); end $$;
 select is((select count(*) from rsvps), 2::bigint, 'an operator can read RSVPs across assigned events');
 select is((select count(*) from rsvp_history), 0::bigint, 'an operator cannot read history');
+reset role;
+insert into auth.mfa_factors(id,user_id,factor_type,status,created_at,updated_at)
+values (gen_random_uuid(),'00000000-0000-4000-8000-000000000022','totp','verified',now(),now());
+set local role authenticated;
+select is((select count(*) from events),0::bigint,'a verified second factor requires aal2');
+do $$ begin perform set_config('request.jwt.claims',json_build_object('session_id',auth.uid(),'aal','aal2')::text,true); end $$;
+select is((select count(*) from events),2::bigint,'aal2 restores assigned event access');
 
 do $$ begin perform set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000023', true); end $$;
+do $$ begin perform set_config('request.jwt.claims',json_build_object('session_id',auth.uid())::text,true); end $$;
 select is((select count(*) from events), 0::bigint, 'an unassigned user cannot read any event');
 select is((select count(id) from invitations), 0::bigint, 'an unassigned user cannot read invitations');
 select is((select count(*) from rsvps), 0::bigint, 'an unassigned user cannot read RSVPs');

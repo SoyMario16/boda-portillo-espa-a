@@ -1,0 +1,58 @@
+---
+import '../styles/global.css'
+import Engraving from '../components/ui/Engraving.astro'
+const { title } = Astro.props
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Acceso privado</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <Engraving motif="flourish" />
+        <p>Administración del evento</p>
+        <h1>{title}</h1>
+      </header>
+      <slot />
+    </main>
+  </body>
+</html>
+<style>
+  body {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse at top, var(--color-canvas), var(--color-paper));
+    padding: 1.25rem;
+  }
+  main {
+    width: min(100%, 27rem);
+    min-width: 0;
+    padding: clamp(1.5rem, 6vw, 3rem);
+    background: var(--color-canvas);
+    border: 1px solid var(--color-champagne);
+    outline: 1px solid var(--color-champagne);
+    outline-offset: -7px;
+    box-shadow: var(--shadow-paper);
+  }
+  header { text-align: center; margin-bottom: 1.5rem; }
+  header :global(svg) { width: 8rem; margin: 0 auto 1rem; color: var(--color-gold); }
+  header p { font-size: .75rem; text-transform: uppercase; letter-spacing: .16em; }
+  h1 { font: italic 400 clamp(2rem, 6vw, 2.6rem)/1.2 var(--font-display); margin-top: .5rem; }
+  main :global(label) { display: block; margin-top: 1rem; }
+  main :global(input), main :global(button) {
+    width: 100%;
+    min-height: 3rem;
+    padding: .6rem .8rem;
+    border: 1px solid #96846e;
+  }
+  main :global(input) { margin-top: .3rem; background: white; }
+  main :global(button) { margin-top: 1.5rem; background: var(--color-ink); color: white; cursor: pointer; }
+  main :global(button:hover) { background: #392d20; }
+  main :global(:focus-visible) { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  main :global([role=alert]) { color: #882f22; }
+</style>

@@ -1,0 +1,20 @@
+---
+import Admin from '../../layouts/Admin.astro'
+export const prerender = false
+---
+<Admin title="Iniciar sesión">
+  {Astro.url.searchParams.has('error') &&
+    <p role="alert">No se pudo iniciar sesión. Revisa tus datos y tu autorización para este evento.</p>}
+  <form action="/api/admin/login" method="post">
+    <label>Correo electrónico
+      <input name="email" type="email" autocomplete="username" maxlength="254" required />
+    </label>
+    <label>Contraseña
+      <input name="password" type="password" autocomplete="current-password" maxlength="256" required />
+    </label>
+    <label>Código de verificación, si lo activaste
+      <input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" />
+    </label>
+    <button type="submit">Entrar al panel</button>
+  </form>
+</Admin>

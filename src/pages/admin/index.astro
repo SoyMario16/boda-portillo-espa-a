@@ -1,0 +1,13 @@
+---
+import Admin from '../../layouts/Admin.astro'
+export const prerender = false
+const { role } = Astro.locals.admin!
+---
+<Admin title="Sesión activa">
+  <p>Accediste al evento como <strong>{role === 'admin' ? 'administrador' : 'operador'}</strong>.</p>
+  <p>Las herramientas de gestión aún no están habilitadas.</p>
+  <form action="/api/admin/logout" method="post">
+    <button type="submit">Cerrar sesión</button>
+  </form>
+</Admin>
+<style>p + p { margin-top: .75rem; }</style>

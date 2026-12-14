@@ -2,6 +2,8 @@
 
 La subfase 3.1 usa la CLI 3.6.0 fijada en el repositorio, Docker y PostgreSQL 17. El proyecto local se llama `boda-portillo-espa-a`. La API usa el puerto 54321 y PostgreSQL el 54322. Las fechas de prueba corresponden a un evento ficticio de 2030.
 
+Desde 6.1 el registro público está deshabilitado y se admite TOTP. Para releer la configuración local tras actualizar, usa `npx supabase stop` conservando los datos, el comando de inicio de abajo y `npx supabase migration up --local`. Para actualizar una base existente omite el reset. La membresía exige [sesión vigente](acceso-admin.md).
+
 ## Inicio y reinicio
 
 Desde la raíz del repositorio, con las dependencias instaladas y Docker en ejecución:

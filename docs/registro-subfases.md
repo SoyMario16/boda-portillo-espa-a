@@ -128,6 +128,15 @@ Mario Palma autorizó la 5.3 tras aprobar la 5.2. Rama `feature/fase-5-3-whatsap
 - Sin número, la primera ejecución SSR pasó 7, falló en 2 y dejó 1 sin ejecutar. La espera de guardado superó cinco segundos y el siguiente trabajador falló al preparar el evento. La repetición aislada con evento nuevo pasó las 10 sin modificar código. Vigilar el tiempo de respuesta en CI. No se probaron teléfonos físicos ni la línea real.
 - Mario Palma aprobó la subfase 5.3 el 14 de diciembre de 2026 y autorizó subir la rama e integrarla en `develop`. Queda pendiente validar el destino real y el acceso del operador antes de publicar. No se enviaron mensajes. La siguiente subfase es 6.1 de autenticación y autorización administrativa, aún sin iniciar.
 
+### 14 de diciembre de 2026 · Subfase 6.1 aprobada
+
+Mario Palma solicitó la 6.1 tras aprobar la 5.3 y confirmó DP-09. Rama `feature/fase-6-1-auth-admin` sobre `b557903` de `develop`. [Informe y criterios de RF-18](acceso-admin.md).
+
+- Se reinició Supabase local conservando los datos y se ejecutó `supabase migration up --local` para aplicar la política de sesiones. Se comprobaron registro público deshabilitado y TOTP habilitado. `supabase test db` pasó las 102 comprobaciones de los cinco archivos. `npm exec -- vitest run --config vitest.integration.config.ts` pasó 10 pruebas.
+- `npm run check` sin diagnósticos y `npm run build` correcto. `npm test` pasó 25 pruebas. `npm exec -- playwright test` pasó 11 en desarrollo y `npm exec -- playwright test --config playwright.invitation.config.ts` pasó 13 con la función compilada. Total final de 161 comprobaciones.
+- El primer recorrido SSR compartió la configuración del evento entre suites. Pasaron dos pruebas, falló la preparación de la invitación y nueve no se ejecutaron. Se aislaron los proyectos de Playwright. El recorrido manual de Chromium mostró un 403 al enviar con origen nulo. Se conservó el origen en formularios del mismo sitio y se añadió una prueba de regresión. Se repitió la batería satisfactoriamente.
+- En navegador se verificó entrada y cierre a 390 y 1280 px, con 401 tras cerrar. La solicitud 31 recibió 429 y Retry-After de 60 segundos. Otra dirección siguió obteniendo 401. Pendientes dispositivos físicos y comprobación del autenticador real antes de producción. Sin cuentas reales ni despliegue. Mario Palma aprobó la 6.1 y autorizó publicar la rama e integrarla en `develop`. La 6.2 sigue sin iniciar.
+
 ## Cómo registrar una entrega
 
 Añade una entrada por subfase con su estado, rama, base, referencia revisada y entregables. Registra los criterios, comandos y resultados, las decisiones que cambian el alcance, los riesgos y la evidencia correspondiente. Para un RF verificado, indica versión, prueba, resultado y enlace a la evidencia. Registra la aprobación de Mario Palma con fecha y referencia antes de marcar el cierre.
