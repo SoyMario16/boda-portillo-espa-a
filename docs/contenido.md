@@ -36,7 +36,7 @@ Las casillas están abiertas. Mario coordina la validación y registra el acuerd
 | DP-06 · Niños y pases | Cada niño ocupa un pase. | Aprobado por Mario el 14/12/2026. |
 | DP-07 · Hora de corte | 06/01/2027 a las 00:00 de Guatemala, instante excluido. | Aprobado por Mario el 14/12/2026. |
 | DP-08 · Cambios y conflictos | Edición web hasta el cierre. El operador verifica discrepancias con el grupo y requiere confirmación explícita antes del cierre para sustituir una respuesta. | Aprobado por Mario Palma el 14/12/2026. |
-| DP-09 · Operación protegida | Acordar el mecanismo privado mínimo para gestionar grupos, pases, respuestas y reporte. Confirmar roles, acceso de los novios, exportaciones y si un panel completo forma parte del acuerdo comercial. | Mario con los novios. |
+| DP-09 · Operación protegida | Panel mínimo. El administrador gestiona y exporta. El operador registra respuestas. Sin acceso adicional para los novios. | Mario Palma aprobó el [ADR-003](adr/003-acceso-administrativo.md) el 14/12/2026. |
 | DP-12 · Vigencia | Aprobar cuándo expiran los enlaces, qué queda visible tras el cierre y hasta cuándo se ofrece acceso después de la boda. Confirmar también responsables de retención y retiro de datos. | Mario con los novios y el custodio designado. |
 
 ### Contenido y calendario

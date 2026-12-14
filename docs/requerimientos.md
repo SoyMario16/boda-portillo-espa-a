@@ -23,4 +23,4 @@ La [ficha de contenido de 2.1](contenido.md) reúne las preguntas para resolver 
 | RF-15 | Omitir la historia. La entrevista no aportó una frase especial. | Exclusión confirmada | Bienvenida y agradecimiento pueden incorporarse con texto aprobado. DP-10. |
 | RF-16 | Omitir vestimenta y colores reservados a invitados. | Exclusión confirmada | Champagne Luxury es la paleta de la interfaz. |
 | RF-17 | Omitir nombres de padres. | Exclusión vigente | La entrevista no aportó nombres. Cualquier inclusión requiere aprobación de cambio de alcance. |
-| RF-18 | Gestionar invitados, pases y RSVP por un mecanismo privado. | Operación mínima necesaria, panel completo propuesto | Deben acordarse el mecanismo, los permisos y el acceso de los novios. DP-04, DP-08 y DP-09. |
+| RF-18 | Gestionar invitados, pases y RSVP por un mecanismo privado. | Panel mínimo aprobado, sin panel completo | Acceso por evento según [DP-09](adr/003-acceso-administrativo.md). La operación de WhatsApp sigue DP-04 y DP-08. |

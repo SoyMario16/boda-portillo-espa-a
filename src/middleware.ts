@@ -1,6 +1,11 @@
 import { defineMiddleware } from 'astro:middleware'
+import { guardAdmin } from './server/auth/guard'
 
-export const onRequest = defineMiddleware(async ({ request, routePattern, url }, next) => {
+const adminPath = /^\/(?:api\/)?admin(?:\/|$)/
+
+export const onRequest = defineMiddleware(async (context, next) => {
+  const { request, routePattern, url } = context
+  if (adminPath.test(routePattern) || adminPath.test(url.pathname)) return guardAdmin(context, next)
   if (routePattern !== '/i/[token]' && !url.pathname.startsWith('/i/')) return next()
 
   const readable = request.method === 'GET' || request.method === 'HEAD'
