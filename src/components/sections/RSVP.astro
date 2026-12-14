@@ -1,0 +1,116 @@
+---
+import type { RsvpSnapshot } from '../../schemas/rsvp';
+import { eventTimeZone } from '../../utils/event-time';
+import { closedMessage, contactMessage, rsvpMessage } from '../interactive/rsvpMessage';
+import Engraving from '../ui/Engraving.astro';
+
+interface Props { displayName: string; reservedPasses: number; reply: RsvpSnapshot }
+const { displayName, reservedPasses, reply } = Astro.props;
+const deadline = reply.deadline ? new Date(reply.deadline) : null;
+const midnight = deadline?.toLocaleTimeString('en-GB', { timeZone: eventTimeZone, hourCycle: 'h23' }) === '00:00:00';
+const lastDay = deadline && new Date(deadline.getTime() - 1).toLocaleDateString('es-GT', {
+  timeZone: eventTimeZone, dateStyle: 'long',
+});
+---
+<section id="asistencia" aria-labelledby="titulo-rsvp">
+  <div class="response-paper">
+    <Engraving motif="flourish" />
+    <h2 id="titulo-rsvp" class="script">Tu asistencia</h2>
+    <p class="guest">{displayName}</p>
+    <p class="rubric">{reservedPasses} {reservedPasses === 1 ? 'pase reservado' : 'pases reservados'}</p>
+    {reply.mode === 'open' && deadline && <p>{midnight
+      ? `Puedes responder hasta el ${lastDay} inclusive (hora de Guatemala).`
+      : `Responde antes del ${deadline.toLocaleString('es-GT', { timeZone: eventTimeZone, dateStyle: 'long', timeStyle: 'short' })} (Guatemala).`}</p>}
+    <div data-rsvp={reply.mode === 'open' ? JSON.stringify({ initial: reply, passes: reservedPasses }) : undefined}>
+      <p class="reply-summary">{rsvpMessage(reply)}</p>
+      {reply.mode === 'open' ? <p>Para responder aquí necesitas JavaScript. {contactMessage}</p>
+        : <p>{reply.mode === 'closed' ? closedMessage : 'Esta respuesta requiere revisión manual para cambiarla. ' + contactMessage}</p>}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { createElement } from 'react';
+  import { createRoot } from 'react-dom/client';
+  const panel = document.querySelector<HTMLElement>('[data-rsvp]');
+  if (panel) {
+    const mount = async () => {
+      try {
+        const { default: RSVPForm } = await import('../interactive/RSVPForm');
+        const props = JSON.parse(panel.dataset.rsvp!);
+        createRoot(panel).render(createElement(RSVPForm, props));
+      } catch { /* Keep the server-rendered reply and contact instructions. */ }
+    };
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        void mount();
+      }, { rootMargin: '700px' });
+      observer.observe(panel);
+    } else void mount();
+  }
+</script>
+
+<style>
+  #asistencia {
+    padding: clamp(2rem,7vw,6rem) clamp(.7rem,4vw,3rem);
+    background: linear-gradient(120deg,#efdccaab,#fcf4e9b8),var(--relief) center/100% 100%,var(--blush);
+  }
+  .response-paper {
+    margin: auto;
+    max-width: 39rem;
+    padding: clamp(3.5rem,10vw,5rem) clamp(1.1rem,5vw,3rem) 2.6rem;
+    background: radial-gradient(ellipse at top,#fffefa,var(--color-canvas));
+    border-radius: 50% 50% .35rem .35rem / 6rem 6rem .35rem .35rem;
+    box-shadow: var(--letter-shadow);
+    outline: 1px solid var(--color-gold);
+    outline-offset: -.55rem;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .response-paper :global(svg) { margin: auto; }
+  .guest { font: italic 400 clamp(1.35rem,5vw,1.8rem)/1.25 var(--font-display); margin: 1.25rem 0 .5rem; }
+  .rubric { margin-bottom: .7rem; }
+  .response-paper :global(.reply-summary) {
+    margin: 1rem auto;
+    padding-block: .7rem;
+    border-block: 1px solid var(--color-champagne);
+    color: var(--bronze);
+    font-weight: 500;
+  }
+  .response-paper :global(.reply-notice:not(:empty)), .response-paper :global([role=alert]) { margin-block: .85rem; color: #6a3e22; }
+  .response-paper :global(fieldset) { min-width: 0; }
+  .response-paper :global(legend) { margin-inline: auto; font: italic 400 clamp(1.35rem,5vw,1.8rem)/1.4 var(--font-display); }
+  .response-paper :global(.options), .response-paper :global(.quantity) {
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+    align-items: center;
+    margin: .8rem auto;
+    flex-wrap: wrap;
+  }
+  .response-paper :global(.options label) {
+    cursor: pointer;
+    border: 1px solid var(--color-gold);
+    border-radius: 3rem;
+    padding: .65rem .8rem;
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    gap: .45rem;
+  }
+  .response-paper :global(.options label:has(:checked)) { background: var(--color-paper); border-color: var(--bronze); }
+  .response-paper :global(input[type=radio]) { accent-color: var(--bronze); width: 1.1rem; height: 1.1rem; }
+  .response-paper :global(select), .response-paper :global(input[type=number]) {
+    padding: .6rem;
+    border: 1px solid var(--bronze);
+    border-radius: .5rem;
+    min-width: 5rem;
+    max-width: 100%;
+    min-height: 3rem;
+  }
+  .response-paper :global(:is(input,select):focus-visible) { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  .response-paper :global(button) { margin-top: 1rem; cursor: pointer; }
+  .response-paper :global(button:disabled) { cursor: wait; }
+</style>

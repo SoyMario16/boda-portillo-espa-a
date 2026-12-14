@@ -1,6 +1,6 @@
 # Ruta SSR privada
 
-`GET /i/[token]` renderiza en el servidor y usa el servicio de invitaciones con el evento configurado en `INVITATION_EVENT_ID`. El HTML muestra solo `displayName` y `reservedPasses`. El estado y la versión de RSVP se incorporarán cuando el formulario los necesite. La ruta sigue mostrando la información después del cierre de RSVP mientras el enlace esté vigente. La portada técnica es genérica.
+`GET /i/[token]` renderiza en el servidor y usa el servicio de invitaciones con el evento configurado en `INVITATION_EVENT_ID`. El HTML muestra el nombre y los pases. Cuando la confirmación está habilitada, `resolve_invitation_with_rsvp` reutiliza la validación de `resolve_invitation` y agrega estado, total de asistentes, versión, plazo y permiso de edición. El navegador obtiene la credencial de la ruta al enviar. La política de contenido permite conectar al mismo origen y bloquea los envíos HTML tradicionales. La ruta sigue mostrando la información después del cierre de RSVP mientras el enlace esté vigente. La portada técnica es genérica.
 
 | Solicitud | Resultado |
 | --- | --- |

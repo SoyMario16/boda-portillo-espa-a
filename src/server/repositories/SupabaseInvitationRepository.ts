@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '../../types/database'
+import { rsvpSnapshot } from '../../schemas/rsvp'
 import type { InvitationRepository } from '../services/InvitationService'
 
 export class SupabaseInvitationRepository implements InvitationRepository {
@@ -53,9 +54,11 @@ export class SupabaseInvitationRepository implements InvitationRepository {
 
   async findAvailable(eventId: string, tokenHash: string) {
     const { data, error } = await this.client
-      .rpc('resolve_invitation', { p_event_id: eventId, p_token_hash: tokenHash })
+      .rpc('resolve_invitation_with_rsvp', { p_event_id: eventId, p_token_hash: tokenHash })
       .maybeSingle()
     if (error) throw new Error('No se pudo consultar la invitación.')
-    return data ? { displayName: data.display_name, reservedPasses: data.reserved_passes } : null
+    if (!data) return null
+    const family = { displayName: data.display_name, reservedPasses: data.reserved_passes }
+    return data.reply === null ? family : { ...family, reply: rsvpSnapshot.parse(data.reply) }
   }
 }
