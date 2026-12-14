@@ -119,6 +119,15 @@ Mario Palma solicitó implementar la 5.2 tras aprobar la 5.1. Rama local `featur
 - La prueba ampliada de doble clic reveló que el estado de envío podía desaparecer prematuramente. El segundo trabajador no pudo reutilizar el evento del primero. Se adelantó el bloqueo a la validación y se repitió la suite con un evento sintético nuevo. La versión final pasó las 79 comprobaciones.
 - Mario Palma aprobó la subfase 5.2 y autorizó subir la rama e integrarla en `develop`. La migración de lectura se aplicó únicamente en Supabase local. Quedan pendientes DP-04 y las pruebas en dispositivos físicos. No se inició 5.3.
 
+### 14 de diciembre de 2026 · Subfase 5.3 aprobada
+
+Mario Palma autorizó la 5.3 tras aprobar la 5.2. Rama `feature/fase-5-3-whatsapp-rsvp` desde `develop` en `d6411a7`. [Informe, decisiones DP-04 y DP-08, criterios y capturas](operacion-rsvp.md). Cambios en RSVP.astro, RSVPForm.tsx, rsvpMessage.ts, whatsapp.ts, tipos de BD, migración de conciliación, pruebas unitarias, SSR y SQL, ficha de contenido, decisiones, formulario, trazabilidad y registro. Sin nuevas dependencias ni cambio de arquitectura.
+
+- Se aplicó `20261214020000_reconcile_whatsapp.sql` únicamente mediante migración local y se regeneraron los tipos con Supabase. `supabase test db` sobre invitation_access, rsvp, rsvp_preview y whatsapp pasó 53 comprobaciones. `npm exec -- vitest run --config vitest.integration.config.ts` pasó 10. Se omitió event_model por requerir el seed exacto, preservando los datos locales.
+- En copia aislada, `npm run check` sin diagnósticos, `npm run build` correcto y `npm test` con 24 pruebas aprobadas. `npm exec -- playwright test` pasó 11 en desarrollo. `npm exec -- playwright test --config playwright.invitation.config.ts` pasó 10 con destino ficticio y navegación interceptada. Chromium sin desbordamiento en cuatro anchos y axe sin infracciones en la sección evaluada.
+- Sin número, la primera ejecución SSR pasó 7, falló en 2 y dejó 1 sin ejecutar. La espera de guardado superó cinco segundos y el siguiente trabajador falló al preparar el evento. La repetición aislada con evento nuevo pasó las 10 sin modificar código. Vigilar el tiempo de respuesta en CI. No se probaron teléfonos físicos ni la línea real.
+- Mario Palma aprobó la subfase 5.3 el 14 de diciembre de 2026 y autorizó subir la rama e integrarla en `develop`. Queda pendiente validar el destino real y el acceso del operador antes de publicar. No se enviaron mensajes. La siguiente subfase es 6.1 de autenticación y autorización administrativa, aún sin iniciar.
+
 ## Cómo registrar una entrega
 
 Añade una entrada por subfase con su estado, rama, base, referencia revisada y entregables. Registra los criterios, comandos y resultados, las decisiones que cambian el alcance, los riesgos y la evidencia correspondiente. Para un RF verificado, indica versión, prueba, resultado y enlace a la evidencia. Registra la aprobación de Mario Palma con fecha y referencia antes de marcar el cierre.

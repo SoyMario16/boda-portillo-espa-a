@@ -32,10 +32,10 @@ Las casillas están abiertas. Mario coordina la validación y registra el acuerd
 | Decisión | Respuesta que debe quedar acordada | Valida |
 | --- | --- | --- |
 | DP-03 · Lista y pases | Identificar al custodio, el canal privado y la versión aprobada de la lista. Confirmar que incluye el nombre de presentación y la cantidad de pases por grupo, y conciliar los totales al recibirla. | Mario con los novios y el custodio designado. |
-| DP-04 · WhatsApp | Confirmar el número que recibirá las respuestas en formato internacional, designar al operador y confirmar quién podrá registrarlas. | Mario con los novios y el operador designado. |
+| DP-04 · WhatsApp | Número autorizado por canal privado. Pendiente comprobar destino y acceso antes de publicación. | Mario Portillo recibirá y registrará las respuestas. |
 | DP-06 · Niños y pases | Cada niño ocupa un pase. | Aprobado por Mario el 14/12/2026. |
 | DP-07 · Hora de corte | 06/01/2027 a las 00:00 de Guatemala, instante excluido. | Aprobado por Mario el 14/12/2026. |
-| DP-08 · Cambios y conflictos | Edición web hasta el cierre. Revisión manual de discrepancias con WhatsApp. Falta designar al operador. | Política web aprobada por Mario el 14/12/2026. |
+| DP-08 · Cambios y conflictos | Edición web hasta el cierre. El operador verifica discrepancias con el grupo y requiere confirmación explícita antes del cierre para sustituir una respuesta. | Aprobado por Mario Palma el 14/12/2026. |
 | DP-09 · Operación protegida | Acordar el mecanismo privado mínimo para gestionar grupos, pases, respuestas y reporte. Confirmar roles, acceso de los novios, exportaciones y si un panel completo forma parte del acuerdo comercial. | Mario con los novios. |
 | DP-12 · Vigencia | Aprobar cuándo expiran los enlaces, qué queda visible tras el cierre y hasta cuándo se ofrece acceso después de la boda. Confirmar también responsables de retención y retiro de datos. | Mario con los novios y el custodio designado. |
 

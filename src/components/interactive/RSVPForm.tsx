@@ -2,11 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { rsvpForm, rsvpResult, type RsvpSnapshot } from '../../schemas/rsvp'
-import { closedMessage, contactMessage, rsvpMessage } from './rsvpMessage'
+import { closedMessage, contactMessage, rsvpMessage, whatsappNotice } from './rsvpMessage'
+import { whatsappLink } from '../../utils/whatsapp'
 
 interface Props {
   initial: RsvpSnapshot
   passes: number
+  displayName: string
+  phone?: string
 }
 
 type Decision = { status: 'confirmed' | 'declined'; attendeeCount: number }
@@ -22,7 +25,7 @@ const messages = {
   limited: 'Demasiados intentos. Espera un minuto antes de volver a enviar.',
 }
 
-export default function RSVPForm({ initial, passes }: Props) {
+export default function RSVPForm({ initial, passes, displayName, phone }: Props) {
   const [reply, setReply] = useState(initial)
   const [state, setState] = useState<State>(initial.status === 'pending' ? 'editing' : 'saved')
   const [justSaved, setJustSaved] = useState(false)
@@ -37,6 +40,8 @@ export default function RSVPForm({ initial, passes }: Props) {
   })
   const choice = watch('status')
   const editing = state === 'editing' || state === 'error' || state === 'limited'
+  const attendeeCount = watch('attendeeCount')
+  const chat = choice && whatsappLink(phone, displayName, passes, { status: choice, attendeeCount })
   const status = register('status', {
     onChange(event) {
       setValue('attendeeCount', event.target.value === 'declined' ? 0 : reply.attendeeCount || 1, { shouldValidate: true })
@@ -127,6 +132,18 @@ export default function RSVPForm({ initial, passes }: Props) {
     {state === 'conflict' && <button type="button" className="invitation-action" onClick={() => location.reload()}>
       Recargar invitación
     </button>}
-    {['invalid', 'error', 'limited'].includes(state) && <p>{contactMessage}</p>}
+    {editing && !isSubmitting && <div className="chat-option">
+      {chat ? <>
+        <a href={chat} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" aria-describedby="chat-note">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <path d="M21 11.5a9 9 0 0 1-13.3 8L3 21l1.4-4.8A9 9 0 1 1 21 11.5Z"/>
+            <path d="M7.6 7.2c-2.3 3.5 4.9 11 8.7 8.9l.7-1.8-3-1.4-1 1c-1.4-.7-2.6-1.9-3.2-3.2l1-1-1.4-3Z"/>
+          </svg>
+          Abrir WhatsApp
+        </a>
+        <p id="chat-note">{whatsappNotice}</p>
+      </> : <p>{phone ? 'Elige una respuesta válida para preparar el mensaje de WhatsApp.' : contactMessage}</p>}
+    </div>}
+    {state === 'invalid' && <p>{contactMessage}</p>}
   </>
 }
