@@ -1,6 +1,7 @@
 ---
 import InvitationMetadata from '../components/InvitationMetadata.astro';
 import '../styles/global.css';
+import '../styles/romance.css';
 
 const { opening = false } = Astro.props;
 ---
@@ -9,13 +10,17 @@ const { opening = false } = Astro.props;
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Invitación de boda</title>
+    {opening && <>
+      <link rel="preload" as="image" fetchpriority="high" href="/illustrations/romance/sobre-movil.webp" media="(width < 35rem)" />
+      <link rel="preload" as="image" fetchpriority="high" href="/illustrations/romance/sobre.webp" media="(width >= 35rem)" />
+    </>}
     <InvitationMetadata />
   </head>
   <body>
-    <main class:list={['invitation', { opening }]}>
+    <main class:list={['invitation', { opening, romance: opening }]}>
       <slot />
     </main>
   </body>
@@ -32,7 +37,7 @@ const { opening = false } = Astro.props;
   }
   .opening {
     display: block;
-    max-inline-size: 70rem;
-    padding-block: 0;
+    max-inline-size: none;
+    padding: 0;
   }
 </style>

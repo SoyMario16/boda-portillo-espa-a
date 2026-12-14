@@ -16,6 +16,13 @@ export function guatemalaTime(value: string | undefined): string | null {
   return date ? localTime.format(date) : null
 }
 
+export function invitationTime(value: string | undefined): string | null {
+  const time = guatemalaTime(value)
+  if (!time) return null
+  const hour = Number(time.slice(0, 2))
+  return `${hour % 12 || 12}:${time.slice(3)} ${hour < 12 ? 'a' : 'p'}. m.`
+}
+
 export function remainingTime(start: number, now: number) {
   const total = Math.max(0, Math.ceil((start - now) / 1000))
   return {

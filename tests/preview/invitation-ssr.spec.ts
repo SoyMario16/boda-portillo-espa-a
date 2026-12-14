@@ -72,7 +72,7 @@ test.beforeAll(async () => {
   invoke = entry.default
   const mime = new Map([
     ['.css', 'text/css'], ['.js', 'text/javascript'], ['.png', 'image/png'],
-    ['.svg', 'image/svg+xml'], ['.woff2', 'font/woff2'],
+    ['.svg', 'image/svg+xml'], ['.woff2', 'font/woff2'], ['.webp', 'image/webp'],
   ])
   server = createServer(async (request, outgoing) => {
     try {
@@ -132,24 +132,28 @@ test('alterna enlaces, recarga en el mismo navegador y mantiene la portada gené
   expect(response?.status()).toBe(200)
   expectPrivate(new Headers(response?.headers()))
   await expect(page.getByRole('heading', { name: familyA, exact: true })).toBeVisible()
-  await expect(page.getByText('Hemos reservado 1 pase para ti.')).toBeVisible()
+  await expect(page.locator('.reservation')).toHaveText(/para ti\s*01\s*Pase\s*$/)
   await expect(page.getByRole('heading', { name: 'El gran día' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Celebración' })).toBeVisible()
-  await expect(page.locator('time[datetime="2027-01-17T00:00:00Z"]').first()).toHaveText('18:00')
-  const maps = page.getByRole('link', { name: 'Ver en Google Maps · celebración' })
+  await expect(page.locator('.activity time[datetime="2027-01-17T00:00:00Z"]')).toHaveText('6:00 p. m.')
+  const maps = page.getByRole('link', { name: 'Ver ubicación · celebración' })
   await expect(maps).toHaveAttribute('href', 'https://maps.app.goo.gl/sy5NQehZ2EcwDmUq7')
   await expect(maps).toHaveAttribute('referrerpolicy', 'no-referrer')
   await expect(page.getByRole('link', { name: /Descargar calendario/ })).toHaveAttribute('href', '/api/calendar.ics')
   await expect(page.getByRole('link', { name: /Google Calendar/ })).toHaveCount(0)
   await expect(page.locator('.countdown-units')).toBeVisible()
   await expect(page.locator('audio, [data-music-source]')).toHaveCount(0)
-  await expect(page.getByRole('heading', { name: 'Lluvia de sobres' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Lluvia de sobres' })).toBeVisible()
+  await expect(page.locator('.gift p')).toHaveText(/habrá una lluvia de sobres\./)
+  await expect(page.locator('.finale')).toContainText('Nos alegrará verlos el 16 de enero.')
+  await expect(page.locator('.date-actions time .script')).toHaveText('16 de enero')
+  await expect(page.locator('.date-actions time .rubric')).toHaveText('sábado · 2027')
   await expect(page.locator('main em')).toHaveCount(0)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
 
   await page.goto(origin + linkB.pathname)
   await expect(page.getByRole('heading', { name: familyB, exact: true })).toBeVisible()
-  await expect(page.getByText('Hemos reservado 4 pases para ustedes.')).toBeVisible()
+  await expect(page.locator('.reservation')).toHaveText(/para ustedes\s*04\s*Pases\s*$/)
   await expect(page.getByRole('heading', { name: familyA })).toHaveCount(0)
   await page.reload()
   await expect(page.getByRole('heading', { name: familyB })).toBeVisible()
@@ -163,6 +167,22 @@ test('alterna enlaces, recarga en el mismo navegador y mantiene la portada gené
   await expect(page.getByRole('heading', { name: 'Verificación técnica' })).toBeVisible()
   await expect(page.getByText(familyA)).toHaveCount(0)
   await expect(page.getByText(familyB)).toHaveCount(0)
+})
+
+test('la dedicatoria SSR admite nombres cortos y familias con distintos cupos', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  for (const [displayName, reservedPasses] of [
+    ['Sol', 1], ['Dúo de prueba', 2], ['Familia sintética de apellidos muy extensos', 4],
+    ['Grupo ficticio', 12], ['Grupo de prueba límite', 2147483647],
+  ] as const) {
+    const link = await service.issue({ displayName, reservedPasses })
+    await page.goto(origin + new URL(link.url).pathname)
+    await expect(page.locator('#invitado')).toHaveText(displayName)
+    await expect(page.locator('.number')).toHaveText(String(reservedPasses).padStart(2, '0'))
+    await expect(page.locator('.reservation .rubric')).toHaveText(reservedPasses === 1 ? 'Pase' : 'Pases')
+    await page.evaluate(() => document.fonts.ready)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  }
 })
 
 test('las vistas previas usan metadatos genéricos y GET, HEAD y POST preservan el RSVP', async () => {
@@ -202,9 +222,11 @@ test('abre con teclado, reproduce la transición local y mueve el foco sin cambi
   await page.keyboard.press('Tab')
   await expect(open).toBeFocused()
   await page.keyboard.press('Enter')
-  await expect(page.locator('[data-letter]')).toHaveAttribute('transform', /matrix|translate/)
+  await expect(page.locator('[data-letter]')).toHaveAttribute('style', /translate/)
+  await expect(page.locator('[data-flap]')).toHaveAttribute('style', /rotateX/)
   await expect(page.locator('[data-envelope]')).toBeHidden()
   await expect(page.locator('#portada')).toBeFocused()
+  await expect(page.locator('.cover .crest')).toBeInViewport()
   await expect(page.locator('section[aria-labelledby="portada"] time')).toHaveText('16 de enero de 2027')
   expect(await invitationState()).toEqual(before)
 })
@@ -235,7 +257,7 @@ test('el acceso directo funciona sin JavaScript y si falla la carga de la animac
     await guest.goto(origin + linkA.pathname)
     await guest.getByRole('link', { name: 'Omitir apertura' }).click()
     await expect(guest.locator('#portada')).toBeInViewport()
-    await expect(guest.getByText('Hemos reservado 1 pase para ti.')).toBeVisible()
+    await expect(guest.locator('.reservation')).toHaveText(/para ti\s*01\s*Pase\s*$/)
   } finally {
     await noJs.close()
   }

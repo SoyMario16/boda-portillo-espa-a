@@ -1,0 +1,174 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "initial": {
+      "scroll": 390,
+      "lines": 2,
+      "textY": 205,
+      "envelope": 342,
+      "sealOverlapPx": 20
+    },
+    "open": {
+      "scroll": 390,
+      "focus": true,
+      "focusVisible": false,
+      "outline": "3px none rgb(81, 67, 51)",
+      "lines": 2,
+      "top": 0,
+      "height": 1753,
+      "gifts": false,
+      "audio": false
+    },
+    "elapsedMs": 1653,
+    "counter": true,
+    "words": 3,
+    "draw": 2,
+    "private": "private, no-store",
+    "referrer": "no-referrer",
+    "reducedWords": 0,
+    "axe": []
+  },
+  {
+    "width": 360,
+    "height": 800,
+    "initial": {
+      "scroll": 360,
+      "lines": 3,
+      "textY": 172,
+      "envelope": 312,
+      "sealOverlapPx": 21
+    },
+    "open": {
+      "scroll": 360,
+      "focus": true,
+      "focusVisible": false,
+      "outline": "3px none rgb(81, 67, 51)",
+      "lines": 3,
+      "top": 0,
+      "height": 1769,
+      "gifts": false,
+      "audio": false
+    },
+    "elapsedMs": 1636,
+    "counter": true,
+    "words": 3,
+    "draw": 2,
+    "private": "private, no-store",
+    "referrer": "no-referrer"
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "initial": {
+      "scroll": 430,
+      "lines": 2,
+      "textY": 234,
+      "envelope": 382,
+      "sealOverlapPx": 19
+    },
+    "open": {
+      "scroll": 430,
+      "focus": true,
+      "focusVisible": false,
+      "outline": "3px none rgb(81, 67, 51)",
+      "lines": 2,
+      "top": 0,
+      "height": 1759,
+      "gifts": false,
+      "audio": false
+    },
+    "elapsedMs": 1640,
+    "counter": true,
+    "words": 3,
+    "draw": 2,
+    "private": "private, no-store",
+    "referrer": "no-referrer"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "initial": {
+      "scroll": 768,
+      "lines": 4,
+      "textY": 348,
+      "envelope": 420,
+      "sealOverlapPx": 17
+    },
+    "open": {
+      "scroll": 768,
+      "focus": true,
+      "focusVisible": false,
+      "outline": "3px none rgb(81, 67, 51)",
+      "lines": 3,
+      "top": 0,
+      "height": 1784,
+      "gifts": false,
+      "audio": false
+    },
+    "elapsedMs": 1672,
+    "counter": true,
+    "words": 3,
+    "draw": 2,
+    "private": "private, no-store",
+    "referrer": "no-referrer"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "initial": {
+      "scroll": 1440,
+      "lines": 4,
+      "textY": 240,
+      "envelope": 592,
+      "sealOverlapPx": 11
+    },
+    "open": {
+      "scroll": 1440,
+      "focus": true,
+      "focusVisible": true,
+      "outline": "2px solid rgb(81, 67, 51)",
+      "lines": 3,
+      "top": 0,
+      "height": 1842,
+      "gifts": false,
+      "audio": false
+    },
+    "elapsedMs": 1767,
+    "counter": true,
+    "words": 3,
+    "draw": 2,
+    "private": "private, no-store",
+    "referrer": "no-referrer",
+    "reducedWords": 0,
+    "axe": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "initial": {
+      "scroll": 1920,
+      "lines": 4,
+      "textY": 330,
+      "envelope": 592,
+      "sealOverlapPx": 11
+    },
+    "open": {
+      "scroll": 1920,
+      "focus": true,
+      "focusVisible": false,
+      "outline": "3px none rgb(81, 67, 51)",
+      "lines": 3,
+      "top": 0,
+      "height": 1842,
+      "gifts": false,
+      "audio": false
+    },
+    "elapsedMs": 1731,
+    "counter": true,
+    "words": 3,
+    "draw": 2,
+    "private": "private, no-store",
+    "referrer": "no-referrer"
+  }
+]

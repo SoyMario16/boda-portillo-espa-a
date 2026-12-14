@@ -9,7 +9,7 @@ test('el movimiento restaura el texto al activar movimiento reducido', async ({ 
   await title.scrollIntoViewIfNeeded()
   await expect(title.locator('.editorial-word')).toHaveCount(3)
   await expect(title).toHaveAccessibleName('El gran día')
-  const ornament = page.locator('[data-editorial-ink] path').first()
+  const ornament = page.locator('[data-editorial-finale] [data-editorial-ink] path').first()
   await ornament.scrollIntoViewIfNeeded()
   await expect(ornament).toHaveAttribute('style', /stroke-dash/)
 

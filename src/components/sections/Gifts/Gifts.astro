@@ -1,24 +1,39 @@
 ---
-const { message } = Astro.props as { message?: string };
+import Engraving from '../../ui/Engraving.astro';
+interface Props { message?: string }
+const { message } = Astro.props;
 ---
-
 {message && (
   <section class="gift" aria-labelledby="regalos">
-    <img src="/illustrations/diamante.svg" width="24" height="24" alt="" />
-    <h2 id="regalos">Lluvia de sobres</h2>
-    <p>{message}</p>
+    <div>
+      <Engraving motif="letter" />
+      <h2 class="script" id="regalos">Lluvia de sobres</h2>
+      <p>{message}</p>
+    </div>
   </section>
 )}
 
 <style>
   .gift {
+    padding: 0 .65rem .7rem;
+    background: linear-gradient(var(--color-canvas) 55%,#f5e5d3),var(--grain);
+  }
+  .gift div {
+    text-align: center;
     display: grid;
     justify-items: center;
-    gap: var(--space-4);
-    text-align: center;
-    padding: var(--space-8) var(--space-6);
-    background: var(--color-paper);
+    align-content: center;
+    gap: 1.45rem;
+    min-height: min(68svh,40rem);
+    padding: clamp(3rem, 9vw, 5.8rem) 1rem clamp(5rem,14vw,8rem);
+    border: 1px solid var(--color-champagne);
+    border-radius: 0 0 50% 50% / 0 0 21% 21%;
+    background: radial-gradient(ellipse at bottom,#fffaf4,var(--color-canvas));
+    box-shadow: 0 1.5rem 2rem -2rem #5a3d1a47;
   }
-  h2 { font: 400 var(--text-heading) / 1.2 var(--font-display); }
-  p { max-inline-size: 42ch; }
+  p { max-width: 29ch; font-size: clamp(1.07rem,2vw,1.3rem); text-wrap: balance; }
+  @media (min-width:64rem) {
+    .gift { padding: 1.1rem; background: var(--grain),var(--color-canvas); }
+    .gift div { height: 100%; }
+  }
 </style>

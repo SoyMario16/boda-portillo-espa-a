@@ -1,0 +1,27 @@
+- 0 errors
+- 0 warnings
+- 0 hints
+ Test Files  3 passed (3)
+      Tests  17 passed (17)
+15:54:17 [build] Complete!
+  ok 1 tests\preview\invitation-ssr.spec.ts:125:1 › alterna enlaces, recarga en el mismo navegador y mantiene la portada genérica (1.3s)
+  ok 2 tests\preview\invitation-ssr.spec.ts:172:1 › la dedicatoria SSR admite nombres cortos y familias con distintos cupos (728ms)
+  ok 3 tests\preview\invitation-ssr.spec.ts:188:1 › las vistas previas usan metadatos genéricos y GET, HEAD y POST preservan el RSVP (129ms)
+  ok 4 tests\preview\invitation-ssr.spec.ts:216:1 › abre con teclado, reproduce la transición local y mueve el foco sin cambiar el RSVP (3.5s)
+  ok 5 tests\preview\invitation-ssr.spec.ts:234:1 › omitir y movimiento reducido revelan la portada sin descargar GSAP (409ms)
+  ok 6 tests\preview\invitation-ssr.spec.ts:253:1 › el acceso directo funciona sin JavaScript y si falla la carga de la animación (843ms)
+  ok 7 tests\preview\invitation-ssr.spec.ts:276:1 › presenta un error uniforme y mantiene las cabeceras ante limitación o fallo (595ms)
+  ok 8 tests\preview\invitation-ssr.spec.ts:300:1 › los recursos públicos y los logs de la función excluyen credenciales y datos de familias (101ms)
+  8 passed (9.5s)
+  ok  4 tests\e2e\stack.spec.ts:4:1 › el endpoint de salud responde sin datos privados y sin caché (63ms)
+  ok  3 tests\e2e\ui-preview.spec.ts:4:1 › la base visual carga fuentes locales y cabe desde 320 px (925ms)
+  ok  1 tests\e2e\event-details.spec.ts:3:1 › la demostración usa la hora de Guatemala y llega a cero sin mostrar números negativos (1.7s)
+  ok  2 tests\e2e\editorial-motion.spec.ts:3:1 › el movimiento restaura el texto al activar movimiento reducido (1.8s)
+  ok  5 tests\e2e\stack.spec.ts:13:1 › sirve HTML, carga Tailwind e hidrata React (1.7s)
+  ok  6 tests\e2e\ui-preview.spec.ts:27:1 › el teclado, los errores asociados y los estados deshabilitados son accesibles (1.2s)
+  ok 10 tests\e2e\ui-preview.spec.ts:54:1 › los SVG conservan sus trazos y la gráfica Open Graph mide 1200 × 630 (168ms)
+  ok  7 tests\e2e\event-details.spec.ts:24:1 › el calendario ficticio es descargable y las acciones externas omiten el referente (836ms)
+  ok  9 tests\e2e\stack.spec.ts:26:1 › axe revisa la página técnica inicial (763ms)
+  ok  8 tests\e2e\editorial-motion.spec.ts:23:1 › el tono se descarga y reproduce únicamente al pulsar el control, y se puede pausar (1.6s)
+  ok 11 tests\e2e\editorial-motion.spec.ts:46:1 › el rechazo del navegador y el fallo de red dejan la invitación legible (692ms)
+  11 passed (10.2s)

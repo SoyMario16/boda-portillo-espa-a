@@ -6,7 +6,7 @@ El inicio se configura como `2027-01-17T00:00:00Z`. La página presenta la hora 
 
 El archivo `/api/calendar.ics` usa el mismo inicio y ubicación. Incluye UID estable, DTSTAMP, texto escapado y líneas CRLF plegadas según RFC 5545. El campo DTEND y el enlace de Google Calendar quedan pendientes de una hora final confirmada. Maps y Google Calendar, cuando está disponible, usan enlaces sin referente. [RFC 5545](https://www.rfc-editor.org/rfc/rfc5545)
 
-La sección de regalos y el texto de despedida se prepararon para revisión. Los textos se activan al cerrar DP-10. La invitación utiliza por ahora la firma «Mario y Dorita».
+Mario Palma aprobó los textos de regalos y despedida el 13 de diciembre de 2026. La [ficha editorial](contenido.md) recoge el texto íntegro. La despedida presenta el agradecimiento, «Con cariño,» y la firma en líneas separadas. La bienvenida queda pendiente. El botón «Guardar la fecha» descarga el ICS. Al pausar el contador y reanudarlo se recalcula el tiempo desde el reloj actual.
 
 ## Verificación
 

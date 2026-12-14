@@ -1,0 +1,128 @@
+[
+  {
+    "width": 320,
+    "opening": [
+      [
+        "Abrir invitación",
+        179,
+        48
+      ],
+      [
+        "Omitir apertura",
+        123,
+        48
+      ]
+    ],
+    "minimumSampledRatio": 4.86,
+    "element": "SPAN",
+    "textRuns": 47
+  },
+  {
+    "width": 360,
+    "opening": [
+      [
+        "Abrir invitación",
+        179,
+        48
+      ],
+      [
+        "Omitir apertura",
+        123,
+        48
+      ]
+    ],
+    "minimumSampledRatio": 4.82,
+    "element": "SPAN",
+    "textRuns": 47
+  },
+  {
+    "width": 390,
+    "opening": [
+      [
+        "Abrir invitación",
+        179,
+        48
+      ],
+      [
+        "Omitir apertura",
+        123,
+        48
+      ]
+    ],
+    "minimumSampledRatio": 4.78,
+    "element": "SPAN",
+    "textRuns": 47
+  },
+  {
+    "width": 430,
+    "opening": [
+      [
+        "Abrir invitación",
+        179,
+        48
+      ],
+      [
+        "Omitir apertura",
+        123,
+        48
+      ]
+    ],
+    "minimumSampledRatio": 4.82,
+    "element": "SPAN",
+    "textRuns": 47
+  },
+  {
+    "width": 768,
+    "opening": [
+      [
+        "Abrir invitación",
+        179,
+        48
+      ],
+      [
+        "Omitir apertura",
+        123,
+        48
+      ]
+    ],
+    "minimumSampledRatio": 4.74,
+    "element": "SPAN",
+    "textRuns": 47
+  },
+  {
+    "width": 1440,
+    "opening": [
+      [
+        "Abrir invitación",
+        240,
+        59
+      ],
+      [
+        "Omitir apertura",
+        123,
+        48
+      ]
+    ],
+    "minimumSampledRatio": 4.83,
+    "element": "SPAN",
+    "textRuns": 47
+  },
+  {
+    "width": 1920,
+    "opening": [
+      [
+        "Abrir invitación",
+        240,
+        59
+      ],
+      [
+        "Omitir apertura",
+        123,
+        48
+      ]
+    ],
+    "minimumSampledRatio": 4.82,
+    "element": "SPAN",
+    "textRuns": 47
+  }
+]

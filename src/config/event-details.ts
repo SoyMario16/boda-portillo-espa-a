@@ -21,6 +21,8 @@ const venue: EventVenue = {
 }
 
 export const eventDetails: EventDetails = {
+  giftMessage: 'Compartir este día con ustedes es nuestro mejor regalo. Si desean tener un detalle con nosotros, habrá una lluvia de sobres.',
+  farewell: 'Gracias por celebrar con nosotros. Nos alegrará verlos el 16 de enero.',
   activities: [{ label: 'Celebración', startsAt, venue }],
   calendar: {
     uid: 'boda-portillo-espana-2027-01-16@invitacion.invalid',

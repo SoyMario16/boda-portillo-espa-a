@@ -1,0 +1,58 @@
+[
+  {
+    "name": "lacre",
+    "originalSheetBytes": 2425321,
+    "bytes": 64932,
+    "width": 422,
+    "height": 430
+  },
+  {
+    "name": "saten",
+    "originalSheetBytes": 2425321,
+    "bytes": 144014,
+    "width": 880,
+    "height": 701
+  },
+  {
+    "name": "sobre",
+    "originalSheetBytes": 3274340,
+    "bytes": 326426,
+    "width": 1600,
+    "height": 800
+  },
+  {
+    "name": "sobre-movil",
+    "originalSheetBytes": 3274340,
+    "bytes": 63870,
+    "width": 780,
+    "height": 390
+  },
+  {
+    "name": "relieve",
+    "originalSheetBytes": 2138719,
+    "bytes": 59028,
+    "width": 507,
+    "height": 1024
+  },
+  {
+    "name": "fibra",
+    "originalSheetBytes": 2138719,
+    "bytes": 270,
+    "width": 240,
+    "height": 270
+  },
+  {
+    "name": "saten-movil",
+    "originalSheetBytes": 2425321,
+    "bytes": 45610,
+    "width": 552,
+    "height": 440
+  },
+  {
+    "name": "lacre-movil",
+    "originalSheetBytes": 2425321,
+    "bytes": 23978,
+    "width": 276,
+    "height": 281
+  }
+]

@@ -33,8 +33,10 @@ if (result.kind === 'rate-limited') Astro.response.headers.set('Retry-After', '6
         <Hero {...result.invitation} />
         {approvedMusic && <Music track={approvedMusic} />}
         <EventDetails details={eventDetails} />
-        <Gifts message={eventDetails.giftMessage} />
-        <Finale message={eventDetails.farewell} />
+        <div class:list={{ closing: eventDetails.giftMessage }}>
+          <Gifts message={eventDetails.giftMessage} />
+          <Finale message={eventDetails.farewell} />
+        </div>
         <EditorialMotion />
       </>
     ) : (
@@ -47,6 +49,9 @@ if (result.kind === 'rate-limited') Astro.response.headers.set('Retry-After', '6
 </InvitationLayout>
 
 <style>
+  @media (min-width: 64rem) {
+    .closing { display: grid; grid-template-columns: 1fr 1fr; min-height: 91svh; }
+  }
   h1 {
     margin-block-end: var(--space-4);
     font-family: var(--font-display);

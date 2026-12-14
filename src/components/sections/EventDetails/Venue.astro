@@ -11,10 +11,15 @@ const { venue, mapLabel } = Astro.props;
 const maps = googleMapsLink(venue.mapsUrl);
 ---
 
-<p>{venue.name}<br />{venue.address}</p>
+<p class="script">{venue.name}</p>
+<p class="address">{venue.address}</p>
 {maps && (
-  <a class="ui-button" data-variant="secondary" href={maps} target="_blank"
+  <a class="invitation-action" href={maps} target="_blank"
     rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label={mapLabel}>
-    Ver en Google Maps
+    Ver ubicación <span aria-hidden="true">↗</span>
   </a>
 )}
+<style>
+  .address { max-width: 26ch; text-wrap: balance; font-size: clamp(1.05rem, 2vw, 1.3rem); }
+  .script { font-size: clamp(1.85rem,8.6vw,3.5rem); }
+</style>

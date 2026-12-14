@@ -1,20 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import Button from '../../ui/Button'
 
-export default function EnvelopeControls({ envelope, heading, skip }: {
-  envelope: HTMLElement
-  heading: HTMLElement
-  skip: HTMLAnchorElement
-}) {
+type Props = { envelope: HTMLElement; heading: HTMLElement; skip: HTMLAnchorElement }
+
+export default function EnvelopeControls({ envelope, heading, skip }: Props) {
   const [opening, setOpening] = useState(false)
   const cancel = useRef<() => void>(undefined)
-
-  function reveal() {
+  const reveal = () => {
     cancel.current?.()
-    cancel.current = undefined
     envelope.hidden = true
-    heading.focus()
-    heading.scrollIntoView({ block: 'start' })
+    heading.focus({ preventScroll: true })
+    heading.closest('[data-cover]')?.scrollIntoView({ block: 'start', behavior: 'instant' })
   }
 
   useEffect(() => {
@@ -23,41 +18,43 @@ export default function EnvelopeControls({ envelope, heading, skip }: {
       event.preventDefault()
       reveal()
     }
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const finish = () => { if (cancel.current) reveal() }
     skip.addEventListener('click', omit)
+    motion.addEventListener('change', finish)
+    window.addEventListener('resize', finish)
+    window.addEventListener('pagehide', finish)
     return () => {
       skip.removeEventListener('click', omit)
+      motion.removeEventListener('change', finish)
+      window.removeEventListener('resize', finish)
+      window.removeEventListener('pagehide', finish)
       cancel.current?.()
     }
   }, [envelope, heading, skip])
 
   function open() {
     if (cancel.current) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      reveal()
-      return
-    }
-
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return reveal()
     setOpening(true)
     let stop: (() => void) | undefined
-    let cancelled = false
-    const deadline = window.setTimeout(reveal, 1500)
+    let deadline = window.setTimeout(reveal, 1300)
     cancel.current = () => {
-      cancelled = true
       window.clearTimeout(deadline)
+      cancel.current = undefined
       stop?.()
     }
     void import('../../../animations/envelope')
       .then(({ animateEnvelope }) => {
-        if (!cancelled) stop = animateEnvelope(envelope, reveal)
+        if (!cancel.current) return
+        window.clearTimeout(deadline)
+        deadline = window.setTimeout(reveal, 3800)
+        stop = animateEnvelope(envelope, reveal)
       })
-      .catch(() => {
-        if (!cancelled) reveal()
-      })
+      .catch(() => { if (cancel.current) reveal() })
   }
 
-  return (
-    <Button className="envelope-open" aria-controls="portada" aria-disabled={opening} onClick={open}>
-      <span>Abrir invitación</span>
-    </Button>
-  )
+  return <button className="envelope-open" type="button" aria-controls="portada" aria-disabled={opening} onClick={open}>
+    Abrir invitación
+  </button>
 }

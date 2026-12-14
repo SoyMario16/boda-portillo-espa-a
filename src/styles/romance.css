@@ -1,0 +1,84 @@
+.romance {
+  --bronze: #79502d;
+  --foil: #ac8250;
+  --blush: #f2dfcc;
+  --letter-shadow: 0 1.5rem 2.6rem -1rem rgb(78 48 20 / 31%), 0 .24rem .7rem rgb(86 62 39 / 12%);
+  --script: italic 400 clamp(2rem, 7vw, 3.5rem)/1.17 var(--font-display);
+  --relief: url('/illustrations/romance/relieve.webp');
+  --grain: url('/illustrations/romance/fibra.webp');
+  background: var(--color-canvas);
+  isolation: isolate;
+  text-align: center;
+}
+.romance .folio {
+  display: grid;
+  place-items: center;
+  min-block-size: 100svh;
+  padding: max(1rem, env(safe-area-inset-top)) 0 max(1rem, env(safe-area-inset-bottom));
+  background: linear-gradient(123deg,#fffaf0ac,#ead4b924 40%,#fff4e7b5 72%,#cfad865e),var(--grain),var(--color-paper);
+}
+.romance .relief {
+  background: var(--relief) center / 100% 100% no-repeat, var(--blush);
+  box-shadow: var(--letter-shadow);
+}
+.romance .rubric {
+  font: 500 clamp(.75rem,.66rem + .32vw,.94rem)/1.55 var(--font-body);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.romance .script {
+  font: var(--script);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.romance .invitation-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-block-size: 3rem;
+  border-radius: 100vw;
+  padding: .55rem 1.55rem;
+  border: 1px solid var(--bronze);
+  background: rgb(255 251 243 / 48%);
+  color: var(--color-ink);
+  font: italic 400 clamp(1.125rem,1rem + .5vw,1.45rem)/1.25 var(--font-display);
+  box-shadow: inset 0 0 0 3px #fff7,0 .3rem .7rem #65401c0d;
+  transition: color var(--motion-control), background-color var(--motion-control), box-shadow var(--motion-control);
+}
+.romance .invitation-action:hover {
+  color: var(--color-canvas);
+  background: var(--color-ink);
+  box-shadow: inset 0 0 0 3px var(--color-ink), inset 0 0 0 4px var(--color-champagne);
+}
+.romance :is(a,button):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: .3rem;
+  box-shadow: 0 0 0 .3rem var(--color-canvas);
+}
+.romance section:focus-visible { outline: 2px solid var(--bronze); outline-offset: -3px; }
+.romance .rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  color: var(--bronze);
+}
+.romance .rule::before,.romance .rule::after {
+  content: '';
+  height: 1px;
+  width: clamp(2rem,9vw,4rem);
+  background: var(--color-gold);
+}
+.romance .crest { width: var(--crest-width, 4.5rem); height: auto; color: var(--crest-color, var(--bronze)); }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.romance) { scroll-behavior: smooth; }
+}
+@media (min-width: 44rem) {
+  .romance .folio {
+    background:
+      radial-gradient(ellipse at center,transparent 40%,#956d4533),
+      linear-gradient(135deg,#fff5ecdf,#ead9c5d9),var(--relief) center 30%/125% auto,var(--color-paper);
+  }
+}

@@ -83,6 +83,24 @@
 - Pasaron 16 pruebas unitarias, 7 pruebas de la ruta privada y el build aislado de Netlify. Se capturaron los detalles y el cierre a 390 px y se midió la carga diferida. El artefacto excluye la página y el tono ficticios. [Capturas y medición](movimiento-audio.md#medición-preliminar).
 - DP-05 sigue pendiente. La verificación en iOS y WhatsApp está programada para la regresión en dispositivos.
 
+### Fase 4 · Revisión visual reabierta el 13 de diciembre de 2026
+
+Mario Palma solicitó revisar la calidad visual de 4.1–4.3 tras la integración de 4.3 en `develop` mediante `234b7dd`. Se conserva el historial técnico. La rama `refactor/fase-4-premium-ui-ux-redesign` parte de ese merge.
+
+La primera iteración reúne la [auditoría](design/auditoria-visual-fase-4.md), el [análisis de referencias](design/benchmark-visual-fase-4.md) y el [informe con las tres propuestas, capturas y resultados](../artifacts/visual-review/phase-4/report.md).
+
+### 13 de diciembre de 2026 · Timeless Romance
+
+Mario Palma aprobó la propuesta B y autorizó ejecutar 4.1, 4.2 y 4.3 consecutivamente en esta revisión. [Informe, archivos, criterios y evidencias](../artifacts/visual-review/phase-4/final-report.md).
+
+- **4.1 · RF-01–05.** Sobre por capas, sello, portada y dedicatoria SSR. Se corrigieron el foco del título y la extracción. Compilación y 8 pruebas privadas correctas antes de pasar al evento, incluidos nombres extensos y cupos límite.
+- **4.2 · RF-02–04, RF-10–12, RF-14–17.** Calendario, cuenta regresiva y celebración única. Mario aprobó regalos y despedida en DP-10. Se inspeccionaron las secciones a 320, 390 y 1440 px. Dos pruebas de evento y 17 unitarias correctas. Se precisó el selector de hora y se repitieron las 8 pruebas privadas con éxito. El módulo de animación y la carga de React en el entorno de pruebas se verificaron de nuevo en 4.3.
+- **4.3 · RF-03–05, RF-13–14.** Movimiento, audio condicionado a autorización, control del contador, optimización y tres revisiones visuales. Resultado final de Astro sin diagnósticos, compilación, 17 unitarias, 11 de navegador y 8 SSR correctas. Siete resoluciones y dos grabaciones. Pendientes DP-05, bienvenida, validación física, tecnología asistiva y métricas de campo. Sin publicación ni trabajo de fase 5.
+
+### 14 de diciembre de 2026 · Fase 4 aprobada
+
+Mario Palma aprobó expresamente la implementación de Timeless Romance en las subfases 4.1–4.3 y autorizó subir la rama e integrarla en `develop`. Se cierra la revisión visual del hito R3 para RF-01–05 y RF-10–17 con las evidencias anteriores. La autorización se limita a la integración. Siguen pendientes la pista de música, la bienvenida y las comprobaciones en dispositivos reales.
+
 ## Cómo registrar una entrega
 
 Añade una entrada por subfase con su estado, rama, base, referencia revisada y entregables. Registra los criterios, comandos y resultados, las decisiones que cambian el alcance, los riesgos y la evidencia correspondiente. Para un RF verificado, indica versión, prueba, resultado y enlace a la evidencia. Registra la aprobación de Mario Palma con fecha y referencia antes de marcar el cierre.

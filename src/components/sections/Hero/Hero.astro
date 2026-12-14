@@ -1,50 +1,70 @@
 ---
 import WeddingTitle from './WeddingTitle.astro';
-
-interface Props {
-  displayName: string;
-  reservedPasses: number;
-}
-
+import Monogram from '../../ui/Monogram.astro';
+interface Props { displayName: string; reservedPasses: number }
 const { displayName, reservedPasses } = Astro.props;
+const single = reservedPasses === 1;
 ---
-
-<section class="hero" aria-labelledby="portada">
-  <header>
-    <img src="/illustrations/monograma.svg" width="72" height="72" alt="" />
-    <WeddingTitle primary />
-  </header>
+<section class="folio" aria-labelledby="portada" data-cover>
+  <WeddingTitle />
+</section>
+<section class="dedication" id="dedicatoria" tabindex="-1" aria-labelledby="invitado">
   <div class="passes">
-    <img src="/illustrations/diamante.svg" width="20" height="20" alt="" />
-    <h2>{displayName}</h2>
-    <p>{reservedPasses === 1
-      ? 'Hemos reservado 1 pase para ti.'
-      : `Hemos reservado ${reservedPasses} pases para ustedes.`}</p>
-    <a class="ui-button" data-variant="secondary" href="#detalles-evento">Ver detalles</a>
+    <Monogram />
+    <p class="rubric">Con cariño, para</p>
+    <h2 id="invitado">{displayName}</h2>
+    <p class="reservation">
+      {single ? 'Hemos reservado para ti' : 'Hemos reservado para ustedes'}
+      <span class:list={['number', {large: reservedPasses > 9999}]}>{String(reservedPasses).padStart(2, '0')}</span>
+      <span class="rubric">{single ? 'Pase' : 'Pases'}</span>
+    </p>
+    <a href="#celebracion">Ver detalles <span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
 <style>
-  .hero {
+  .dedication {
+    background: linear-gradient(180deg,#ecd9c7,transparent 25%,transparent 78%,#eddac5),var(--relief) center / 100% 100%, var(--color-paper);
+    padding: clamp(6.6rem,31vw,10rem) 0;
+    min-height: 100svh;
     display: grid;
-    gap: var(--space-8);
-    align-items: center;
-    align-content: center;
-    min-block-size: min(44rem, 100svh);
-    padding-block: var(--space-12);
-    text-align: center;
+    place-items: center;
   }
-  header, .passes { display: grid; justify-items: center; gap: var(--space-4); min-inline-size: 0; }
   .passes {
-    padding: var(--space-8) var(--space-6);
-    border: 1px solid var(--color-gold);
-    background: var(--color-paper);
-    box-shadow: var(--shadow-paper);
+    --crest-width: clamp(3.4rem, 16vw, 5rem);
+    position: relative;
+    width: min(83%, 33rem);
+    padding: clamp(3.25rem,13vw,5rem) clamp(1.15rem,6vw,3rem) 2rem;
+    background: radial-gradient(ellipse at top, #fffdf8, var(--color-canvas));
+    border-radius: 50% 50% .32rem .32rem / min(34vw,12rem) min(34vw,12rem) .32rem .32rem;
+    box-shadow: var(--letter-shadow);
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    justify-items: center;
+    gap: clamp(.8rem, 3.5vw, 1.4rem);
   }
-  h2 { font: 400 var(--text-heading) / 1.2 var(--font-display); overflow-wrap: anywhere; }
-  @media (min-width: 48rem) {
-    .hero { grid-template-columns: 1fr minmax(0, .8fr); text-align: start; }
-    header { justify-items: start; }
-    .passes { text-align: center; }
+  .passes::before { content: ''; position: absolute; inset: .55rem; border: 1px solid var(--color-gold); border-radius: inherit; pointer-events: none; }
+  h2 { font: italic 400 clamp(1.85rem,8.5vw,3rem)/1.19 var(--font-display); overflow-wrap: anywhere; text-wrap: balance; letter-spacing: -.04em; max-width: 100%; }
+  .reservation { display: grid; width: 100%; grid-template-columns: minmax(0,1fr); gap: .55rem; text-wrap: balance; font-size: clamp(1rem,2vw,1.2rem); }
+  .number { font: 400 clamp(4.5rem,19vw,7rem)/1.1 var(--font-display); letter-spacing: -.05em; font-variant-numeric: lining-nums; overflow-wrap: anywhere; }
+  .large { font-size: clamp(1.55rem, 7vw, 3.65rem); }
+  a { padding: .75rem; text-underline-offset: .35em; text-decoration: underline var(--color-gold); }
+  @media (max-height: 40rem) {
+    .dedication { padding-block: 3.8rem; }
+  }
+  @media (min-width: 44rem) {
+    .dedication {
+      background: linear-gradient(180deg,#ecd9c7,transparent 25%,transparent 78%,#eddac5),var(--grain),var(--blush);
+      position: relative;
+    }
+    .dedication::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      margin-inline: auto;
+      width: min(100%,74rem);
+      background: var(--relief) center / 100% 100%;
+      mask-image: linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);
+    }
   }
 </style>
