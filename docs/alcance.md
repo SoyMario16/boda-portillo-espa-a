@@ -12,7 +12,7 @@ El catálogo se deriva de la entrevista tal como está recogida en el stack. La 
 
 ## Entregable
 
-Invitación digital para Mario Portillo y Dorita España. Se celebrará la boda el **16 de enero de 2027** y la fecha límite de RSVP es el **5 de enero de 2027**. La hora de corte queda abierta. La referencia horaria es `America/Guatemala`.
+Invitación digital para Mario Portillo y Dorita España. Se celebrará la boda el **16 de enero de 2027** y la fecha límite de RSVP es el **5 de enero de 2027**. Se aceptan ediciones web hasta antes del 6 de enero a las 00:00. Cada persona, incluidos los niños, ocupa un pase. Las discrepancias con WhatsApp requieren revisión manual. La referencia horaria es `America/Guatemala`.
 
 - Identidad Champagne Luxury, tipografía editorial, ilustraciones originales, sobre y apertura accesible, portada, detalles y cierre editorial.
 - Enlace privado por persona o familia con nombre y número de pases obtenidos del servidor. Los invitados pueden consultar y responder mediante su enlace, sin cuenta.

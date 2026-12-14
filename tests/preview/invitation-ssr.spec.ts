@@ -273,6 +273,55 @@ test('el acceso directo funciona sin JavaScript y si falla la carga de la animac
   expect(attempted).toBe(true)
 })
 
+test('POST RSVP valida origen, cupos, edición, cierre y límites en la función compilada', async () => {
+  const issued = await service.issue({ displayName: 'Grupo RSVP ficticio', reservedPasses: 4 })
+  const token = new URL(issued.url).pathname.slice(3)
+  const input = { token, status: 'confirmed', attendeeCount: 1, expectedVersion: 0 }
+  const api = new URL('/api/rsvp', siteUrl)
+  async function post(body: object, status: number, origin = api.origin, ip = '192.0.2.128') {
+    const response = await invoke(new Request(api, {
+      method: 'POST', headers: { origin, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    }), { ip })
+    expect(response.status).toBe(status)
+    expectPrivate(response.headers)
+    const text = await response.text()
+    expect(text.includes(token)).toBe(false)
+    return JSON.parse(text) as unknown
+  }
+  expect((await invoke(new Request(api), { ip: '192.0.2.128' })).status).toBe(405)
+  await post(input, 403, 'https://otro.example')
+  await post(input, 403, '')
+  await post(input, 410)
+  const update = await client.from('events').update({
+    web_rsvp_policy: 'editable', rsvp_deadline_at: new Date(Date.now() + 600000).toISOString(),
+  }).eq('id', eventId!)
+  expect(update.error).toBeNull()
+  try {
+    await post({ ...input, token: createInvitationToken() }, 404)
+    await post({ ...input, source: 'admin' }, 422)
+    await post({ ...input, token: 'x'.repeat(3000) }, 422)
+    for (const attendeeCount of [0, -1, 1.2, 5]) await post({ ...input, attendeeCount }, 422)
+    for (const attendeeCount of [1, 2, 3, 4]) {
+      const change = { ...input, attendeeCount, expectedVersion: attendeeCount - 1 }
+      const saved = await post(change, 200)
+      expect(saved).toEqual({ status: 'confirmed', attendeeCount, version: attendeeCount, updatedAt: expect.any(String) })
+      expect(await post(change, 200)).toEqual(saved)
+    }
+    await post(input, 409)
+    await post({ ...input, status: 'declined', attendeeCount: 0, expectedVersion: 4 }, 200)
+    const limited = await Promise.all(Array.from({ length: 61 }, () => invoke(new Request(api, {
+      method: 'POST', headers: { origin: api.origin, 'Content-Type': 'application/json' }, body: '{}',
+    }), { ip: '192.0.2.129' })))
+    expect(limited.find(r => r.status === 429)?.headers.get('retry-after')).toBe('60')
+    await post(input, 500, api.origin, '')
+  } finally {
+    const restored = await client.from('events').update({
+      web_rsvp_policy: 'disabled', rsvp_deadline_at: new Date(Date.now() - 3600000).toISOString(),
+    }).eq('id', eventId!)
+    expect(restored.error).toBeNull()
+  }
+})
+
 test('presenta un error uniforme y mantiene las cabeceras ante limitación o fallo', async () => {
   const html: string[] = []
   for (const path of ['/i/manipulado', `/i/${createInvitationToken()}`, revokedLink.pathname]) {

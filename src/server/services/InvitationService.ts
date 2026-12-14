@@ -96,7 +96,7 @@ export class InvitationService {
   }
 }
 
-function invitationOrigin(siteUrl: string): string {
+export function invitationOrigin(siteUrl: string): string {
   const url = URL.parse(siteUrl)
   const localHttp = url?.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
   if (!url || (!localHttp && url.protocol !== 'https:') || url.username || url.password) {

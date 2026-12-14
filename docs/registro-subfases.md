@@ -101,6 +101,15 @@ Mario Palma aprobó la propuesta B y autorizó ejecutar 4.1, 4.2 y 4.3 consecuti
 
 Mario Palma aprobó expresamente la implementación de Timeless Romance en las subfases 4.1–4.3 y autorizó subir la rama e integrarla en `develop`. Se cierra la revisión visual del hito R3 para RF-01–05 y RF-10–17 con las evidencias anteriores. La autorización se limita a la integración. Siguen pendientes la pista de música, la bienvenida y las comprobaciones en dispositivos reales.
 
+### 14 de diciembre de 2026 · Subfase 5.1 aprobada
+
+Mario Palma autorizó la subfase desde `develop` tras aprobar la fase 4. Rama local `feature/fase-5-1-rsvp` sobre `6e43501`. [Informe, contrato y criterios](rsvp.md). RF-05 y RF-07–09. Mario confirmó un pase por persona incluidos los niños, corte exclusivo el 6 de enero de 2027 a las 00:00 de Guatemala, edición web hasta ese momento y revisión manual de discrepancias con WhatsApp.
+
+- `npm run check` y `npm run build` correctos en una copia aislada de la aplicación. `npm test` pasó 19 pruebas. `npm exec -- playwright test --config playwright.invitation.config.ts` pasó 9 pruebas contra la función compilada.
+- `npm exec -- vitest run --config vitest.integration.config.ts` pasó 10 pruebas. La primera ejecución falló en el caso de cierre porque el reloj local de PostgreSQL iba unos 23 segundos detrás del sistema y el fixture restaba 5 segundos. Se sustituyó por una fecha pasada fija y se repitió la suite. La transacción conserva el reloj de la base.
+- `supabase test db supabase/tests/database/invitation_access.test.sql supabase/tests/database/rsvp.test.sql` pasó 18 comprobaciones de acceso, corte y atomicidad. Se omitió la suite histórica del modelo que requiere exactamente las dos invitaciones del seed. Se conservó la base local con sus fixtures. No se repitió la regresión visual, sin cambios de interfaz.
+- Mario Palma aprobó expresamente la subfase 5.1 y autorizó subir la rama e integrarla en `develop`. La migración y las pruebas se ejecutaron exclusivamente en local. Siguen pendientes los insumos de publicación DP-03 y DP-12 y la operación manual en 5.3. La siguiente subfase es 5.2 y no se ha iniciado.
+
 ## Cómo registrar una entrega
 
 Añade una entrada por subfase con su estado, rama, base, referencia revisada y entregables. Registra los criterios, comandos y resultados, las decisiones que cambian el alcance, los riesgos y la evidencia correspondiente. Para un RF verificado, indica versión, prueba, resultado y enlace a la evidencia. Registra la aprobación de Mario Palma con fecha y referencia antes de marcar el cierre.

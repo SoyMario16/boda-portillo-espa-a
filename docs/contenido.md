@@ -10,8 +10,8 @@ La ficha toma como base la entrevista y las aclaraciones recogidas en el stack v
 | --- | --- |
 | Nombres | Mario Portillo y Dorita España. |
 | Boda | 16 de enero de 2027, en la zona horaria `America/Guatemala`. |
-| Fecha límite de confirmación | 5 de enero de 2027. La hora de corte sigue pendiente. |
-| Asistencia | Se permite la asistencia de niños. Su cómputo en los pases sigue pendiente. |
+| Fecha límite de confirmación | Todo el 5 de enero de 2027. Cierre exclusivo a las 00:00 del 6 en Guatemala. |
+| Asistencia | Cada persona ocupa un pase, incluidos los niños. Solo se comunica la cantidad total. |
 | Canales | Formulario web y WhatsApp. La familia conserva una sola respuesta vigente. |
 | Regalos y música | Lluvia de sobres y música de fondo con control del usuario. Los textos, la pista y el permiso de uso están pendientes. |
 | Exclusiones editoriales | Fotografías, galería, historia de la pareja, vestimenta, colores reservados y nombres de padres. |
@@ -33,9 +33,9 @@ Las casillas están abiertas. Mario coordina la validación y registra el acuerd
 | --- | --- | --- |
 | DP-03 · Lista y pases | Identificar al custodio, el canal privado y la versión aprobada de la lista. Confirmar que incluye el nombre de presentación y la cantidad de pases por grupo, y conciliar los totales al recibirla. | Mario con los novios y el custodio designado. |
 | DP-04 · WhatsApp | Confirmar el número que recibirá las respuestas en formato internacional, designar al operador y confirmar quién podrá registrarlas. | Mario con los novios y el operador designado. |
-| DP-06 · Niños y pases | Decidir si cada niño consume un pase. Si existe una excepción, definir en qué casos aplica y cómo se contabiliza el cupo. | Mario con los novios. |
-| DP-07 · Hora de corte | Confirmar la hora exacta del 5 de enero en Guatemala. El stack propone aceptar respuestas durante todo ese día y cerrar al comenzar el 6 de enero. Esa propuesta requiere aprobación. | Mario con los novios. |
-| DP-08 · Cambios y conflictos | Elegir la política de cambios antes del cierre y cualquier excepción posterior. Si web y WhatsApp discrepan, definir quién revisa y qué confirmación exige antes de reemplazar la respuesta vigente. | Mario con los novios y el operador designado. |
+| DP-06 · Niños y pases | Cada niño ocupa un pase. | Aprobado por Mario el 14/12/2026. |
+| DP-07 · Hora de corte | 06/01/2027 a las 00:00 de Guatemala, instante excluido. | Aprobado por Mario el 14/12/2026. |
+| DP-08 · Cambios y conflictos | Edición web hasta el cierre. Revisión manual de discrepancias con WhatsApp. Falta designar al operador. | Política web aprobada por Mario el 14/12/2026. |
 | DP-09 · Operación protegida | Acordar el mecanismo privado mínimo para gestionar grupos, pases, respuestas y reporte. Confirmar roles, acceso de los novios, exportaciones y si un panel completo forma parte del acuerdo comercial. | Mario con los novios. |
 | DP-12 · Vigencia | Aprobar cuándo expiran los enlaces, qué queda visible tras el cierre y hasta cuándo se ofrece acceso después de la boda. Confirmar también responsables de retención y retiro de datos. | Mario con los novios y el custodio designado. |
 
@@ -72,7 +72,7 @@ El 13 de diciembre de 2026 Mario Palma aprobó los textos de lluvia de sobres y 
 | Detalles del evento y Maps | La celebración, las 18:00 y el enlace al Balneario Atulapa están confirmados en DP-01 y DP-02. |
 | Calendario con hora | Mientras falte el inicio real o la ubicación aplicable. El archivo ICS y el enlace de Google Calendar deben coincidir con los datos aprobados. La hora final se incluye únicamente si fue confirmada. Un evento de día completo requiere aprobación específica y usa únicamente datos validados. DP-01, DP-02 y DP-11. |
 | Cuenta regresiva | Mientras falte el instante real de inicio en Guatemala. Una entrada de calendario de día completo no resuelve el inicio del contador. DP-02 y DP-11. |
-| RSVP web para invitados | Mientras falten la lista y los pases validados, el cómputo de niños, la hora de corte, la política de cambios y conflictos, o la vigencia de los enlaces. Habilitar después de comprobar esas reglas en servidor y obtener autorización de publicación. DP-03, DP-06–DP-08 y DP-12. |
+| RSVP web para invitados | Faltan la lista y los pases validados, la vigencia de los enlaces y la autorización de publicación. DP-03 y DP-12. |
 | RSVP por WhatsApp | Requiere las reglas RSVP aplicables, el número autorizado, el operador designado y el mecanismo protegido para registrar y conciliar respuestas. Abrir el chat no registra la asistencia. DP-04, DP-08 y DP-09. |
 | Música y textos | La pista requiere permiso de uso y los textos requieren aprobación. La omisión de música en producción requiere autorización expresa. DP-05 y DP-10. |
 
