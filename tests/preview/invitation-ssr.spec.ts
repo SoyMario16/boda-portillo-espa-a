@@ -86,7 +86,14 @@ test.beforeAll(async () => {
       }
       const headers = new Headers(Object.entries(request.headers).flatMap(([key, value]) =>
         typeof value === 'string' ? [[key, value]] : []))
-      const response = await invoke(new Request(requestUrl, { method: request.method, headers }), {
+      // Translate only the exact loopback origin to the configured test site.
+      if (headers.get('origin') === origin) headers.set('origin', new URL(siteUrl!).origin)
+      const chunks: Buffer[] = []
+      if (request.method === 'POST') {
+        for await (const chunk of request) chunks.push(chunk)
+      }
+      const body = chunks.length ? Buffer.concat(chunks) : undefined
+      const response = await invoke(new Request(requestUrl, { method: request.method, headers, body }), {
         ip: request.socket.remoteAddress,
       })
       outgoing.writeHead(response.status, Object.fromEntries(response.headers))
@@ -319,6 +326,96 @@ test('POST RSVP valida origen, cupos, edición, cierre y límites en la función
       web_rsvp_policy: 'disabled', rsvp_deadline_at: new Date(Date.now() - 3600000).toISOString(),
     }).eq('id', eventId!)
     expect(restored.error).toBeNull()
+  }
+})
+
+test('la familia confirma, recarga y declina con la versión vigente', async ({ page, browser }) => {
+  const group = await service.issue({ displayName: 'Grupo sintético del formulario', reservedPasses: 4 })
+  const path = origin + new URL(group.url).pathname + '#asistencia'
+  const setDeadline = async (offset: number, policy = 'editable') => {
+    const { error } = await client.from('events').update({
+      web_rsvp_policy: policy, rsvp_deadline_at: new Date(Date.now() + offset).toISOString(),
+    }).eq('id', eventId!)
+    expect(error).toBeNull()
+  }
+  await setDeadline(600000)
+  try {
+    await page.setViewportSize({ width: 320, height: 568 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(path)
+    const panel = page.locator('#asistencia')
+    const submit = panel.getByRole('button', { name: 'Guardar respuesta' })
+    await submit.click()
+    await expect(panel.getByRole('alert')).toBeVisible()
+    await panel.getByLabel('Sí, asistiré').check()
+    const count = panel.getByRole('combobox')
+    await expect(count.locator('option')).toHaveCount(4)
+    await count.evaluate(el => el.append(new Option('5', '5')))
+    await count.selectOption('5')
+    await submit.click()
+    await expect(panel.getByRole('alert')).toContainText('entre 1 y 4')
+    await count.selectOption('3')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+    const axe = await new AxeBuilder({ page }).include('#asistencia').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()
+    expect(axe.violations.map(v => v.id)).toEqual([])
+    await page.route('**/api/rsvp', route => route.abort(), { times: 1 })
+    await submit.click()
+    await expect(panel.getByRole('status')).toContainText('No pudimos verificar')
+    await expect(panel).toContainText('Respuesta pendiente')
+    const db = async () => {
+      const { data, error } = await client.from('rsvps').select('status,attendee_count,version')
+        .eq('invitation_id', group.invitationId).maybeSingle()
+      expect(error).toBeNull()
+      return data
+    }
+    expect(await db()).toBeNull()
+    const stale = await page.context().newPage()
+    await stale.goto(path)
+    await stale.getByLabel('No asistiré').check()
+    let requests = 0
+    await page.route('**/api/rsvp', async route => {
+      requests++
+      await new Promise(resolve => setTimeout(resolve, 350))
+      await route.continue()
+    })
+    await panel.getByRole('button', { name: 'Reintentar' }).evaluate((button: HTMLButtonElement) => {
+      button.click()
+      button.click()
+    })
+    await expect(panel.getByRole('status')).toContainText('Enviando')
+    await expect(panel.getByRole('button')).toBeDisabled()
+    await expect(panel).toContainText('3 asistentes confirmados')
+    expect(requests).toBe(1)
+    expect(await db()).toEqual({ status: 'confirmed', attendee_count: 3, version: 1 })
+    await stale.getByText('Guardar respuesta').click()
+    await expect(stale.locator('#asistencia [role=status]')).toContainText('Recarga')
+    await stale.getByText('Recargar invitación').click()
+    await expect(stale.locator('#asistencia')).toContainText('3 asistentes confirmados')
+    await stale.close()
+    await page.reload()
+    await expect(panel).toContainText('3 asistentes confirmados')
+    await panel.getByText('Editar respuesta').click()
+    await expect(count).toHaveValue('3')
+    await panel.getByLabel('No asistiré').check()
+    await submit.click()
+    await expect(panel).toContainText('Respuesta guardada')
+    expect(await db()).toEqual({ status: 'declined', attendee_count: 0, version: 2 })
+    const guest = await browser.newPage({ javaScriptEnabled: false })
+    await guest.goto(path)
+    await expect(guest.locator('#asistencia')).toContainText('Respuesta guardada')
+    await expect(guest.locator('#asistencia')).toContainText('WhatsApp')
+    await guest.close()
+    await panel.getByText('Editar respuesta').click()
+    await panel.getByLabel('Sí, asistiré').check()
+    await setDeadline(-3600000)
+    await submit.click()
+    await expect(panel).toContainText('ha terminado')
+    expect(await db()).toEqual({ status: 'declined', attendee_count: 0, version: 2 })
+    await page.reload()
+    await expect(panel).toContainText('ha terminado')
+    await expect(panel.locator('form')).toHaveCount(0)
+  } finally {
+    await setDeadline(-3600000, 'disabled')
   }
 })
 

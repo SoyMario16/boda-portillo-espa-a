@@ -209,6 +209,14 @@ export type Database = {
           reserved_passes: number
         }[]
       }
+      resolve_invitation_with_rsvp: {
+        Args: { p_event_id: string; p_token_hash: string }
+        Returns: {
+          display_name: string
+          reply: Json
+          reserved_passes: number
+        }[]
+      }
       rotate_invitation_token: {
         Args: {
           p_event_id: string

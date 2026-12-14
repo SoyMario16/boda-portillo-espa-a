@@ -7,6 +7,7 @@ import Gifts from '../../components/sections/Gifts/Gifts.astro';
 import Finale from '../../components/sections/Finale/Finale.astro';
 import EditorialMotion from '../../components/interactive/EditorialMotion.astro';
 import Music from '../../components/interactive/Music.astro';
+import RSVP from '../../components/sections/RSVP.astro';
 import { eventDetails } from '../../config/event-details';
 import { approvedMusic } from '../../config/music';
 import { resolveInvitationPage } from '../../server/services/resolveInvitationPage';
@@ -33,6 +34,7 @@ if (result.kind === 'rate-limited') Astro.response.headers.set('Retry-After', '6
         <Hero {...result.invitation} />
         {approvedMusic && <Music track={approvedMusic} />}
         <EventDetails details={eventDetails} />
+        {result.invitation.reply && <RSVP {...result.invitation} reply={result.invitation.reply} />}
         <div class:list={{ closing: eventDetails.giftMessage }}>
           <Gifts message={eventDetails.giftMessage} />
           <Finale message={eventDetails.farewell} />

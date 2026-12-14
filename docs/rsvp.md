@@ -19,7 +19,7 @@ El evento determina las reglas. Para esta boda corresponden `web_rsvp_policy = e
 | `attendeeCount` | Entero de 1 al cupo si confirma, 0 si declina |
 | `expectedVersion` | 0 si no existe fila, o la versión leída del servidor, incluso en una fila pendiente |
 
-La respuesta 200 contiene únicamente `status`, `attendeeCount`, `updatedAt` y `version`. La vista de 5.2 deberá obtener la versión vigente antes de editar y recargarla ante conflicto. No debe reintentar a ciegas con una versión más alta.
+La respuesta 200 contiene únicamente `status`, `attendeeCount`, `updatedAt` y `version`. La [vista de 5.2](formulario-rsvp.md) obtiene la versión vigente antes de editar y pide recargar ante un conflicto.
 
 | HTTP | Significado |
 | --- | --- |

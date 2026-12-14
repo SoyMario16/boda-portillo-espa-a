@@ -110,6 +110,15 @@ Mario Palma autorizó la subfase desde `develop` tras aprobar la fase 4. Rama lo
 - `supabase test db supabase/tests/database/invitation_access.test.sql supabase/tests/database/rsvp.test.sql` pasó 18 comprobaciones de acceso, corte y atomicidad. Se omitió la suite histórica del modelo que requiere exactamente las dos invitaciones del seed. Se conservó la base local con sus fixtures. No se repitió la regresión visual, sin cambios de interfaz.
 - Mario Palma aprobó expresamente la subfase 5.1 y autorizó subir la rama e integrarla en `develop`. La migración y las pruebas se ejecutaron exclusivamente en local. Siguen pendientes los insumos de publicación DP-03 y DP-12 y la operación manual en 5.3. La siguiente subfase es 5.2 y no se ha iniciado.
 
+### 14 de diciembre de 2026 · Subfase 5.2 aprobada
+
+Mario Palma solicitó implementar la 5.2 tras aprobar la 5.1. Rama local `feature/fase-5-2-formulario-rsvp` sobre `976d742` de `develop`. [Informe, criterios y capturas](formulario-rsvp.md) para RF-05 y RF-07–09.
+
+- `npm run check` y `npm run build` correctos en una copia aislada de la aplicación. `npm test` pasó 21 pruebas. `npm exec -- playwright test --config playwright.invitation.config.ts` pasó 10 pruebas privadas y `npm exec -- playwright test` pasó 11 pruebas de desarrollo en un puerto temporal.
+- `npm exec -- vitest run --config vitest.integration.config.ts` pasó 10 pruebas. `supabase test db` sobre invitation_access, rsvp y rsvp_preview pasó 27 comprobaciones. Se preservaron los datos locales y no se ejecutó event_model, que requiere el seed exacto.
+- La prueba ampliada de doble clic reveló que el estado de envío podía desaparecer prematuramente. El segundo trabajador no pudo reutilizar el evento del primero. Se adelantó el bloqueo a la validación y se repitió la suite con un evento sintético nuevo. La versión final pasó las 79 comprobaciones.
+- Mario Palma aprobó la subfase 5.2 y autorizó subir la rama e integrarla en `develop`. La migración de lectura se aplicó únicamente en Supabase local. Quedan pendientes DP-04 y las pruebas en dispositivos físicos. No se inició 5.3.
+
 ## Cómo registrar una entrega
 
 Añade una entrada por subfase con su estado, rama, base, referencia revisada y entregables. Registra los criterios, comandos y resultados, las decisiones que cambian el alcance, los riesgos y la evidencia correspondiente. Para un RF verificado, indica versión, prueba, resultado y enlace a la evidencia. Registra la aprobación de Mario Palma con fecha y referencia antes de marcar el cierre.

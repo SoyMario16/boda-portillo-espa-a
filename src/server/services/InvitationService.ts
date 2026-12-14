@@ -1,9 +1,11 @@
 import { z } from 'zod'
+import type { RsvpSnapshot } from '../../schemas/rsvp'
 import { invitationAccessKey } from '../security/invitation-access-key'
 import { createInvitationToken, hashInvitationToken, isInvitationToken } from '../security/invitation-token'
 
-type InvitationPreview = { displayName: string; reservedPasses: number }
-type NewInvitation = InvitationPreview & { eventId: string; tokenHash: string }
+type Family = { displayName: string; reservedPasses: number }
+type InvitationPreview = Family & { reply?: RsvpSnapshot }
+type NewInvitation = Family & { eventId: string; tokenHash: string }
 
 export interface InvitationRepository {
   insert(input: NewInvitation): Promise<{ id: string } | 'collision'>
@@ -50,7 +52,7 @@ export class InvitationService {
   }
 
   // The caller authorizes the operator for this event before invoking a write.
-  async issue(input: InvitationPreview): Promise<IssuedInvitation> {
+  async issue(input: Family): Promise<IssuedInvitation> {
     const invitation = family.parse(input)
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
       const token = createInvitationToken()
