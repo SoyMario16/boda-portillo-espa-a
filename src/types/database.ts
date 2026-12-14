@@ -45,6 +45,7 @@ export type Database = {
           slug: string
           starts_at: string | null
           timezone: string
+          web_rsvp_policy: string
         }
         ComputedFields: never
         Insert: {
@@ -55,6 +56,7 @@ export type Database = {
           slug: string
           starts_at?: string | null
           timezone?: string
+          web_rsvp_policy?: string
         }
         Update: {
           couple_display_name?: string
@@ -64,6 +66,7 @@ export type Database = {
           slug?: string
           starts_at?: string | null
           timezone?: string
+          web_rsvp_policy?: string
         }
         Relationships: []
       }
@@ -214,6 +217,20 @@ export type Database = {
           p_new_hash: string
         }
         Returns: boolean
+      }
+      rsvp_open: {
+        Args: { checked_at: string; deadline: string }
+        Returns: boolean
+      }
+      submit_web_rsvp: {
+        Args: {
+          p_attendee_count: number
+          p_event_id: string
+          p_expected_version: number
+          p_status: Database['public']['Enums']['rsvp_status']
+          p_token_hash: string
+        }
+        Returns: Json
       }
     }
     Enums: {
