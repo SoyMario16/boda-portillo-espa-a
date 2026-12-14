@@ -1,0 +1,443 @@
+[
+  {
+    "name": "320x568",
+    "status": 200,
+    "errors": [],
+    "external": [],
+    "times": [
+      389,
+      926,
+      1446,
+      1935,
+      2471
+    ],
+    "duration": 3335,
+    "overflow": [],
+    "countdownChanged": true,
+    "anchos": 320,
+    "seconds": [
+      "34",
+      "02",
+      "05",
+      "48"
+    ],
+    "heading": "Mario\nPORTILLO\n&\nDorita\nESPAÑA",
+    "targetsAfterOpening": [
+      [
+        "↓",
+        48,
+        48
+      ],
+      [
+        "Ver detalles ↓",
+        116,
+        48
+      ],
+      [
+        "Pausar",
+        72,
+        44
+      ],
+      [
+        "Guardar la fecha",
+        186,
+        48
+      ],
+      [
+        "Ver ubicación ↗",
+        180,
+        48
+      ]
+    ],
+    "targetsBeforeOpening": [
+      [
+        "Abrir invitación",
+        179,
+        48
+      ],
+      [
+        "Omitir apertura",
+        123,
+        48
+      ]
+    ]
+  },
+  {
+    "name": "360x800",
+    "status": 200,
+    "errors": [],
+    "external": [],
+    "times": [
+      383,
+      925,
+      1450,
+      1931,
+      2468
+    ],
+    "duration": 3308,
+    "overflow": [],
+    "countdownChanged": true,
+    "anchos": 360,
+    "seconds": [
+      "34",
+      "02",
+      "05",
+      "36"
+    ],
+    "heading": "Mario\nPORTILLO\n&\nDorita\nESPAÑA",
+    "targetsAfterOpening": [
+      [
+        "↓",
+        48,
+        48
+      ],
+      [
+        "Ver detalles ↓",
+        116,
+        48
+      ],
+      [
+        "Pausar",
+        72,
+        44
+      ],
+      [
+        "Guardar la fecha",
+        186,
+        48
+      ],
+      [
+        "Ver ubicación ↗",
+        180,
+        48
+      ]
+    ],
+    "targetsBeforeOpening": [
+      [
+        "Abrir invitación",
+        179,
+        48
+      ],
+      [
+        "Omitir apertura",
+        123,
+        48
+      ]
+    ]
+  },
+  {
+    "name": "390x844",
+    "status": 200,
+    "errors": [],
+    "external": [],
+    "times": [
+      383,
+      920,
+      1444,
+      1938,
+      2471
+    ],
+    "duration": 3308,
+    "overflow": [],
+    "countdownChanged": true,
+    "anchos": 390,
+    "seconds": [
+      "34",
+      "02",
+      "05",
+      "24"
+    ],
+    "heading": "Mario\nPORTILLO\n&\nDorita\nESPAÑA",
+    "targetsAfterOpening": [
+      [
+        "↓",
+        48,
+        48
+      ],
+      [
+        "Ver detalles ↓",
+        116,
+        48
+      ],
+      [
+        "Pausar",
+        72,
+        44
+      ],
+      [
+        "Guardar la fecha",
+        186,
+        48
+      ],
+      [
+        "Ver ubicación ↗",
+        180,
+        48
+      ]
+    ],
+    "targetsBeforeOpening": [
+      [
+        "Abrir invitación",
+        179,
+        48
+      ],
+      [
+        "Omitir apertura",
+        123,
+        48
+      ]
+    ]
+  },
+  {
+    "name": "430x932",
+    "status": 200,
+    "errors": [],
+    "external": [],
+    "times": [
+      392,
+      915,
+      1454,
+      1934,
+      2464
+    ],
+    "duration": 3311,
+    "overflow": [],
+    "countdownChanged": true,
+    "anchos": 430,
+    "seconds": [
+      "34",
+      "02",
+      "05",
+      "12"
+    ],
+    "heading": "Mario\nPORTILLO\n&\nDorita\nESPAÑA",
+    "targetsAfterOpening": [
+      [
+        "↓",
+        48,
+        48
+      ],
+      [
+        "Ver detalles ↓",
+        116,
+        48
+      ],
+      [
+        "Pausar",
+        72,
+        44
+      ],
+      [
+        "Guardar la fecha",
+        187,
+        48
+      ],
+      [
+        "Ver ubicación ↗",
+        181,
+        48
+      ]
+    ],
+    "targetsBeforeOpening": [
+      [
+        "Abrir invitación",
+        179,
+        48
+      ],
+      [
+        "Omitir apertura",
+        123,
+        48
+      ]
+    ]
+  },
+  {
+    "name": "768x1024",
+    "status": 200,
+    "errors": [],
+    "external": [],
+    "times": [
+      390,
+      911,
+      1450,
+      1943,
+      2465
+    ],
+    "duration": 3311,
+    "overflow": [],
+    "countdownChanged": true,
+    "anchos": 768,
+    "seconds": [
+      "34",
+      "02",
+      "05",
+      "00"
+    ],
+    "heading": "Mario Portillo\n&\nDorita España",
+    "targetsAfterOpening": [
+      [
+        "↓",
+        48,
+        48
+      ],
+      [
+        "Ver detalles ↓",
+        116,
+        48
+      ],
+      [
+        "Pausar",
+        72,
+        44
+      ],
+      [
+        "Guardar la fecha",
+        199,
+        48
+      ],
+      [
+        "Ver ubicación ↗",
+        192,
+        48
+      ]
+    ],
+    "targetsBeforeOpening": [
+      [
+        "Abrir invitación",
+        179,
+        48
+      ],
+      [
+        "Omitir apertura",
+        123,
+        48
+      ]
+    ]
+  },
+  {
+    "name": "1440x900",
+    "status": 200,
+    "errors": [],
+    "external": [],
+    "times": [
+      387,
+      916,
+      1444,
+      1938,
+      2463
+    ],
+    "duration": 3360,
+    "overflow": [],
+    "countdownChanged": true,
+    "anchos": 1440,
+    "seconds": [
+      "34",
+      "02",
+      "04",
+      "48"
+    ],
+    "heading": "Mario Portillo\n&\nDorita España",
+    "targetsAfterOpening": [
+      [
+        "↓",
+        48,
+        48
+      ],
+      [
+        "Ver detalles ↓",
+        116,
+        48
+      ],
+      [
+        "Pausar",
+        72,
+        44
+      ],
+      [
+        "Guardar la fecha",
+        224,
+        49
+      ],
+      [
+        "Ver ubicación ↗",
+        214,
+        49
+      ]
+    ],
+    "targetsBeforeOpening": [
+      [
+        "Abrir invitación",
+        240,
+        59
+      ],
+      [
+        "Omitir apertura",
+        123,
+        48
+      ]
+    ]
+  },
+  {
+    "name": "1920x1080",
+    "status": 200,
+    "errors": [],
+    "external": [],
+    "times": [
+      383,
+      923,
+      1450,
+      1945,
+      2471
+    ],
+    "duration": 3395,
+    "overflow": [],
+    "countdownChanged": true,
+    "anchos": 1920,
+    "seconds": [
+      "34",
+      "02",
+      "04",
+      "36"
+    ],
+    "heading": "Mario Portillo\n&\nDorita España",
+    "targetsAfterOpening": [
+      [
+        "↓",
+        48,
+        48
+      ],
+      [
+        "Ver detalles ↓",
+        116,
+        48
+      ],
+      [
+        "Pausar",
+        72,
+        44
+      ],
+      [
+        "Guardar la fecha",
+        224,
+        49
+      ],
+      [
+        "Ver ubicación ↗",
+        214,
+        49
+      ]
+    ],
+    "targetsBeforeOpening": [
+      [
+        "Abrir invitación",
+        240,
+        59
+      ],
+      [
+        "Omitir apertura",
+        123,
+        48
+      ]
+    ]
+  }
+]

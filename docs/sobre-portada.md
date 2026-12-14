@@ -4,7 +4,7 @@ La subfase 4.1 incorpora el sobre y la portada en la ruta privada. El sobre usa 
 
 ## Apertura
 
-El documento ya contiene la portada cuando llega al navegador. El enlace «Omitir apertura» apunta directamente a su encabezado y también funciona sin JavaScript. La isla React convierte el sobre en el botón «Abrir invitación» e importa GSAP al pulsarlo. El papel tiene textura y sombras dibujadas en SVG. En 1,31 segundos el sello se desprende, la solapa gira y la tarjeta con el monograma sale antes de revelar la portada. El límite total de 1,5 segundos permite llegar a la portada si la carga o la animación se atascan. Al omitir, ante un fallo de carga o con movimiento reducido, la portada se revela de inmediato. En los recorridos mejorados el foco termina en su encabezado. [GSAP Timeline](https://gsap.com/docs/v3/GSAP/Timeline/)
+La portada ya existe en el HTML privado. La isla React importa GSAP al pulsar el botón o el lacre. La secuencia de 3,07 s libera el sello y desplaza el lazo, gira la solapa, extrae la portada real de entre el forro y los pliegues y revela los nombres. El módulo tiene un límite de espera de 1,3 s y la animación de 3,8 s. «Omitir apertura» enlaza al encabezado incluso sin JavaScript. Con movimiento reducido, al omitir o si falla la importación, la portada queda disponible directamente. El foco pasa al encabezado. Ver [comparación y capturas](../artifacts/visual-review/phase-4/final-report.md).
 
 La isla recibe referencias a los controles y al encabezado, mientras que los datos de la familia permanecen en el HTML privado. La política de contenido permite el módulo externo del mismo origen y mantiene el bloqueo de scripts en línea. Abrir u omitir son acciones de presentación sin escrituras de RSVP.
 

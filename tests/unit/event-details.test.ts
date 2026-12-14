@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createCalendarEvent, googleCalendarLink, googleMapsLink, invitationCalendar } from '../../src/utils/calendar'
-import { eventTimeZone, guatemalaTime, remainingTime, utcInstant } from '../../src/utils/event-time'
+import { eventTimeZone, guatemalaTime, invitationTime, remainingTime, utcInstant } from '../../src/utils/event-time'
 import { eventDetails } from '../../src/config/event-details'
 
 const fixture = {
@@ -17,6 +17,15 @@ describe('Fechas de evento', () => {
     expect(guatemalaTime('2030-02-03T06:00:00Z')).toBe('00:00')
     expect(utcInstant('2030-02-30T00:00:00Z')).toBeNull()
     expect(utcInstant('2030-02-03T00:00:00')).toBeNull()
+  })
+
+  it('presenta la hora local y pasa de un día a 23:59:59', () => {
+    expect(invitationTime('2030-02-03T06:00:00Z')).toBe('12:00 a. m.')
+    expect(invitationTime('2030-02-03T18:00:00Z')).toBe('12:00 p. m.')
+    expect(invitationTime(eventDetails.calendar.startsAt)).toBe('6:00 p. m.')
+    expect(invitationTime(undefined)).toBeNull()
+    expect(remainingTime(86400000, 0).days).toBe(1)
+    expect(remainingTime(86400000, 1000)).toEqual({ total: 86399, days: 0, hours: 23, minutes: 59, seconds: 59 })
   })
 
   it('desglosa los segundos y llega a cero exactamente en el inicio', () => {

@@ -53,10 +53,10 @@ export default function AudioControl({ audio, source }: { audio: HTMLAudioElemen
     : state === 'failed' ? 'El audio no está disponible. Puedes seguir leyendo la invitación.' : ''
   return createElement('div', null,
     createElement('button', {
-      className: 'ui-button', type: 'button', 'data-variant': 'secondary',
+      className: 'playback', type: 'button', 'aria-label': active ? 'Pausar audio' : 'Reproducir audio',
       onClick: toggle, 'aria-controls': audio.id,
     },
-      active ? 'Pausar audio' : 'Reproducir audio'),
+      createElement('span', { 'aria-hidden': true }, active ? 'Ⅱ' : '♫')),
     createElement('p', { className: 'audio-status', role: 'status' }, message),
   )
 }

@@ -1,0 +1,96 @@
+{
+  "320": {
+    "status": 200,
+    "keyboard": [
+      [
+        "Abrir invitación",
+        "2px",
+        "solid"
+      ],
+      [
+        "Ver invitación personalizada",
+        "2px",
+        "solid"
+      ],
+      [
+        "Ver detalles ↓",
+        "2px",
+        "solid"
+      ],
+      [
+        "Pausar cuenta regresiva",
+        "2px",
+        "solid"
+      ],
+      [
+        "Guardar la fecha · Descargar calendario (.ics)",
+        "2px",
+        "solid"
+      ],
+      [
+        "Ver ubicación · celebración",
+        "2px",
+        "solid"
+      ]
+    ],
+    "violations": [],
+    "manual": [
+      "color-contrast",
+      "label-content-name-mismatch"
+    ],
+    "tree": "- main:\n  - region \"Mario Portillo & Dorita España\":\n    - paragraph: Nuestra boda\n    - heading \"Mario Portillo & Dorita España\" [level=1]\n    - time: 16 de enero de 2027\n    - link \"Ver invitación personalizada\":\n      - /url: \"#dedicatoria\"\n      - text: ↓\n  - region \"Familia del Valle\":\n    - paragraph: Con cariño, para\n    - heading \"Familia del Valle\" [level=2]\n    - paragraph: Hemos reservado para ustedes 04 Pases\n    - link \"Ver detalles\":\n      - /url: \"#celebracion\"\n  - region \"El gran día\":\n    - heading \"El gran día\" [level=2]\n    - time: 16 de enero sábado · 2027\n    - term: Días\n    - definition: \"34\"\n    - term: Horas\n    - definition: \"02\"\n    - term: Minutos\n    - definition: \"05\"\n    - term: Segundos\n    - definition: \"55\"\n    - button \"Pausar cuenta regresiva\": Pausar\n    - link \"Guardar la fecha · Descargar calendario (.ics)\":\n      - /url: /api/calendar.ics\n      - text: Guardar la fecha\n    - article:\n      - heading \"Celebración\" [level=3]\n      - time: ·6:00 p. m.\n      - paragraph: Balneario Atulapa\n      - paragraph: Aldea Atulapa, Esquipulas, Chiquimula, Guatemala\n      - link \"Ver ubicación · celebración\":\n        - /url: https://maps.app.goo.gl/sy5NQehZ2EcwDmUq7\n        - text: Ver ubicación\n  - region \"Lluvia de sobres\":\n    - heading \"Lluvia de sobres\" [level=2]\n    - paragraph: Compartir este día con ustedes es nuestro mejor regalo. Si desean tener un detalle con nosotros, habrá una lluvia de sobres.\n  - paragraph: Gracias por celebrar con nosotros. Nos alegrará verlos el 16 de enero.\n  - paragraph: Con cariño,\n  - paragraph: Mario y Dorita.",
+    "ics": true,
+    "referrer": "ausente"
+  },
+  "1440": {
+    "status": 200,
+    "keyboard": [
+      [
+        "Abrir invitación",
+        "2px",
+        "solid"
+      ],
+      [
+        "Ver invitación personalizada",
+        "2px",
+        "solid"
+      ],
+      [
+        "Ver detalles ↓",
+        "2px",
+        "solid"
+      ],
+      [
+        "Pausar cuenta regresiva",
+        "2px",
+        "solid"
+      ],
+      [
+        "Guardar la fecha · Descargar calendario (.ics)",
+        "2px",
+        "solid"
+      ],
+      [
+        "Ver ubicación · celebración",
+        "2px",
+        "solid"
+      ]
+    ],
+    "violations": [],
+    "manual": [
+      "color-contrast",
+      "label-content-name-mismatch"
+    ],
+    "tree": "- main:\n  - region \"Mario Portillo & Dorita España\":\n    - paragraph: Nuestra boda\n    - heading \"Mario Portillo & Dorita España\" [level=1]\n    - time: 16 de enero de 2027\n    - link \"Ver invitación personalizada\":\n      - /url: \"#dedicatoria\"\n      - text: ↓\n  - region \"Familia del Valle\":\n    - paragraph: Con cariño, para\n    - heading \"Familia del Valle\" [level=2]\n    - paragraph: Hemos reservado para ustedes 04 Pases\n    - link \"Ver detalles\":\n      - /url: \"#celebracion\"\n  - region \"El gran día\":\n    - heading \"El gran día\" [level=2]\n    - time: 16 de enero sábado · 2027\n    - term: Días\n    - definition: \"34\"\n    - term: Horas\n    - definition: \"02\"\n    - term: Minutos\n    - definition: \"05\"\n    - term: Segundos\n    - definition: \"54\"\n    - button \"Pausar cuenta regresiva\": Pausar\n    - link \"Guardar la fecha · Descargar calendario (.ics)\":\n      - /url: /api/calendar.ics\n      - text: Guardar la fecha\n    - article:\n      - heading \"Celebración\" [level=3]\n      - time: ·6:00 p. m.\n      - paragraph: Balneario Atulapa\n      - paragraph: Aldea Atulapa, Esquipulas, Chiquimula, Guatemala\n      - link \"Ver ubicación · celebración\":\n        - /url: https://maps.app.goo.gl/sy5NQehZ2EcwDmUq7\n        - text: Ver ubicación\n  - region \"Lluvia de sobres\":\n    - heading \"Lluvia de sobres\" [level=2]\n    - paragraph: Compartir este día con ustedes es nuestro mejor regalo. Si desean tener un detalle con nosotros, habrá una lluvia de sobres.\n  - paragraph: Gracias por celebrar con nosotros. Nos alegrará verlos el 16 de enero.\n  - paragraph: Con cariño,\n  - paragraph: Mario y Dorita.",
+    "ics": true,
+    "referrer": "ausente"
+  },
+  "slow": {
+    "downloadBytesPerSecond": 95000,
+    "latencyMs": 180,
+    "blocked": "saten-movil.webp",
+    "headingInView": true,
+    "gift": true,
+    "width": 360
+  }
+}

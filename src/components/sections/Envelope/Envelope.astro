@@ -1,56 +1,28 @@
 ---
-import WeddingTitle from '../Hero/WeddingTitle.astro';
+import Monogram from '../../ui/Monogram.astro';
 ---
-
-<section class="envelope-screen" data-envelope aria-label="Sobre de la invitación">
-  <div class="envelope-copy">
-    <WeddingTitle />
-  </div>
-
-  <div class="envelope-stage">
-    <div class="envelope-art" aria-hidden="true">
-      <svg class="papeterie" viewBox="0 0 480 322" fill="none" focusable="false">
-        <defs>
-          <linearGradient id="sobre-fondo" x2="0" y2="1" gradientUnits="objectBoundingBox">
-            <stop stop-color="#AE9678" /><stop offset="1" stop-color="#DFCFB8" />
-          </linearGradient>
-          <linearGradient id="sobre-frente" x1=".24" y1="0" x2=".76" y2="1">
-            <stop stop-color="#F4ECD9" /><stop offset="1" stop-color="#D4BE9F" />
-          </linearGradient>
-          <linearGradient id="sobre-solapa" x2=".36" y2="1">
-            <stop stop-color="#FBF2DE" /><stop offset="1" stop-color="#DCC5A5" />
-          </linearGradient>
-          <filter id="sobre-papel" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch" />
-            <feColorMatrix type="saturate" values="0" />
-            <feComponentTransfer><feFuncA type="linear" slope=".26" /></feComponentTransfer>
-            <feComposite in2="SourceAlpha" operator="in" result="fibra" />
-            <feBlend in="SourceGraphic" in2="fibra" mode="multiply" />
-          </filter>
-        </defs>
-        <rect x="2" y="52" width="476" height="267" rx="10" fill="url(#sobre-fondo)" filter="url(#sobre-papel)" />
-        <g data-letter>
-          <rect x="51" y="66" width="378" height="235" rx="3" fill="#FCF7EC" stroke="#B49767" />
-          <rect x="62" y="77" width="356" height="213" rx="2" stroke="#B49767" opacity=".65" />
-          <path d="m240 92 7 7-7 7-7-7z" fill="#B49767" />
-          <text x="240" y="154" text-anchor="middle" class="letter-mark">M &amp; D</text>
-          <path d="M206 171h68" stroke="#B49767" />
-        </g>
-        <path d="M2 64Q2 52 14 52L240 216 466 52Q478 52 478 64V307Q478 319 466 319H14Q2 319 2 307Z" fill="url(#sobre-frente)" filter="url(#sobre-papel)" />
-        <path d="M8 311 217 156Q240 139 263 156L472 311" stroke="#AE9270" stroke-opacity=".5" stroke-width="2" />
-        <path d="M9 309 218 154Q240 137 262 154L471 309" stroke="#FFF9E9" stroke-opacity=".8" />
-        <g class="flap" data-flap>
-          <path d="M2 61Q2 52 13 52H467Q478 52 478 61Q476 87 450 108L268 226Q240 245 212 226L30 108Q4 87 2 61Z" fill="url(#sobre-solapa)" filter="url(#sobre-papel)" />
-          <path d="M12 62H468M14 75Q20 90 36 101L215 219Q240 236 265 219L444 101Q460 90 466 75" stroke="#FFF8E6" stroke-opacity=".85" />
-        </g>
-      </svg>
-      <span class="seal" data-seal><img src="/illustrations/sello.svg" alt="" width="88" height="88" /></span>
+<section class="folio entrance" data-envelope aria-label="Sobre de la invitación">
+  <div class="stationery">
+    <div class="envelope" data-shell aria-hidden="true">
+      <div class="lining"></div>
+      <div class="face folds"></div>
+      <div data-flap><div class="face flap"></div></div>
+      <div class="ribbon">
+        <picture>
+          <source media="(width < 35rem)" srcset="/illustrations/romance/saten-movil.webp" />
+          <img data-bow src="/illustrations/romance/saten.webp" width="880" height="701" alt="" />
+        </picture>
+      </div>
+      <div data-seal>
+        <picture>
+          <source media="(width < 35rem)" srcset="/illustrations/romance/lacre-movil.webp" />
+          <img src="/illustrations/romance/lacre.webp" width="422" height="430" alt="" />
+        </picture>
+        <Monogram />
+      </div>
     </div>
     <div data-envelope-controls></div>
-  </div>
-
-  <div class="actions">
-    <a href="#portada" data-envelope-skip class="ui-button" data-variant="secondary">Omitir apertura</a>
+    <a href="#portada" data-envelope-skip>Omitir apertura</a>
   </div>
 </section>
 
@@ -58,68 +30,83 @@ import WeddingTitle from '../Hero/WeddingTitle.astro';
   import { createElement } from 'react';
   import { createRoot } from 'react-dom/client';
   import EnvelopeControls from './EnvelopeControls';
-
   const envelope = document.querySelector<HTMLElement>('[data-envelope]');
   const controls = envelope?.querySelector('[data-envelope-controls]');
   const skip = envelope?.querySelector<HTMLAnchorElement>('[data-envelope-skip]');
   const heading = document.getElementById('portada');
-  if (envelope && controls && skip && heading && location.hash !== '#portada') {
+  if (envelope && controls && skip && heading) {
     createRoot(controls).render(createElement(EnvelopeControls, { envelope, heading, skip }));
   }
 </script>
 
 <style>
-  .envelope-screen {
-    display: grid;
-    gap: var(--space-8);
-    align-content: center;
-    justify-items: center;
-    min-block-size: 100svh;
-    padding-block: var(--space-8);
-    text-align: center;
+  .entrance[hidden] { display: none; }
+  .entrance {
+    overflow: clip;
+    background: linear-gradient(180deg,transparent 53%,#f7eadad4 83%,var(--color-canvas)), var(--relief) center / 100% 100%, var(--blush);
   }
-  .envelope-screen[hidden] { display: none; }
-  .envelope-copy { display: grid; gap: var(--space-4); }
-  .envelope-stage { position: relative; inline-size: min(100%, 37rem); isolation: isolate; }
-  .envelope-art { position: relative; filter: drop-shadow(0 1.1rem 1.35rem rgb(81 67 51 / 22%)); }
-  .papeterie { display: block; inline-size: 100%; overflow: visible; }
-  .flap { filter: drop-shadow(0 5px 4px rgb(81 67 51 / 30%)); }
-  .letter-mark { fill: var(--color-ink); font: 44px var(--font-display); }
-  .seal {
-    position: absolute;
-    display: grid;
-    inline-size: 21%;
-    padding: .25rem;
-    border: 1px solid #DCCAAB;
-    border-radius: 47% 53% 46% 54% / 53% 46% 54% 47%;
-    background: linear-gradient(145deg, #EBD7AF, #986D41 64%, #C29D65);
-    box-shadow: inset 0 0 0 2px rgb(255 248 217 / 30%), 0 .5rem .7rem rgb(72 44 20 / 35%);
-    inset-block-start: 68%;
-    inset-inline-start: 50%;
-    transform: translate(-50%, -50%) rotate(-7deg);
+  .stationery { width: 100%; position: relative; margin-top: min(15svh,8rem); }
+  .envelope {
+    --emboss: url('/illustrations/romance/sobre-movil.webp');
+    position: relative;
+    aspect-ratio: 1.35;
+    width: 100%;
+    margin: 0 auto;
+    background: #e4bea0;
+    box-shadow: 0 1.4rem 2.5rem -.65rem #532f1957,0 2px 6px #62453124;
   }
-  .seal img { inline-size: 100%; block-size: auto; }
-  .envelope-stage :global(.envelope-open.ui-button) {
+  .lining,.face,.ribbon,[data-flap] { position: absolute; inset: 0; }
+  .lining { background: linear-gradient(#ae805c99,#7b4d20bb), var(--grain),var(--color-champagne); }
+  .face { background: var(--emboss) center/100% 100% no-repeat; filter: saturate(.74); }
+  .folds { z-index: 2; clip-path: polygon(0 0,50% 69.8%,100% 0,100% 100%,0 100%); }
+  [data-flap] { z-index: 3; transform-origin: top; filter: drop-shadow(0 .28rem .23rem #62391355); }
+  .flap { clip-path: polygon(0 0,100% 0,100% 1%,50% 71%,0 1%); }
+  .ribbon { overflow: hidden; z-index: 4; }
+  [data-bow] { position: absolute; left: 14%; top: 57%; width: 72%; filter: drop-shadow(0 .6rem .5rem #59371354); }
+  [data-seal] {
+    --crest-width: 64%;
+    --crest-color: #f9d697;
     position: absolute;
-    inset: 16% 0 0;
-    align-items: end;
-    padding-block-end: 6%;
-    border: 0;
-    background: transparent;
+    z-index: 5;
+    width: 32%;
+    left: 34%;
+    top: 35%;
+    filter: drop-shadow(0 .5rem .4rem #48250877) saturate(.79);
+  }
+  [data-seal] :global(svg) { position: absolute; top: 22%; left: 18%; filter: drop-shadow(1px 2px 1px #44250a) drop-shadow(-1px -1px .4px #ffe9a0); }
+  [data-envelope-controls] { height: clamp(5.5rem,14svh,8.5rem); display: flex; align-items: end; justify-content: center; }
+  .entrance :global(.envelope-open) {
     color: var(--color-ink);
+    font: italic 400 clamp(1.45rem,3vw,2rem)/1.25 var(--font-display);
+    padding: .55rem .6rem;
+    border-bottom: 1px solid currentColor;
+    cursor: pointer;
+    min-height: 3rem;
   }
-  .envelope-stage :global(.envelope-open span) {
-    padding: .22em .85em;
-    border: 1px solid rgb(81 67 51 / 35%);
-    border-radius: 2em;
-    background: var(--color-canvas);
+  .entrance :global(.envelope-open)::before { content: ''; position: absolute; z-index: 6; inset: 0 0 3.4rem; }
+  .entrance :global(.envelope-open[aria-disabled=true]) { pointer-events: none; }
+  [data-envelope-skip] { display: inline-grid; align-items: center; min-height: 3rem; padding-inline: .8rem; margin-top: .4rem; font-size: .94rem; position: relative; z-index: 7; }
+  [data-envelope-skip]:hover { text-decoration: underline; text-underline-offset: .3em; }
+  @media (prefers-reduced-motion:no-preference) {
+    .stationery:not(:has([aria-disabled=true])) .envelope { animation: settle .75s ease-out; }
+    @keyframes settle { from { translate: 0 .65rem; opacity: .72; } }
+    [data-seal], [data-seal] :global(svg) { transition: scale 250ms ease; }
+    .stationery:has(:global(.envelope-open:hover)) [data-seal] { scale: 1.035; }
+    .stationery:has(:focus-visible) [data-seal] :global(svg) { scale: 1.06; }
   }
-  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
-  [data-envelope-controls]:empty { display: none; }
-
-  @media (min-width: 48rem) {
-    .envelope-screen { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); align-items: center; justify-items: start; text-align: start; }
-    .envelope-stage { grid-area: 1 / 2 / span 2; justify-self: end; }
-    .actions { justify-content: start; }
+  @media (min-width: 35rem) {
+    .stationery { width: min(90%, 111svh, 64rem); margin: 0; }
+    .envelope { --emboss: url('/illustrations/romance/sobre.webp'); aspect-ratio: 1.85; }
+    [data-seal] { width: 24%; left: 38%; top: 30%; }
+    [data-bow] { width: 60%; left: 20%; top: 55%; }
+    .entrance { position: relative; }
+    .entrance::before {
+      content: '';
+      position: absolute;
+      inset: -3%;
+      background: linear-gradient(#fffaef8c,#fff7e9ba),url('/illustrations/romance/saten.webp') center 0 / 106% auto no-repeat,
+        url('/illustrations/romance/sobre.webp') center / cover;
+      filter: blur(6px) saturate(.68);
+    }
   }
 </style>

@@ -44,10 +44,12 @@ Las casillas están abiertas. Mario coordina la validación y registra el acuerd
 | Decisión | Respuesta que debe quedar acordada | Valida |
 | --- | --- | --- |
 | DP-05 · Música | Confirmar título, versión y archivo autorizado. Documentar el permiso para usarlo en la invitación. Si se prefiere publicar sin música, registrar esa aprobación por separado. | Mario con los novios y quien autorice el uso. |
-| DP-10 · Textos | Aprobar o corregir por separado la bienvenida, el texto de lluvia de sobres y la despedida de esta ficha. Registrar la versión exacta. | Mario con los novios. |
+| DP-10 · Textos | Aprobar o corregir el borrador de bienvenida. Regalos y despedida tienen versión aprobada. | Mario con los novios. |
 | DP-11 · Calendario y contador | Confirmar el inicio y el lugar que aparecerán en el calendario. Aprobar la alternativa de día completo solo si se desea usar antes de contar con un horario. Confirmar el instante real que inicia el contador. | Mario con los novios. |
 
-## Borradores para aprobación
+## Textos editoriales
+
+El 13 de diciembre de 2026 Mario Palma aprobó los textos de lluvia de sobres y despedida que siguen. Solo la bienvenida sigue en revisión.
 
 ### Bienvenida
 

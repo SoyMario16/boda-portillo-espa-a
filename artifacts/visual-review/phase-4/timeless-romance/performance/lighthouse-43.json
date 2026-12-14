@@ -1,0 +1,40 @@
+{
+  "version": "13.8.0",
+  "formFactor": "mobile",
+  "throttling": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "performance": 88,
+  "accessibility": 100,
+  "metrics": {
+    "first-contentful-paint": "1.2 s",
+    "largest-contentful-paint": "2.7 s",
+    "cumulative-layout-shift": "0",
+    "total-blocking-time": "340 ms",
+    "speed-index": "1.7 s",
+    "total-byte-weight": "Total size was 587 KiB",
+    "interactive": "4.3 s",
+    "server-response-time": "Root document took 270 ms",
+    "render-blocking-insight": "Est savings of 120 ms",
+    "lcp-breakdown-insight": 1,
+    "lcp-discovery-insight": 1
+  },
+  "warnings": [
+    "largest-contentful-paint",
+    "total-blocking-time",
+    "max-potential-fid",
+    "interactive",
+    "mainthread-work-breakdown",
+    "unused-javascript",
+    "cache-insight",
+    "document-latency-insight",
+    "image-delivery-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+  ]
+}

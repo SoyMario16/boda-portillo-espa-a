@@ -1,0 +1,57 @@
+---
+interface Props { motif: 'bands' | 'letter' | 'flourish' }
+const { motif } = Astro.props;
+const flourish = motif === 'flourish';
+---
+<svg class:list={['engraving',{flourish}]} data-editorial-ink viewBox={flourish ? '0 0 240 44' : '0 0 240 138'}
+  fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <g transform={flourish ? 'translate(0 -94)' : undefined}>
+    {[false,true].map(mirror => (
+      <g transform={mirror ? 'translate(240 0) scale(-1 1)' : undefined}>
+        <path d="M120 123C90 133 87 100 57 113S15 119 7 114C22 126 48 123 67 114S96 133 120 123"/>
+        <path d="M75 110C55 102 43 120 36 110C30 101 45 102 42 108C41 110 38 108 40 107M64 116Q50 126 34 126M50 116Q18 107 16 101"/>
+        <path d="M72 114C60 116 52 135 44 129Q56 130 72 114M75 114Q68 129 58 130Q60 122 75 114M77 114Q79 126 71 128Q70 120 77 114" fill="currentColor" opacity=".65"/>
+        <path d="M116 121C103 119 103 104 91 104C82 104 85 114 90 111C93 109 88 106 89 109M110 127Q99 134 95 129Q104 126 110 127"/>
+        {!flourish && <>
+          <path d="M60 112C18 91 41 62 26 47M34 80Q17 64 15 44M38 92Q38 70 51 65M51 106Q25 102 15 86"/>
+          <path d="M37 91C26 86 10 88 8 74Q23 74 37 91M33 79Q15 75 14 64Q24 63 33 79M34 76Q27 57 42 51Q43 64 34 76M31 57Q17 48 24 35Q35 46 31 57M42 94Q41 82 52 78Q52 90 42 94M54 108Q37 96 36 104Q41 110 54 108" fill="#efd7ae"/>
+          <path d="M13 78L31 87M17 67L30 76M39 57L34 72M25 40L30 53M48 83L44 90M17 31L13 19L9 31L13 43ZM45 33L49 25L53 33L49 41Z"/>
+          <circle cx="23" cy="95" r="2"/><circle cx="37" cy="29" r="1.6"/><circle cx="9" cy="57" r="2.2"/>
+        </>}
+      </g>
+    ))}
+    <path d="M120 103Q122 115 132 117Q122 119 120 133Q118 119 108 117Q118 115 120 103Z" fill="#e6c487"/>
+  </g>
+  {motif === 'bands' && <>
+    <g stroke-width="1.6">
+      {[92,148].map((x,i) => (
+        <g transform={`translate(${x} 62) rotate(${i ? 24 : -24})`}>
+          <ellipse rx="38" ry="40" stroke="#b48444" stroke-width="9"/>
+          <ellipse rx="38" ry="40" stroke="#f7e5bf" stroke-width="6.5"/>
+          <ellipse rx="38" ry="40" stroke="#b48444" stroke-dasharray=".7 3.2"/>
+          <path d="M-40 5Q-43 -20 -20 -37M40 -4Q42 24 17 39" stroke="#fff"/>
+        </g>
+      ))}
+      <path d="M102 27Q120 31 127 47" stroke="#ad7f41" stroke-width="9"/>
+      <path d="M102 27Q120 31 127 47" stroke="#fae4b6" stroke-width="6.5"/>
+      <path d="M102 27Q120 31 127 47" stroke-dasharray=".7 3.2"/>
+      <path d="M53 27L61 11L82 7L95 17L84 30L65 39Z" fill="#fffaf1"/>
+      <path d="M53 27L74 22L82 7L84 30L74 22L61 11M74 22L65 39M74 22L95 17M110 12Q119 11 120 2Q121 11 130 12Q121 13 120 22Q119 13 110 12Z"/>
+    </g>
+  </>}
+  {motif === 'letter' && <>
+    <path d="M58 42L114 6Q120 2 126 6L182 42V100H58Z" fill="#ebd5b4" stroke-width="1.7"/>
+    <path d="M72 80V23H168V80Z" fill="#fffaf3"/>
+    <path d="M77 60V28H163V60M90 43H105M135 43H150M98 49H106M134 49H142"/>
+    <path d="M120 52C85 26 120 28 120 39C121 28 155 26 120 52Z" fill="#eed4a0"/>
+    <path d="M58 42L120 80L182 42V100H58Z" fill="#f9ebd4" stroke-width="1.7"/>
+    <path d="M58 100L108 69M182 100L132 69M62 48L120 84L178 48M68 97L108 73M172 97L132 73"/>
+    <path d="M120 76C62 39 80 96 120 76Q89 89 86 105L98 98L106 102L120 76C178 39 160 96 120 76Q151 89 154 105L142 98L134 102Z" fill="#e0b879"/>
+    <circle cx="120" cy="76" r="11" fill="#f3d79f"/><circle cx="120" cy="76" r="8"/>
+    <path d="M120 70L125 76L120 82L115 76Z" fill="currentColor"/>
+  </>}
+</svg>
+<style>
+  .engraving { width: clamp(9rem,44vw,13rem); color: #9a703d; filter: drop-shadow(0 1px 0 #fff); }
+  .flourish { width: clamp(8rem,38vw,11rem); }
+</style>

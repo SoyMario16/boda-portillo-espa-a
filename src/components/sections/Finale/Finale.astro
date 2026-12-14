@@ -1,19 +1,30 @@
 ---
-import filigree from '../../../../public/illustrations/filigrana.svg?raw';
-
-const { message } = Astro.props as { message?: string };
+import Monogram from '../../ui/Monogram.astro';
+import Engraving from '../../ui/Engraving.astro';
+interface Props { message?: string }
+const { message } = Astro.props;
 ---
-
 <footer class="finale" data-editorial-finale>
-  <div class="ink" data-editorial-ink aria-hidden="true" set:html={filigree}></div>
-  <img src="/illustrations/monograma.svg" width="64" height="64" alt="" />
+  <Monogram />
   {message && <p>{message}</p>}
-  <p class="signature" data-editorial-signature>Mario y Dorita</p>
+  <p class="signoff">Con cariño,</p>
+  <p class="script" data-editorial-signature><span>Mario y Dorita</span>.</p>
+  <Engraving motif="flourish" />
 </footer>
 
 <style>
-  .finale { display: grid; justify-items: center; gap: var(--space-4); padding-block: var(--space-12); text-align: center; }
-  .ink { inline-size: 3rem; rotate: 48deg; }
-  .ink :global(svg) { display: block; inline-size: 100%; block-size: auto; }
-  .signature { font: 400 var(--text-heading) / 1.2 var(--font-display); }
+  .finale {
+    --crest-width: clamp(5rem,20vw,7rem);
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    min-height: min(84svh,46rem);
+    padding: clamp(3.5rem,12vw,6rem) 9% max(8rem,19svh);
+    gap: 1.5rem;
+    background: linear-gradient(#f5e5d3,#efd9c2dc 37%,#f4e4d2aa 70%,transparent 90%),
+      var(--relief) center bottom / 100% 100% no-repeat, var(--color-paper);
+  }
+  p { max-width: 29ch; font-size: clamp(1.07rem,2vw,1.3rem); text-wrap: balance; }
+  .signoff { font: italic 400 clamp(1.5rem,3vw,1.8rem)/1.25 var(--font-display); }
+  .script { margin-top: -.6rem; }
 </style>

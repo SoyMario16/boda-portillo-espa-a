@@ -1,19 +1,57 @@
 ---
-const { primary = false } = Astro.props;
-const Title = primary ? 'h1' : 'p';
+import Monogram from '../../ui/Monogram.astro';
 ---
-
-<p class="occasion">Invitación de boda</p>
-<Title class="couple" id={primary ? 'portada' : undefined} tabindex={primary ? -1 : undefined}>
-  <span>Mario Portillo</span>
-  <span><span class="ampersand">&amp;</span> Dorita España</span>
-</Title>
-<time datetime="2027-01-16">16 de enero de 2027</time>
+<header class="cover relief" data-letter>
+  <Monogram />
+  <p class="rubric">Nuestra boda</p>
+  <h1 id="portada" tabindex="-1">
+    <span class="name">Mario <span>Portillo</span></span>
+    <span class="amp rule">&amp;</span>
+    <span class="name">Dorita <span>España</span></span>
+  </h1>
+  <time datetime="2027-01-16" class="rubric">16 de enero de 2027</time>
+  <a href="#dedicatoria" aria-label="Ver invitación personalizada">↓</a>
+</header>
 
 <style>
-  .occasion, time { letter-spacing: .16em; text-transform: uppercase; font-size: var(--text-small); }
-  .couple { font: 400 var(--text-display) / var(--leading-display) var(--font-display); }
-  .couple > span { display: block; }
-  .ampersand { font-style: italic; }
-  .couple:focus-visible { outline: var(--focus-width) solid var(--color-ink); outline-offset: var(--focus-offset); }
+  .cover {
+    --crest-width: clamp(3.4rem, 9svh, 5.6rem);
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: clamp(.6rem, 2svh, 1.35rem);
+    width: min(100%, 34rem);
+    min-height: min(100svh - 2rem, 60rem);
+    padding: max(7.2rem, min(19svh, 11rem)) 9%;
+    color: var(--color-ink);
+  }
+  h1 {
+    font: italic 400 clamp(2.8rem, min(15.5vw,7.25svh), 4.9rem)/1.08 var(--font-display);
+    letter-spacing: -.045em;
+    overflow-wrap: anywhere;
+  }
+  h1:focus-visible { outline: 2px solid transparent; }
+  .name, .name span { display: block; }
+  .name span {
+    margin-top: .5rem;
+    font: 400 .86rem/1.4 var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: .32em;
+    padding-left: .32em;
+  }
+  .amp { font-size: .54em; margin: .22em 0 .12em; }
+  a { display: grid; place-items: center; width: 3rem; height: 3rem; margin-block: -.65rem; font-size: 1.55rem; border-radius: 50%; }
+  @media (min-width:44rem) {
+    .cover {
+      width: min(94%, 95svh, 52rem);
+      min-width: min(100%, 33rem);
+      min-height: min(92svh, 52rem);
+      padding: clamp(7rem, 17svh, 10.5rem) 3rem;
+      gap: clamp(.7rem, 1.9svh, 1.25rem);
+    }
+    h1 { font-size: clamp(2.7rem, min(8vw,7.3svh), 4.5rem); }
+    .name span { display: inline; font: inherit; letter-spacing: inherit; padding: 0; text-transform: none; }
+    .amp { font-size: .63em; margin: .26em 0; }
+  }
 </style>
