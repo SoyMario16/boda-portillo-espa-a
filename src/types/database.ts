@@ -157,6 +157,39 @@ export type Database = {
           },
         ]
       }
+      rsvp_reviews: {
+        Row: {
+          expected_version: number
+          invitation_id: string
+          proposed_count: number
+          requested_at: string
+          requested_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          expected_version: number
+          invitation_id: string
+          proposed_count: number
+          requested_at?: string
+          requested_by?: string | null
+        }
+        Update: {
+          expected_version?: number
+          invitation_id?: string
+          proposed_count?: number
+          requested_at?: string
+          requested_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'rsvp_reviews_invitation_id_fkey'
+            columns: ['invitation_id']
+            isOneToOne: false
+            referencedRelation: 'invitations'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       rsvps: {
         Row: {
           attendee_count: number | null
@@ -198,9 +231,34 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      apply_rsvp: {
+        Args: {
+          p_action: string
+          p_actor_id: string
+          p_attendee_count: number
+          p_event_id: string
+          p_expected_version: number
+          p_invitation_id: string
+          p_status: Database['public']['Enums']['rsvp_status']
+          p_token_hash: string
+        }
+        Returns: Json
+      }
       consume_invitation_access: {
         Args: { p_client_key: string }
         Returns: boolean
+      }
+      record_whatsapp_rsvp: {
+        Args: {
+          p_action: string
+          p_actor_id: string
+          p_attendee_count: number
+          p_event_id: string
+          p_expected_version: number
+          p_invitation_id: string
+          p_status: Database['public']['Enums']['rsvp_status']
+        }
+        Returns: Json
       }
       resolve_invitation: {
         Args: { p_event_id: string; p_token_hash: string }

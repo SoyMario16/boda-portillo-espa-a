@@ -1,11 +1,15 @@
 ---
 import type { RsvpSnapshot } from '../../schemas/rsvp';
 import { eventTimeZone } from '../../utils/event-time';
-import { closedMessage, contactMessage, rsvpMessage } from '../interactive/rsvpMessage';
+import { WHATSAPP_NUMBER } from 'astro:env/server';
+import { whatsappLink, whatsappNumber } from '../../utils/whatsapp';
+import { closedMessage, contactMessage, rsvpMessage, whatsappNotice } from '../interactive/rsvpMessage';
 import Engraving from '../ui/Engraving.astro';
 
 interface Props { displayName: string; reservedPasses: number; reply: RsvpSnapshot }
 const { displayName, reservedPasses, reply } = Astro.props;
+const phone = reply.mode === 'closed' ? undefined : whatsappNumber(WHATSAPP_NUMBER);
+const contact = whatsappLink(phone, displayName, reservedPasses);
 const deadline = reply.deadline ? new Date(reply.deadline) : null;
 const midnight = deadline?.toLocaleTimeString('en-GB', { timeZone: eventTimeZone, hourCycle: 'h23' }) === '00:00:00';
 const lastDay = deadline && new Date(deadline.getTime() - 1).toLocaleDateString('es-GT', {
@@ -21,10 +25,17 @@ const lastDay = deadline && new Date(deadline.getTime() - 1).toLocaleDateString(
     {reply.mode === 'open' && deadline && <p>{midnight
       ? `Puedes responder hasta el ${lastDay} inclusive (hora de Guatemala).`
       : `Responde antes del ${deadline.toLocaleString('es-GT', { timeZone: eventTimeZone, dateStyle: 'long', timeStyle: 'short' })} (Guatemala).`}</p>}
-    <div data-rsvp={reply.mode === 'open' ? JSON.stringify({ initial: reply, passes: reservedPasses }) : undefined}>
+    <div data-rsvp={reply.mode === 'open' ? JSON.stringify({
+      initial: reply, passes: reservedPasses, displayName, phone: contact ? phone : undefined,
+    }) : undefined}>
       <p class="reply-summary">{rsvpMessage(reply)}</p>
-      {reply.mode === 'open' ? <p>Para responder aquí necesitas JavaScript. {contactMessage}</p>
-        : <p>{reply.mode === 'closed' ? closedMessage : 'Esta respuesta requiere revisión manual para cambiarla. ' + contactMessage}</p>}
+      {reply.mode === 'closed' ? <p>{closedMessage}</p> : <>
+        <p>{reply.mode === 'open' ? 'Para responder aquí necesitas JavaScript.' : 'Esta respuesta requiere revisión manual para cambiarla.'}</p>
+        {contact ? <div class="chat-option">
+          <a href={contact} target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Abrir WhatsApp</a>
+          <p>Indica si asistirás y cuántas personas asistirán en total. {whatsappNotice}</p>
+        </div> : <p>{contactMessage}</p>}
+      </>}
     </div>
   </div>
 </section>
@@ -113,4 +124,23 @@ const lastDay = deadline && new Date(deadline.getTime() - 1).toLocaleDateString(
   .response-paper :global(:is(input,select):focus-visible) { outline: 2px solid var(--color-ink); outline-offset: 3px; }
   .response-paper :global(button) { margin-top: 1rem; cursor: pointer; }
   .response-paper :global(button:disabled) { cursor: wait; }
+  .response-paper :global(.chat-option) {
+    border-top: 1px solid var(--color-champagne);
+    padding-top: .7rem;
+    margin-top: 1.25rem;
+    font-size: .96rem;
+    line-height: 1.5;
+  }
+  .response-paper :global(.chat-option a) {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 3rem;
+    color: var(--bronze);
+    font: italic 400 1.25rem/1.3 var(--font-display);
+    text-decoration: underline;
+    text-underline-offset: .25rem;
+    margin-bottom: .4rem;
+  }
+  .response-paper :global(.chat-option a:hover) { color: var(--color-ink); }
 </style>

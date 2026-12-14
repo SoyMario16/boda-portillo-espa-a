@@ -352,6 +352,9 @@ test('la familia confirma, recarga y declina con la versión vigente', async ({ 
     await expect(count.locator('option')).toHaveCount(4)
     await count.evaluate(el => el.append(new Option('5', '5')))
     await count.selectOption('5')
+    const chat = panel.getByRole('link', { name: 'Abrir WhatsApp' })
+    const syntheticChat = process.env.WHATSAPP_NUMBER === '12025550100'
+    await expect(chat).toHaveCount(0)
     await submit.click()
     await expect(panel.getByRole('alert')).toContainText('entre 1 y 4')
     await count.selectOption('3')
@@ -369,6 +372,27 @@ test('la familia confirma, recarga y declina con la versión vigente', async ({ 
       return data
     }
     expect(await db()).toBeNull()
+    if (syntheticChat) {
+      await expect(panel).toContainText('Abrir el chat no registra')
+      let referer: string | undefined
+      await page.context().route('https://wa.me/**', async route => {
+        referer = (await route.request().allHeaders()).referer
+        await route.fulfill({ contentType: 'text/plain', body: 'Destino interceptado' })
+      })
+      const [popup] = await Promise.all([page.context().waitForEvent('page'), chat.click()])
+      await popup.waitForLoadState()
+      const target = new URL(popup.url())
+      expect(target.origin + target.pathname).toBe('https://wa.me/12025550100')
+      expect(target.searchParams.get('text')).toBe('Hola, Mario y Dorita. Invitación de Grupo sintético del formulario. Sí asistiremos. Total de asistentes: 3.')
+      expect(target.href.includes(new URL(group.url).pathname.slice(3))).toBe(false)
+      expect(referer).toBeUndefined()
+      await popup.close()
+      await expect(panel).toContainText('Respuesta pendiente')
+      expect(await db()).toBeNull()
+    } else if (!process.env.WHATSAPP_NUMBER) {
+      await expect(chat).toHaveCount(0)
+      await expect(panel).toContainText('a quien te envió la invitación')
+    }
     const stale = await page.context().newPage()
     await stale.goto(path)
     await stale.getByLabel('No asistiré').check()
@@ -397,6 +421,7 @@ test('la familia confirma, recarga y declina con la versión vigente', async ({ 
     await panel.getByText('Editar respuesta').click()
     await expect(count).toHaveValue('3')
     await panel.getByLabel('No asistiré').check()
+    if (syntheticChat) await expect(chat).toHaveAttribute('href', /No\+podremos.*asistentes%3A\+0/)
     await submit.click()
     await expect(panel).toContainText('Respuesta guardada')
     expect(await db()).toEqual({ status: 'declined', attendee_count: 0, version: 2 })
@@ -404,6 +429,7 @@ test('la familia confirma, recarga y declina con la versión vigente', async ({ 
     await guest.goto(path)
     await expect(guest.locator('#asistencia')).toContainText('Respuesta guardada')
     await expect(guest.locator('#asistencia')).toContainText('WhatsApp')
+    if (syntheticChat) await expect(guest.getByRole('link', { name: 'Abrir WhatsApp' })).toHaveAttribute('href', /coordinar/)
     await guest.close()
     await panel.getByText('Editar respuesta').click()
     await panel.getByLabel('Sí, asistiré').check()
@@ -414,6 +440,7 @@ test('la familia confirma, recarga y declina con la versión vigente', async ({ 
     await page.reload()
     await expect(panel).toContainText('ha terminado')
     await expect(panel.locator('form')).toHaveCount(0)
+    await expect(chat).toHaveCount(0)
   } finally {
     await setDeadline(-3600000, 'disabled')
   }

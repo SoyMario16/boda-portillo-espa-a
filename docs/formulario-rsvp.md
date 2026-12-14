@@ -38,4 +38,4 @@ Se aplicó `supabase migration up --local` y se ejecutó `supabase gen types typ
 
 ## Límites
 
-La alternativa sin JavaScript o con error de red muestra el estado disponible y orienta a contactar por WhatsApp a quien envió la invitación. DP-04 sigue pendiente y no se publica un número, un enlace ni una confirmación automática. La integración del canal manual pertenece a 5.3. Quedan pendientes las pruebas en teléfonos y lectores de pantalla físicos. La URL de revisión se entrega por separado para preservar la credencial. Las pruebas y sus resultados se detallan en el [registro de subfases](registro-subfases.md).
+La alternativa sin JavaScript o con error de red muestra el estado disponible y orienta a contactar por WhatsApp a quien envió la invitación. En 5.2 aún faltaba definir DP-04. Véase la [integración del canal manual en 5.3](operacion-rsvp.md). Quedan pendientes las pruebas en teléfonos y lectores de pantalla físicos. La URL de revisión se entrega por separado para preservar la credencial. Las pruebas y sus resultados se detallan en el [registro de subfases](registro-subfases.md).
