@@ -4,7 +4,7 @@
 
 ## Emisión y consulta
 
-- El token se genera en el servidor con 32 bytes aleatorios y se codifica en base64url canónico. El enlace usa el origen configurado en `SITE_URL` y la ruta `/i/<token>`. El texto del token vuelve al operador únicamente cuando una emisión o reemisión se completa. PostgreSQL almacena un SHA-256 único.
+- El token se genera en el servidor con 32 bytes aleatorios y se codifica en base64url canónico. El enlace usa el origen configurado en `SITE_URL` y la ruta `/i/<token>`. El servicio original solo devuelve el token al emitir o reemitir. El panel incorpora la [entrega general cifrada](adr/005-entrega-general.md) en 6.3. PostgreSQL almacena un SHA-256 único.
 - La reemisión compara el hash anterior en la escritura atómica. Si dos operaciones parten del mismo hash, solo una obtiene un enlace. Una colisión de unicidad permite hasta tres intentos en total. La reemisión conserva el ID, los pases, el RSVP y su historial. Las invitaciones revocadas permanecen inactivas.
 - La resolución exige un token canónico, una invitación activa en el evento solicitado y una caducidad posterior a la hora de PostgreSQL. Una caducidad sin definir mantiene el enlace indisponible. Una vez configurada, el cierre de RSVP puede haber pasado y la consulta sigue disponible hasta la caducidad. La fecha definitiva sigue pendiente en DP-12.
 - El resultado válido contiene solo nombre del grupo y pases. Los formatos incorrectos, enlaces desconocidos, eventos distintos, revocaciones y caducidades devuelven el mismo resultado. La consulta de la invitación es de solo lectura. Los errores de persistencia se traducen a mensajes sin parámetros sensibles.

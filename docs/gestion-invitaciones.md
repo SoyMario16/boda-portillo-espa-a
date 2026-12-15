@@ -4,12 +4,12 @@ Aprobada por Mario Palma el 14 de diciembre de 2026 para integrar en `develop`. 
 
 ## Prueba guiada
 
-1. Entra por `/admin/login` con el acceso sintético de administrador entregado por separado. El rol de operador de respuestas queda excluido de la gestión de grupos según [DP-09](adr/003-acceso-administrativo.md).
+1. Entra por `/admin/login` con el acceso sintético de administrador entregado por separado. El rol de operador de respuestas queda excluido de la gestión de grupos según [DP-09](adr/004-administrador-unico.md).
 2. Prueba un alta individual o selecciona «Importar CSV» con el [ejemplo ficticio](../artifacts/visual-review/phase-6/6.2/grupos-sinteticos.csv). La vista previa debe mostrar tres grupos y nueve pases. Cada niño ocupa un pase.
 3. Comprueba los nombres repetidos. Si son familias distintas, marca la casilla antes de emitir. Para diferenciarlas en la entrega conviene usar nombres de presentación inequívocos. No se fusionan filas ni se actualiza un grupo por coincidencia de nombre.
 4. En «Entrega privada» descarga el archivo antes de cerrar. Contiene nombres, pases y enlaces en el orden de entrada. Cada enlace permite acceder a una invitación y debe custodiarse como credencial. Guarda el archivo fuera del repositorio y entrega solo el enlace correspondiente a cada grupo. En la prueba no envíes mensajes.
 5. Abre un enlace sintético y confirma asistentes. Intenta bajar el cupo por debajo del total confirmado. Revoca el enlace y comprueba que deja de abrir. Reemite, descarga el nuevo enlace y verifica que conserva el RSVP.
-6. Si se pierde la respuesta de red, actualiza la lista y comprueba los grupos. Una solicitud repetida con la misma vista previa queda bloqueada. Si ya se crearon los grupos, reemite los enlaces que falten en vez de crear nuevas filas.
+6. Si se pierde la respuesta de red, actualiza la lista y comprueba los grupos. Una solicitud repetida con la misma vista previa queda bloqueada. Si ya se crearon los grupos, usa el [CSV general](guia-operacion.md#csv-general-para-los-clientes) para recuperar los enlaces disponibles.
 
 [Vista móvil](../artifacts/visual-review/phase-6/6.2/390-preview.jpg) · [Entrega](../artifacts/visual-review/phase-6/6.2/390-entrega.jpg) · [Escritorio](../artifacts/visual-review/phase-6/6.2/1280-preview.jpg)
 
@@ -20,7 +20,7 @@ CSV UTF-8 con cabecera exacta `display_name,reserved_passes`. Se admite BOM, com
 - El servidor valida el método, origen de mutaciones, sesión, rol y evento. Mantiene límites persistentes, caché privada y una lista explícita de rutas. GET y POST en `/api/admin/invitations` permiten listar, previsualizar y emitir. PATCH en `/api/admin/invitations/[id]` permite editar, revocar o reemitir. La reemisión reactiva un grupo revocado con un token distinto. Los cambios de cupo conservan el control transaccional de 3.1.
 - La previsualización firma el contenido, el administrador, el evento y su revisión. Se recalcula al confirmar. El identificador de lote usa HMAC sobre las filas normalizadas sin importar el orden. Si se rota la clave del limitador, las firmas anteriores pierden validez y el historial de lotes deja de coincidir por huella. Se conserva la comparación por nombres.
 - La [migración](../supabase/migrations/20261214040000_manage_invitations.sql) crea un registro de operaciones sin nombres, URL ni credenciales de invitación. La RPC solo permite al rol de servicio ejecutar cambios. Usa privilegios del propietario con búsqueda de esquemas restringida para bloquear la membresía sin dar al servicio permisos de edición de roles. Serializa el evento y comprueba la revisión. Un cambio concurrente requiere actualizar y repetir la revisión.
-- Se reutilizan el generador criptográfico, el hash y el origen de 3.2. Los enlaces completos se devuelven solo al emitir. El CSV privado escapa comillas y neutraliza fórmulas. El listado usa campos explícitos sin token ni hash. No se registra el cuerpo de emisión en la aplicación. La inspección de logs alojados y el reporte estándar quedan pendientes en sus respectivas etapas.
+- Se reutilizan el generador criptográfico, el hash y el origen de 3.2. Desde el [ADR-005](adr/005-entrega-general.md), el administrador también puede recuperarlos en la entrega general. El CSV privado escapa comillas y neutraliza fórmulas. El listado usa campos explícitos sin token ni hash. No se registra el cuerpo de emisión en la aplicación. La inspección de logs alojados y el reporte estándar quedan pendientes en sus respectivas etapas.
 
 ## Criterios y evidencia
 

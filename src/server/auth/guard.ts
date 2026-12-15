@@ -14,6 +14,8 @@ const login = '/api/admin/login'
 const logout = '/api/admin/logout'
 const publicPage = '/admin/login'
 const groups = '/api/admin/invitations'
+const attendance = '/api/admin/rsvp'
+const report = '/api/admin/export'
 
 async function authorize(context: APIContext, next: MiddlewareNext) {
   const { request, locals, routePattern, url } = context
@@ -21,11 +23,13 @@ async function authorize(context: APIContext, next: MiddlewareNext) {
   const route = routePattern.replace(/\/$/, '')
   const item = route === groups + '/[id]' && path.startsWith(groups + '/')
   if (!item && (path !== route ||
-    ![publicPage, login, logout, '/admin', '/api/admin/session', groups].includes(path))) {
+    ![publicPage, login, logout, '/admin', '/api/admin/session', groups, attendance, report].includes(path))) {
     return new Response(null, { status: 404 })
   }
   const authAction = path === login || path === logout
-  const methods = authAction ? ['POST'] : item ? ['PATCH'] : path === groups ? ['GET','POST'] : ['GET','HEAD']
+  const methods = authAction ? ['POST'] : item ? ['PATCH']
+    : path === groups || path === attendance ? ['GET','POST']
+    : path === report ? ['GET'] : ['GET','HEAD']
   if (!methods.includes(request.method)) {
     return new Response(null, { status: 405, headers: { Allow: methods.join(', ') } })
   }

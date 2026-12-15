@@ -5,6 +5,7 @@ import './groups.css'
 
 type Group = Family & { id: string; active: boolean; confirmed: number }
 type List = { groups: Group[]; revision: number }
+type Legacy = { ticket: string; missing: string[]; total: number }
 type Source = { name: string; passes: string } | { csv: string }
 type Preview = { preview: (Family & { duplicate: boolean })[]; repeated: boolean; ticket: string; source: Source }
 
@@ -34,6 +35,7 @@ export default function Groups() {
   const [list, setList] = useState<List>()
   const [review, setReview] = useState<Preview>()
   const [issued, setIssued] = useState<Issued[]>([])
+  const [legacy, setLegacy] = useState<Legacy>()
   const [csv, setCsv] = useState(false)
   const [busy, setBusy] = useState(false)
   const [search, setSearch] = useState('')
@@ -55,6 +57,7 @@ export default function Groups() {
 
   async function refresh() {
     setReview(undefined)
+    setLegacy(undefined)
     setList(await request<List>())
   }
   useEffect(() => {
@@ -97,6 +100,22 @@ export default function Groups() {
     })
   }
 
+  function general(confirmation?: Legacy) {
+    void run(async () => {
+      setLegacy(undefined)
+      const result = await request<Legacy | { issued: Issued[] }>(confirmation
+        ? { action: 'initialize', ticket: confirmation.ticket, confirmed: true }
+        : { action: 'delivery' })
+      if ('missing' in result) {
+        setLegacy(result)
+        return
+      }
+      download(result.issued, true)
+      setNote('Descarga preparada para ' + result.issued.length + ' grupos activos.')
+      if (confirmation) await refresh()
+    })
+  }
+
   function change(group: Group, action: 'edit' | 'revoke' | 'reissue', data?: FormData) {
     if (!list) return
     if (!data && !window.confirm((action === 'revoke' ? '¿Revocar el enlace de ' : '¿Emitir un nuevo enlace para ')
@@ -119,11 +138,24 @@ export default function Groups() {
     </div>
     {issued.length > 0 && <section>
       <h2>Entrega privada · {issued.length}</h2>
-      <p>Descarga y protege el archivo ahora. Al salir solo podrás emitir enlaces nuevos.</p>
+      <p>Esta entrega incluye los enlaces recién emitidos. Para descargar todos los grupos activos, cierra esta entrega y usa el CSV general.</p>
       <button onClick={() => download(issued)}>Descargar CSV con enlaces</button>
       <button className="light" onClick={() => setIssued([])}>Cerrar entrega</button>
     </section>}
     <fieldset disabled={busy || !!issued.length} hidden={!!issued.length}>
+      <section>
+        <h2>Invitaciones para los clientes</h2>
+        <p>Un archivo con nombre, pases y enlace privado de cada grupo activo, incluidos los que no aparecen en la búsqueda. Comparte el archivo solo con los clientes.</p>
+        {legacy ? <div className="review" role="region" aria-label="Confirmar reemisión inicial">
+          <h3>{legacy.missing.length} de {legacy.total} grupos necesitan enlaces nuevos</h3>
+          <p>Los enlaces anteriores de estos grupos dejarán de funcionar. Se conservarán sus pases y respuestas. Las próximas descargas mantendrán los enlaces.</p>
+          <ol>{legacy.missing.map((name, i) => <li key={i}>{name}</li>)}</ol>
+          <button className="light" onClick={() => setLegacy(undefined)}>Cancelar</button>
+          <button onClick={() => general(legacy)}>Confirmar reemisión y descargar</button>
+        </div> : <button disabled={!list?.groups.some(group => group.active)} onClick={() => general()}>
+          Descargar CSV general
+        </button>}
+      </section>
       <section>
         <h2>Agregar grupos</h2>
         <div className="tools">

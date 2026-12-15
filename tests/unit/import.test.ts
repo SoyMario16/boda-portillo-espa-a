@@ -2,6 +2,17 @@ import { expect, it } from 'vitest'
 import { markDuplicates, readFamilies } from '../../src/schemas/import'
 import { deliveryCsv } from '../../src/components/admin/delivery'
 
+it('prepara un CSV general con una fila por grupo, incluso para homónimos', () => {
+  const rows = ['uno', 'dos'].map((key, i) => ({
+    name: 'Familia Peña, López', passes: i + 1, url: 'https://example.test/' + key, internal: 'privado',
+  }))
+  expect(deliveryCsv(rows, true).split('\r\n')).toEqual([
+    '\uFEFFInvitado o grupo,Pases,Enlace de invitación',
+    '"Familia Peña, López",1,"https://example.test/uno"',
+    '"Familia Peña, López",2,"https://example.test/dos"',
+  ])
+})
+
 const csv = (text: string) => readFamilies({ csv: '\uFEFFdisplay_name,reserved_passes\r\n' + text })
 
 it('respeta UTF-8, comillas y comas, marca coincidencias sin fusionar', () => {

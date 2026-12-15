@@ -286,6 +286,10 @@ export type Database = {
         }
         Returns: Json
       }
+      attendance_snapshot: {
+        Args: { p_actor: string; p_event: string; p_export: boolean }
+        Returns: Json
+      }
       consume_invitation_access: {
         Args: { p_client_key: string }
         Returns: boolean

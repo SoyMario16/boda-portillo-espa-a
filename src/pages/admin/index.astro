@@ -1,11 +1,14 @@
 ---
 import Admin from '../../layouts/Admin.astro'
 export const prerender = false
-const { role } = Astro.locals.admin!
+const attendance = Astro.url.searchParams.has('asistencia')
 ---
-<Admin title={role === 'admin' ? 'Invitaciones' : 'Sesión activa'} wide={role === 'admin'}>
-  <p>Accediste al evento como <strong>{role === 'admin' ? 'administrador' : 'operador'}</strong>.</p>
-  {role === 'admin' ? <div id="groups">Cargando grupos…</div> : <p>El registro manual de respuestas aún no está habilitado.</p>}
+<Admin title="Panel de administración" wide>
+  <nav aria-label="Secciones del panel">
+    <a href="/admin" aria-current={!attendance ? 'page' : undefined}>Invitaciones y pases</a>
+    <a href="/admin?asistencia" aria-current={attendance ? 'page' : undefined}>Asistencia y reporte</a>
+  </nav>
+  <div id="groups" data-view={attendance ? 'attendance' : 'groups'}>Cargando grupos…</div>
   <form action="/api/admin/logout" method="post">
     <button type="submit">Cerrar sesión</button>
   </form>
@@ -13,8 +16,18 @@ const { role } = Astro.locals.admin!
 <script>
   import { createElement } from 'react'
   import { createRoot } from 'react-dom/client'
-  import Groups from '../../components/admin/Groups'
   const root = document.getElementById('groups')
-  if (root) createRoot(root).render(createElement(Groups))
+  if (root && root.dataset.view === 'attendance') {
+    const { default: Attendance } = await import('../../components/admin/Attendance')
+    createRoot(root).render(createElement(Attendance))
+  } else if (root) {
+    const { default: Groups } = await import('../../components/admin/Groups')
+    createRoot(root).render(createElement(Groups))
+  }
 </script>
-<style>p + p { margin-top: .75rem; }</style>
+<style>
+  nav { display: flex; border: 1px solid var(--color-ink); }
+  a { flex: 1; padding: .8rem .4rem; text-align: center; display: grid; place-items: center; }
+  a[aria-current] { background: var(--color-ink); color: var(--color-canvas); }
+  a:hover { text-decoration: underline; }
+</style>

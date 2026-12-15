@@ -8,11 +8,11 @@ select ok(not has_function_privilege(r,'public.record_whatsapp_rsvp(uuid,uuid,uu
   and not has_table_privilege(r,'public.rsvp_reviews','SELECT,INSERT,UPDATE,DELETE'), r || ' cannot reconcile')
 from unnest(array['anon','authenticated']) r;
 
--- Synthetic event, operator and groups, rolled back below.
+-- Synthetic event, administrator and groups, rolled back below.
 insert into auth.users(id) values ('53000000-0000-4000-8000-000000000003');
 insert into events(id,slug,couple_display_name,rsvp_deadline_at,invitation_expires_at,web_rsvp_policy)
 values ('53000000-0000-4000-8000-000000000001','synthetic-chat','Sintético',now()+interval '1 hour',now()+interval '2 hours','editable');
-insert into event_admins(event_id,user_id,role) values ('53000000-0000-4000-8000-000000000001','53000000-0000-4000-8000-000000000003','operator');
+insert into event_admins(event_id,user_id,role) values ('53000000-0000-4000-8000-000000000001','53000000-0000-4000-8000-000000000003','admin');
 insert into invitations(id,event_id,display_name,reserved_passes,token_hash) values
 ('53000000-0000-4000-8000-000000000002','53000000-0000-4000-8000-000000000001','Uno',4,repeat('d',64)),
 ('53000000-0000-4000-8000-000000000004','53000000-0000-4000-8000-000000000001','Dos',1,repeat('e',64));
