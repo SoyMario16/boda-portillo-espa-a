@@ -161,6 +161,10 @@ Mario Palma solicitó la 6.3 tras aprobar la 6.2. Rama `feature/fase-6-3-asisten
 
 Mario Palma autorizó iniciar 7.1 tras integrar 6.3 en `develop` mediante `ad8849e`. Rama `feature/fase-7-1-pruebas-seguridad`. [Informe y matriz de pruebas](qa/seguridad.md) para RF-05–09 y RF-18. Mario Palma aprobó la subfase y autorizó subir la rama e integrarla en develop. La validación alojada sigue pendiente. Se mantienen abiertas DP-03, DP-04 y DP-12. Sin despliegue ni inicio de 7.2.
 
+### 14 de diciembre de 2026 · Subfase 7.2 aprobada
+
+Mario Palma solicitó la 7.2 tras aprobar la 7.1 e integrarla en `develop` mediante `c96f0fc`. Rama `feature/fase-7-2-qa-visual`. [Informe visual](qa/visual.md) y [rendimiento](qa/rendimiento.md). El 15 de diciembre de 2026 Mario Palma aprobó la 7.2 y autorizó subir la rama e integrarla en develop. Pendientes dispositivos físicos, lector de pantalla, zoom nativo e INP de campo. Sin despliegue ni inicio de 7.3.
+
 ## Cómo registrar una entrega
 
 Añade una entrada por subfase con su estado, rama, base, referencia revisada y entregables. Registra los criterios, comandos y resultados, las decisiones que cambian el alcance, los riesgos y la evidencia correspondiente. Para un RF verificado, indica versión, prueba, resultado y enlace a la evidencia. Registra la aprobación de Mario Palma con fecha y referencia antes de marcar el cierre.

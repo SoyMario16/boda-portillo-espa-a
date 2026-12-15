@@ -8,6 +8,7 @@
   --grain: url('/illustrations/romance/fibra.webp');
   background: var(--color-canvas);
   isolation: isolate;
+  overflow-wrap: anywhere;
   text-align: center;
 }
 .romance .folio {
@@ -33,6 +34,7 @@
   text-wrap: balance;
 }
 .romance .invitation-action {
+  max-inline-size: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -46,6 +48,9 @@
   font: italic 400 clamp(1.125rem,1rem + .5vw,1.45rem)/1.25 var(--font-display);
   box-shadow: inset 0 0 0 3px #fff7,0 .3rem .7rem #65401c0d;
   transition: color var(--motion-control), background-color var(--motion-control), box-shadow var(--motion-control);
+}
+@media (max-width: 20rem) {
+  .romance .invitation-action { padding-inline: min(1rem, 4vw); }
 }
 .romance .invitation-action:hover {
   color: var(--color-canvas);

@@ -1,0 +1,58 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "scale": 1,
+    "overflow": 0,
+    "clipped": [],
+    "axe": []
+  },
+  {
+    "width": 360,
+    "height": 800,
+    "scale": 1,
+    "overflow": 0,
+    "clipped": [],
+    "axe": null
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scale": 1,
+    "overflow": 0,
+    "clipped": [],
+    "axe": null
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "scale": 1,
+    "overflow": 0,
+    "clipped": [],
+    "axe": null
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "scale": 1,
+    "overflow": 0,
+    "clipped": [],
+    "axe": null
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scale": 1,
+    "overflow": 0,
+    "clipped": [],
+    "axe": []
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "scale": 2,
+    "overflow": 0,
+    "clipped": [],
+    "axe": []
+  }
+]
