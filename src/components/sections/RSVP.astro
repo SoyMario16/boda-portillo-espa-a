@@ -12,9 +12,9 @@ const phone = reply.mode === 'closed' ? undefined : whatsappNumber(WHATSAPP_NUMB
 const contact = whatsappLink(phone, displayName, reservedPasses);
 const deadline = reply.deadline ? new Date(reply.deadline) : null;
 const midnight = deadline?.toLocaleTimeString('en-GB', { timeZone: eventTimeZone, hourCycle: 'h23' }) === '00:00:00';
-const lastDay = deadline && new Date(deadline.getTime() - 1).toLocaleDateString('es-GT', {
-  timeZone: eventTimeZone, dateStyle: 'long',
-});
+const lastDay = deadline && new Date(deadline.getTime() - 1);
+const datePart = (options: Intl.DateTimeFormatOptions) =>
+  lastDay?.toLocaleDateString('es-GT', { timeZone: eventTimeZone, ...options });
 ---
 <section id="asistencia" aria-labelledby="titulo-rsvp">
   <div class="response-paper">
@@ -23,8 +23,8 @@ const lastDay = deadline && new Date(deadline.getTime() - 1).toLocaleDateString(
     <p class="guest">{displayName}</p>
     <p class="rubric">{reservedPasses} {reservedPasses === 1 ? 'pase reservado' : 'pases reservados'}</p>
     {reply.mode === 'open' && deadline && <p>{midnight
-      ? `Puedes responder hasta el ${lastDay} inclusive (hora de Guatemala).`
-      : `Responde antes del ${deadline.toLocaleString('es-GT', { timeZone: eventTimeZone, dateStyle: 'long', timeStyle: 'short' })} (Guatemala).`}</p>}
+      ? `Agradecemos confirmar tu asistencia antes del ${datePart({ day: '2-digit' })} de ${datePart({ month: 'long' })} ${datePart({ year: 'numeric' })}`
+      : `Agradecemos confirmar tu asistencia antes del ${deadline.toLocaleString('es-GT', { timeZone: eventTimeZone, dateStyle: 'long', timeStyle: 'short' })}`}</p>}
     <div data-rsvp={reply.mode === 'open' ? JSON.stringify({
       initial: reply, passes: reservedPasses, displayName, phone: contact ? phone : undefined,
     }) : undefined}>

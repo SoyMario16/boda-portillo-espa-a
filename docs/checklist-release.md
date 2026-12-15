@@ -4,7 +4,7 @@
 
 ## Revisión de Mario Portillo y Dorita España
 
-**Aprobación comunicada por Mario Palma el 15/12/2026 en la conversación de 8.1.** Ambos aprobaron la estética y los textos de la versión actual de 7.3. El listado siguiente conserva la guía original. Las pruebas en dispositivos, el mapa y el calendario reales se validan aparte.
+**Aprobación comunicada por Mario Palma el 15/12/2026 en la conversación de 8.1.** Ambos aprobaron la estética y los textos de la versión actual de 7.3. El listado siguiente conserva la guía original. La corrección posterior de [contenido](contenido.md) sustituye las referencias a portada, dedicatoria, ubicación, asistencia y regalos. Las pruebas en dispositivos, el mapa y el calendario reales se validan aparte.
 
 - [x] Nombres y fecha. Mario Portillo y Dorita España, sábado 16 de enero de 2027.
 - [x] Una celebración a las 6:00 p. m. en Balneario Atulapa, Aldea Atulapa, Esquipulas, Chiquimula, Guatemala. [Mapa](https://maps.app.goo.gl/sy5NQehZ2EcwDmUq7). Sin ceremonia religiosa adicional.

@@ -133,10 +133,13 @@ test('alterna enlaces, recarga en el mismo navegador y mantiene la portada gené
     "form-action 'none'", "frame-ancestors 'none'",
   ]))
   await expect(page.getByRole('heading', { name: familyA, exact: true })).toBeVisible()
-  await expect(page.locator('.reservation')).toHaveText(/para ti\s*01\s*Pase\s*$/)
+  await expect(page.locator('#dedicatoria')).not.toContainText(/pases?|reservado|con cariño/i)
   await expect(page.getByRole('heading', { name: 'El gran día' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Celebración' })).toBeVisible()
   await expect(page.locator('.activity time[datetime="2027-01-17T00:00:00Z"]')).toHaveText('6:00 p. m.')
+  await expect(page.locator('.activity')).toContainText('Salón Los Abuelos')
+  await expect(page.locator('.activity')).toContainText('Aldea Atulapa, Esquipulas')
+  await expect(page.locator('.activity')).not.toContainText(/Chiquimula|Guatemala|Balneario/)
   const maps = page.getByRole('link', { name: 'Ver ubicación · celebración' })
   await expect(maps).toHaveAttribute('href', 'https://maps.app.goo.gl/sy5NQehZ2EcwDmUq7')
   await expect(maps).toHaveAttribute('referrerpolicy', 'no-referrer')
@@ -145,7 +148,7 @@ test('alterna enlaces, recarga en el mismo navegador y mantiene la portada gené
   await expect(page.locator('.countdown-units')).toBeVisible()
   await expect(page.locator('audio, [data-music-source]')).toHaveCount(0)
   await expect(page.getByRole('heading', { name: 'Lluvia de sobres' })).toBeVisible()
-  await expect(page.locator('.gift p')).toHaveText(/habrá una lluvia de sobres\./)
+  await expect(page.locator('.gift p')).toHaveText('Nos sentimos bendecidos de tener familiares y amigos como tú. Agradeceremos tu detalle en un sobre.')
   await expect(page.locator('.finale')).toContainText('Nos alegrará verlos el 16 de enero.')
   await expect(page.locator('.date-actions time .script')).toHaveText('16 de enero')
   await expect(page.locator('.date-actions time .rubric')).toHaveText('sábado · 2027')
@@ -154,7 +157,7 @@ test('alterna enlaces, recarga en el mismo navegador y mantiene la portada gené
 
   await page.goto(origin + linkB.pathname)
   await expect(page.getByRole('heading', { name: familyB, exact: true })).toBeVisible()
-  await expect(page.locator('.reservation')).toHaveText(/para ustedes\s*04\s*Pases\s*$/)
+  await expect(page.locator('#dedicatoria')).not.toContainText(/pases?|reservado|con cariño/i)
   await expect(page.getByRole('heading', { name: familyA })).toHaveCount(0)
   await page.reload()
   await expect(page.getByRole('heading', { name: familyB })).toBeVisible()
@@ -179,8 +182,9 @@ test('la dedicatoria SSR admite nombres cortos y familias con distintos cupos', 
     const link = await service.issue({ displayName, reservedPasses })
     await page.goto(origin + new URL(link.url).pathname)
     await expect(page.locator('#invitado')).toHaveText(displayName)
-    await expect(page.locator('.number')).toHaveText(String(reservedPasses).padStart(2, '0'))
-    await expect(page.locator('.reservation .rubric')).toHaveText(reservedPasses === 1 ? 'Pase' : 'Pases')
+    const dedication = page.locator('#dedicatoria')
+    await expect(dedication.getByRole('link', { name: 'Ver detalles' })).toHaveAttribute('href', '#celebracion')
+    expect((await dedication.innerText()).replace(/↓$/, '').trim()).toBe(displayName)
     await page.evaluate(() => document.fonts.ready)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
   }
@@ -228,7 +232,7 @@ test('abre con teclado, reproduce la transición local y mueve el foco sin cambi
   await expect(page.locator('[data-envelope]')).toBeHidden()
   await expect(page.locator('#portada')).toBeFocused()
   await expect(page.locator('.cover .crest')).toBeInViewport()
-  await expect(page.locator('section[aria-labelledby="portada"] time')).toHaveText('16 de enero de 2027')
+  await expect(page.locator('section[aria-labelledby="portada"] time')).toHaveCount(0)
   expect(await invitationState()).toEqual(before)
 })
 
@@ -258,7 +262,7 @@ test('el acceso directo funciona sin JavaScript y si falla la carga de la animac
     await guest.goto(origin + linkA.pathname)
     await guest.getByRole('link', { name: 'Omitir apertura' }).click()
     await expect(guest.locator('#portada')).toBeInViewport()
-    await expect(guest.locator('.reservation')).toHaveText(/para ti\s*01\s*Pase\s*$/)
+    await expect(guest.locator('#dedicatoria')).not.toContainText(/pases?|reservado|con cariño/i)
   } finally {
     await noJs.close()
   }
@@ -349,6 +353,7 @@ test('la familia confirma, recarga y declina con la versión vigente', async ({ 
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(path)
     const panel = page.locator('#asistencia')
+    await expect(panel).toContainText('4 pases reservados')
     const submit = panel.getByRole('button', { name: 'Guardar respuesta' })
     await submit.click()
     await expect(panel.getByRole('alert')).toBeVisible()
@@ -527,7 +532,7 @@ test('los recursos públicos y los logs de la función excluyen credenciales y d
   expect(calendar.status).toBe(200)
   const ical = await calendar.text()
   expect(ical).toContain('DTSTART:20270117T000000Z')
-  expect(ical).toContain('LOCATION:Balneario Atulapa')
+  expect(ical).toContain('LOCATION:Salón Los Abuelos')
   expect(ical).not.toContain('DTEND:')
   for (const file of await readdir(dist, { recursive: true, withFileTypes: true })) {
     if (!file.isFile()) continue

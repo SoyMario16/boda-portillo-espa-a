@@ -31,7 +31,7 @@ if (result.kind === 'rate-limited') Astro.response.headers.set('Retry-After', '6
     result.kind === 'available' ? (
       <>
         <Envelope />
-        <Hero {...result.invitation} />
+        <Hero displayName={result.invitation.displayName} />
         {approvedMusic && <Music track={approvedMusic} />}
         <EventDetails details={eventDetails} />
         {result.invitation.reply && <RSVP {...result.invitation} reply={result.invitation.reply} />}

@@ -15,13 +15,13 @@ export interface EventDetails {
 
 const startsAt = '2027-01-17T00:00:00Z'
 const venue: EventVenue = {
-  name: 'Balneario Atulapa',
-  address: 'Aldea Atulapa, Esquipulas, Chiquimula, Guatemala',
+  name: 'Salón Los Abuelos',
+  address: 'Aldea Atulapa, Esquipulas',
   mapsUrl: 'https://maps.app.goo.gl/sy5NQehZ2EcwDmUq7',
 }
 
 export const eventDetails: EventDetails = {
-  giftMessage: 'Compartir este día con ustedes es nuestro mejor regalo. Si desean tener un detalle con nosotros, habrá una lluvia de sobres.',
+  giftMessage: 'Nos sentimos bendecidos de tener familiares y amigos como tú. Agradeceremos tu detalle en un sobre.',
   farewell: 'Gracias por celebrar con nosotros. Nos alegrará verlos el 16 de enero.',
   activities: [{ label: 'Celebración', startsAt, venue }],
   calendar: {

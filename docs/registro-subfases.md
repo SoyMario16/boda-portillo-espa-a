@@ -177,6 +177,14 @@ Mario Palma solicitó preparar 8.1 desde `develop` tras integrar 7.3 en `604faec
 
 Mario Palma aprobó el 15/12/2026 la subfase 8.1 en la rama feature/fase-8-1-despliegue y autorizó su publicación en GitHub e integración en develop. La aprobación excluye producción. R6 permanece abierto y no se autoriza la carga real.
 
+### 15 de diciembre de 2026 · Corrección editorial previa a 8.2 aprobada
+
+Mario Palma aprobó el borrador revisado y autorizó subir la rama e integrarla en `develop` el 15/12/2026. Producción queda fuera de esta autorización.
+
+Rama fix/ajustes-invitacion-antes-8-2 desde 7cd1093. Mario Palma pidió ajustar portada, dedicatoria, ubicación, mensaje de asistencia, regalos y contacto. Confirmó mantener el plazo de respuesta y autorizó el número de Dorita solo en el borrador para esta entrega. Sin inicio de 8.2, cambios de base de datos remota ni publicación de producción.
+
+Se verificaron los dos enlaces de prueba en el [borrador actualizado](https://app.netlify.com/projects/boda-md-pruebas-81/deploys/6b21c8ce13e7d059421ce90d), incluidos el texto exacto del plazo, los cupos en asistencia y el destino de WhatsApp sin enviar mensajes. npm run check, npm test, npm run test:e2e y npm run test:private pasaron con 196 pruebas. La primera ejecución SSR falló por un espacio supuesto entre nombre y flecha. Se corrigió la aserción y se repitió la batería privada completa. Sin dependencias ni migraciones nuevas.
+
 ## Cómo registrar una entrega
 
 Añade una entrada por subfase con su estado, rama, base, referencia revisada y entregables. Registra los criterios, comandos y resultados, las decisiones que cambian el alcance, los riesgos y la evidencia correspondiente. Para un RF verificado, indica versión, prueba, resultado y enlace a la evidencia. Registra la aprobación de Mario Palma con fecha y referencia antes de marcar el cierre.

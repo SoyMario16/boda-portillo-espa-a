@@ -1,5 +1,7 @@
 # Trazabilidad de requisitos y pruebas
 
+**Corrección anterior a 8.2.** Cambios editoriales de [contenido](contenido.md) y ubicación del calendario. DP-04 cambia el destino de WhatsApp en el borrador. DP-07 mantiene el cierre exclusivo del 6 de enero en Guatemala.
+
 **8.1 · 15/12/2026.** RF-05–08, RF-14 y RF-18. [Candidato y separación de entornos](deploy.md), [ensayo de recuperación](rollback.md) y [capacidad y operación](operacion.md). La verificación local cubre el artefacto SSR, el evento sintético y el calendario. Se verificaron dos proyectos Supabase Free independientes. En boda-pruebas se comprobaron las 11 versiones, RLS, permisos, registro cerrado y límite SQL en el [informe remoto](deploy.md). El borrador HTTPS verificó SSR, aislamiento entre dos grupos y persistencia del RSVP. Se comprobó la autorización por evento, el cierre de sesión y la restauración transaccional de nueve tablas en pruebas. Se restauraron las nueve tablas de una copia externa cifrada del proyecto de pruebas en Docker sin red y se comprobó la tarea diaria. Pendiente autorización de producción y custodia de sus claves.
 
 **7.3 · 15 de diciembre de 2026.** [Piloto RF-01–18](qa/piloto.md) sobre `3070f91`. Dos grupos sintéticos y verificación de emisión, respuesta web y conciliación administrativa. [Revisión humana y condiciones de publicación](checklist-release.md).

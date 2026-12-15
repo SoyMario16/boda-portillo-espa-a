@@ -1,9 +1,8 @@
 ---
 import WeddingTitle from './WeddingTitle.astro';
 import Monogram from '../../ui/Monogram.astro';
-interface Props { displayName: string; reservedPasses: number }
-const { displayName, reservedPasses } = Astro.props;
-const single = reservedPasses === 1;
+interface Props { displayName: string }
+const { displayName } = Astro.props;
 ---
 <section class="folio" aria-labelledby="portada" data-cover>
   <WeddingTitle />
@@ -11,14 +10,8 @@ const single = reservedPasses === 1;
 <section class="dedication" id="dedicatoria" tabindex="-1" aria-labelledby="invitado">
   <div class="passes">
     <Monogram />
-    <p class="rubric">Con cariño, para</p>
     <h2 id="invitado">{displayName}</h2>
-    <p class="reservation">
-      {single ? 'Hemos reservado para ti' : 'Hemos reservado para ustedes'}
-      <span class:list={['number', {large: reservedPasses > 9999}]}>{String(reservedPasses).padStart(2, '0')}</span>
-      <span class="rubric">{single ? 'Pase' : 'Pases'}</span>
-    </p>
-    <a href="#celebracion">Ver detalles <span aria-hidden="true">↓</span></a>
+    <a href="#celebracion" aria-label="Ver detalles"><span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
@@ -45,10 +38,7 @@ const single = reservedPasses === 1;
   }
   .passes::before { content: ''; position: absolute; inset: .55rem; border: 1px solid var(--color-gold); border-radius: inherit; pointer-events: none; }
   h2 { font: italic 400 clamp(1.85rem,8.5vw,3rem)/1.19 var(--font-display); overflow-wrap: anywhere; text-wrap: balance; letter-spacing: -.04em; max-width: 100%; }
-  .reservation { display: grid; width: 100%; grid-template-columns: minmax(0,1fr); gap: .55rem; text-wrap: balance; font-size: clamp(1rem,2vw,1.2rem); }
-  .number { font: 400 clamp(4.5rem,19vw,7rem)/1.1 var(--font-display); letter-spacing: -.05em; font-variant-numeric: lining-nums; overflow-wrap: anywhere; }
-  .large { font-size: clamp(1.55rem, 7vw, 3.65rem); }
-  a { padding: .75rem; text-underline-offset: .35em; text-decoration: underline var(--color-gold); }
+  a { display: grid; place-items: center; width: 3rem; height: 3rem; font-size: 1.55rem; border-radius: 50%; }
   @media (max-height: 40rem) {
     .dedication { padding-block: 3.8rem; }
   }

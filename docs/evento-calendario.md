@@ -1,6 +1,6 @@
 # Detalles del evento y calendario
 
-La invitación muestra una sola celebración el **16 de enero de 2027 a las 18:00**, en **Balneario Atulapa**, Aldea Atulapa, Esquipulas, Chiquimula, Guatemala. Mario compartió el enlace y confirmó el horario el 13 de diciembre de 2026. El enlace corto redirige a la ficha correcta y la dirección coincide con la publicada por el lugar. [Google Maps](https://maps.app.goo.gl/sy5NQehZ2EcwDmUq7) · [Dirección del balneario](https://atulapa.com/#ubicacion)
+La invitación muestra una sola celebración el **16 de enero de 2027 a las 18:00**, en **Salón Los Abuelos**, Aldea Atulapa, Esquipulas. El calendario utiliza el mismo nombre y dirección abreviada. Se conserva el [mapa compartido](https://maps.app.goo.gl/sy5NQehZ2EcwDmUq7), que identifica el balneario donde se encuentra la ubicación indicada.
 
 El inicio se configura como `2027-01-17T00:00:00Z`. La página presenta la hora en `America/Guatemala` y el contador usa el instante UTC desde cualquier zona. Al llegar al inicio, muestra «Llegó el gran día» y cancela su intervalo.
 
