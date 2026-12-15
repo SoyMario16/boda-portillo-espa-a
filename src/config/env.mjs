@@ -7,6 +7,7 @@ export const envSchema = {
     default: 'America/Guatemala',
   }),
   SITE_URL: envField.string({ context: 'server', access: 'public', optional: true }),
+  EXPECTED_SUPABASE_ORIGIN: envField.string({ context: 'server', access: 'public', optional: true }),
   SUPABASE_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
   SUPABASE_PUBLISHABLE_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
   SUPABASE_SECRET_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),

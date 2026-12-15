@@ -44,7 +44,7 @@ Mario coordina la validación y registra el acuerdo, la fecha y la referencia de
 | Decisión | Respuesta que debe quedar acordada | Valida |
 | --- | --- | --- |
 | DP-05 · Música | Publicar sin música ni controles de audio. | Mario Palma, 15/12/2026. |
-| DP-10 · Textos | Mantener la portada actual sin frase adicional. Regalos y despedida tienen versión aprobada. | Mario Palma, 15/12/2026. Revisión de los novios pendiente. |
+| DP-10 · Textos | Mantener la portada actual sin frase adicional. Regalos y despedida tienen versión aprobada. | Mario Palma confirmó la aprobación de ambos novios el 15/12/2026. |
 | DP-11 · Calendario y contador | Inicio y lugar confirmados. ICS y contador habilitados. Google Calendar espera hora final. | Mario Palma. |
 
 ## Textos editoriales
@@ -74,7 +74,7 @@ La portada mantiene «Nuestra boda», los nombres y la fecha. Se omite el borrad
 | Cuenta regresiva | Mientras falte el instante real de inicio en Guatemala. Una entrada de calendario de día completo no resuelve el inicio del contador. DP-02 y DP-11. |
 | RSVP web para invitados | Faltan la lista y los pases validados, la vigencia de los enlaces y la autorización de publicación. DP-03 y DP-12. |
 | RSVP por WhatsApp | Requiere las reglas RSVP aplicables, el número autorizado, el operador designado y el mecanismo protegido para registrar y conciliar respuestas. Abrir el chat no registra la asistencia. DP-04, DP-08 y DP-09. |
-| Música y textos | Omitir música según DP-05. Falta la revisión de los novios sobre estética y textos. |
+| Música y textos | Omitir música según DP-05. Estética y textos aprobados según el registro de 8.1. |
 
 ## Marcadores exclusivos de desarrollo
 

@@ -4,15 +4,15 @@
 
 ## Revisión de Mario Portillo y Dorita España
 
-Por favor, revisen juntos la invitación de prueba. ¿Les representan el sobre, el monograma, la portada y los colores? ¿Cambiarían alguna palabra? Comprueben el mapa y el calendario antes de responder. Pueden anotar «aprobado» o el cambio exacto por apartado. No envíen mensajes al número de prueba.
+**Aprobación comunicada por Mario Palma el 15/12/2026 en la conversación de 8.1.** Ambos aprobaron la estética y los textos de la versión actual de 7.3. El listado siguiente conserva la guía original. Las pruebas en dispositivos, el mapa y el calendario reales se validan aparte.
 
-- [ ] Nombres y fecha. Mario Portillo y Dorita España, sábado 16 de enero de 2027.
-- [ ] Una celebración a las 6:00 p. m. en Balneario Atulapa, Aldea Atulapa, Esquipulas, Chiquimula, Guatemala. [Mapa](https://maps.app.goo.gl/sy5NQehZ2EcwDmUq7). Sin ceremonia religiosa adicional.
-- [ ] Diseño Timeless Romance, legibilidad y apertura en móvil. [Capturas](qa/visual.md).
-- [ ] Bienvenida y dedicatoria. Revisar la portada y «Con cariño, para» con el nombre y los pases de cada grupo.
-- [ ] Confirmación hasta el 5 de enero inclusive, hora de Guatemala. Cada niño consume un pase. Revisar cómo se entiende la alternativa por WhatsApp.
-- [ ] Regalos. «Compartir este día con ustedes es nuestro mejor regalo. Si desean tener un detalle con nosotros, habrá una lluvia de sobres.»
-- [ ] Despedida. «Gracias por celebrar con nosotros. Nos alegrará verlos el 16 de enero. Con cariño, Mario y Dorita.»
+- [x] Nombres y fecha. Mario Portillo y Dorita España, sábado 16 de enero de 2027.
+- [x] Una celebración a las 6:00 p. m. en Balneario Atulapa, Aldea Atulapa, Esquipulas, Chiquimula, Guatemala. [Mapa](https://maps.app.goo.gl/sy5NQehZ2EcwDmUq7). Sin ceremonia religiosa adicional.
+- [x] Diseño Timeless Romance. [Capturas](qa/visual.md).
+- [x] Portada y «Con cariño, para» con el nombre y los pases de cada grupo.
+- [x] Confirmación hasta el 5 de enero inclusive, hora de Guatemala. Cada niño consume un pase. Alternativa por WhatsApp.
+- [x] Regalos. «Compartir este día con ustedes es nuestro mejor regalo. Si desean tener un detalle con nosotros, habrá una lluvia de sobres.»
+- [x] Despedida. «Gracias por celebrar con nosotros. Nos alegrará verlos el 16 de enero. Con cariño, Mario y Dorita.»
 - La versión para revisión se presenta sin música y sin frase adicional de bienvenida.
 
 Registrar por cada revisor la fecha, versión, conformidad o correcciones y referencia privada. Si cambia el contenido, repetir la revisión de las secciones afectadas. No copiar conversaciones, credenciales ni enlaces privados al repositorio.
@@ -23,7 +23,7 @@ Registrar por cada revisor la fecha, versión, conformidad o correcciones y refe
 - [x] DP-06 a DP-09. Mismo cupo por persona, cierre exclusivo el 06/01/2027 a las 00:00, edición web hasta el corte y un solo perfil administrador. Las discrepancias se verifican con el grupo antes de cualquier sustitución.
 - [x] DP-13 y parte de DP-10. Dirección artística, regalos y despedida aprobados por Mario Palma en fase 4.
 - [x] DP-05 y DP-10. El 15/12/2026 Mario Palma autorizó publicar sin música y conservar la portada sin frase adicional.
-- [ ] Registrar el dictamen de ambos novios en [decisiones](decisiones-pendientes.md).
+- [x] Registrar el dictamen de ambos novios en [decisiones](decisiones-pendientes.md).
 - [ ] DP-04. Validar en privado el destino autorizado y el acceso de Mario Portillo como administrador del evento. La prueba usa un número sintético.
 - [ ] DP-12. Acordar vigencia posterior al evento, custodia, plazos y procedimiento de retiro de respuestas, CSV y respaldos. Separar el vencimiento de enlaces del cierre del RSVP.
 - [ ] DP-14 y DP-15. Identificar dominio, responsables de infraestructura, cuentas, coste, soporte y fecha de publicación. Documentar acceso a la versión de respaldo.

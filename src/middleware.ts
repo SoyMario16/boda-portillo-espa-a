@@ -1,10 +1,18 @@
 import { defineMiddleware } from 'astro:middleware'
+import { EXPECTED_SUPABASE_ORIGIN, SUPABASE_URL } from 'astro:env/server'
 import { guardAdmin } from './server/auth/guard'
 
 const adminPath = /^\/(?:api\/)?admin(?:\/|$)/
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const { request, routePattern, url } = context
+  // Netlify pins the database origin at build time. Local builds use the local test harness.
+  if (EXPECTED_SUPABASE_ORIGIN && SUPABASE_URL !== EXPECTED_SUPABASE_ORIGIN) {
+    return new Response(null, { status: 503, headers: {
+      'Cache-Control': 'private, no-store', 'Netlify-CDN-Cache-Control': 'no-store',
+      'CDN-Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex, nofollow',
+    } })
+  }
   if (adminPath.test(routePattern) || adminPath.test(url.pathname)) return guardAdmin(context, next)
   if (routePattern !== '/i/[token]' && !url.pathname.startsWith('/i/')) return next()
 
