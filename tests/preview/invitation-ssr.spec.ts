@@ -138,6 +138,11 @@ test('alterna enlaces, recarga en el mismo navegador y mantiene la portada gené
   const response = await page.goto(origin + linkA.pathname)
   expect(response?.status()).toBe(200)
   expectPrivate(new Headers(response?.headers()))
+  const policy = response?.headers()['content-security-policy']?.split(';').map(rule => rule.trim())
+  expect(policy).toEqual(expect.arrayContaining([
+    "default-src 'none'", "script-src 'self'", "connect-src 'self'", "base-uri 'none'",
+    "form-action 'none'", "frame-ancestors 'none'",
+  ]))
   await expect(page.getByRole('heading', { name: familyA, exact: true })).toBeVisible()
   await expect(page.locator('.reservation')).toHaveText(/para ti\s*01\s*Pase\s*$/)
   await expect(page.getByRole('heading', { name: 'El gran día' })).toBeVisible()
@@ -306,6 +311,17 @@ test('POST RSVP valida origen, cupos, edición, cierre y límites en la función
   try {
     await post({ ...input, token: createInvitationToken() }, 404)
     await post({ ...input, source: 'admin' }, 422)
+    await post({ ...input, invitationId: invitationB }, 422)
+    await post({ ...input, eventId }, 422)
+    for (const [type, body] of [
+      ['application/json', '{'], ['text/plain', JSON.stringify(input)],
+    ] as const) {
+      const rejected = await invoke(new Request(api, {
+        method: 'POST', headers: { origin: api.origin, 'Content-Type': type }, body,
+      }), { ip: '192.0.2.128' })
+      expect(rejected.status).toBe(422)
+      expectPrivate(rejected.headers)
+    }
     await post({ ...input, token: 'x'.repeat(3000) }, 422)
     for (const attendeeCount of [0, -1, 1.2, 5]) await post({ ...input, attendeeCount }, 422)
     for (const attendeeCount of [1, 2, 3, 4]) {
@@ -446,12 +462,49 @@ test('la familia confirma, recarga y declina con la versión vigente', async ({ 
   }
 })
 
+test('si se pierde la respuesta después del commit, el reintento conserva una sola confirmación', async ({ page }) => {
+  const group = await service.issue({ displayName: 'Reintento sintético', reservedPasses: 2 })
+  const deadline = async (open: boolean) => {
+    const { error } = await client.from('events').update({
+      web_rsvp_policy: open ? 'editable' : 'disabled',
+      rsvp_deadline_at: new Date(Date.now() + (open ? 600000 : -3600000)).toISOString(),
+    }).eq('id', eventId!)
+    expect(error).toBeNull()
+  }
+  await deadline(true)
+  try {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(origin + new URL(group.url).pathname + '#asistencia')
+    const panel = page.locator('#asistencia')
+    await panel.getByLabel('Sí, asistiré').check()
+    await panel.getByRole('combobox').selectOption('2')
+    let committed = false
+    await page.route('**/api/rsvp', async route => {
+      const response = await route.fetch()
+      committed = response.status() === 200
+      await route.abort()
+    }, { times: 1 })
+    await panel.getByText('Guardar respuesta').click()
+    await expect(panel.getByRole('status')).toContainText('No pudimos verificar')
+    await expect(panel).toContainText('Respuesta pendiente')
+    expect(committed).toBe(true)
+    await panel.getByRole('button', { name: 'Reintentar' }).click()
+    await expect(panel).toContainText('2 asistentes confirmados')
+    const result = await client.from('rsvp_history').select('new_count').eq('invitation_id', group.invitationId)
+    expect(result.error).toBeNull()
+    expect(result.data).toEqual([{ new_count: 2 }])
+  } finally {
+    await deadline(false)
+  }
+})
+
 test('presenta un error uniforme y mantiene las cabeceras ante limitación o fallo', async () => {
   const html: string[] = []
   for (const path of ['/i/manipulado', `/i/${createInvitationToken()}`, revokedLink.pathname]) {
     const response = await invoke(new Request(new URL(path, siteUrl)), { ip: '192.0.2.33' })
     expect(response.status).toBe(404)
     expectPrivate(response.headers)
+    expect(response.headers.get('content-security-policy')).toContain("script-src 'none'")
     html.push(await response.text())
   }
   expect(new Set(html).size).toBe(1)
@@ -474,6 +527,7 @@ test('los recursos públicos y los logs de la función excluyen credenciales y d
   const token = linkA.pathname.slice(3)
   const sensitive = [familyA, familyB, invitationA, invitationB, token, linkB.pathname.slice(3), hashInvitationToken(token),
     secret, accessSecret, eventId]
+  if (process.env.INVITATION_DELIVERY_KEY) sensitive.push(process.env.INVITATION_DELIVERY_KEY)
   const clientOnlyForbidden = [...sensitive, 'resolve_invitation', 'consume_invitation_access', 'Salón de demostración']
   for (const path of ['/__evento', '/__evento/boda.ics', '/__movimiento', '/audio/prueba-43.wav']) {
     const response = await invoke(new Request(new URL(path, siteUrl)), { ip: '192.0.2.38' })

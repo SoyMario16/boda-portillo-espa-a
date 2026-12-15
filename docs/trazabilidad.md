@@ -1,5 +1,7 @@
 # Trazabilidad de requisitos y pruebas
 
+**7.1 · 14 de diciembre de 2026.** [Matriz de seguridad y concurrencia](qa/seguridad.md) para RF-05–09 y RF-18 sobre `ad8849e`. El resultado local cubre PostgreSQL, RLS, navegador y la función compilada. El flujo Calidad se ejecuta al integrar en develop. Quedan pendientes las verificaciones alojadas.
+
 **Revisión visual de 4.1–4.3 · 14 de diciembre de 2026.** Base `234b7dd`. La [auditoría](design/auditoria-visual-fase-4.md) revisa RF-01–05 y RF-10–17 y conserva los resultados históricos. La [evidencia y las propuestas](../artifacts/visual-review/phase-4/report.md) distinguen la invitación sintética privada de las muestras de regalos y audio de desarrollo. Mario Palma aprobó la [implementación de Timeless Romance](../artifacts/visual-review/phase-4/final-report.md) para integrar en `develop`. [Cierre de la fase 4](registro-subfases.md).
 
 La columna de subfases conserva los responsables y apoyos del catálogo del plan. La fase 7 valida la regresión de todos los RF y la fase 8 comprueba entrega, operación y cierre. Cada fila tiene evidencia funcional **pendiente**. Las pruebas de arranque de 1.1 y la revisión documental de 1.2 verifican la base técnica y la cobertura del catálogo, respectivamente.

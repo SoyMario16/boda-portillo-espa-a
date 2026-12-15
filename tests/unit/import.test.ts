@@ -37,3 +37,11 @@ it('protege el CSV de entrega frente a fórmulas y escapa las comillas', () => {
   const output = deliveryCsv([{ name: '=SUM("x",1)', passes: 1, url: 'https://example.test/' }])
   expect(output).toContain('"\u0027=SUM(""x"",1)",1,"https://example.test/"')
 })
+
+it('conserva una fila por familia y neutraliza fórmulas en la entrega general', () => {
+  const url = 'https://example.test/'
+  const csv = deliveryCsv(['\t\u200b＝1', '\r\n@grupo', '+1', '-1'].map(name => ({ name, passes: 2, url })), true)
+  const [header, ...rows] = csv.split('\r\n')
+  expect(header).toBe('\uFEFFInvitado o grupo,Pases,Enlace de invitación')
+  expect(rows).toEqual(['＝1', '@grupo', '+1', '-1'].map(name => `"'${name}",2,"${url}"`))
+})
