@@ -21,7 +21,7 @@ Mario Portillo recibe y registra las respuestas. Cada niño ocupa un pase. Se ac
 
 ## Contrato de servidor para fase 6
 
-La [migración](../supabase/migrations/20261214020000_reconcile_whatsapp.sql) comparte `apply_rsvp` entre `submit_web_rsvp` y `record_whatsapp_rsvp(evento, invitación, operador, estado, cantidad, versión esperada, acción)`. Solo el servidor con rol de servicio invoca estas funciones. El futuro servicio debe obtener el operador de la sesión autenticada. SQL exige membresía operator o admin del evento. La cola `rsvp_reviews` tiene RLS y carece de acceso directo para clientes.
+La [migración](../supabase/migrations/20261214020000_reconcile_whatsapp.sql) comparte `apply_rsvp` entre `submit_web_rsvp` y `record_whatsapp_rsvp(evento, invitación, operador, estado, cantidad, versión esperada, acción)`. Solo el servidor con rol de servicio invoca estas funciones. El servicio de 6.3 obtiene el operador de la sesión autenticada. Desde el [ADR-004](adr/004-administrador-unico.md) SQL exige membresía admin del evento. La cola `rsvp_reviews` tiene RLS y carece de acceso directo para clientes.
 
 Usa versión inicial cero, estado `confirmed` con 1 hasta el cupo o `declined` con cero. La transacción bloquea la invitación, comprueba vigencia y plazo, y devuelve estado, asistentes, versión y fecha al guardar. Cada cambio manual efectivo registra fuente whatsapp y actor en el historial. `kept` descarta la propuesta sin cambiar la asistencia. `invalid`, `closed` y `capacity` impiden el registro. No se almacenan conversaciones.
 
@@ -31,4 +31,4 @@ Usa versión inicial cero, estado `confirmed` con 1 hasta el cupo o `declined` c
 | RSVP único y conflictos visibles para revisión | Verificado en [pgTAP](../supabase/tests/database/whatsapp.test.sql) con duplicados, cambios concurrentes simulados por versiones, historial y cierre. La interfaz operativa corresponde a fase 6. |
 | Destino y operador | Designación y autorización recibidas. Falta validar la línea real y el acceso por evento antes de publicar. |
 
-Configurar `WHATSAPP_NUMBER` en el entorno de servidor autorizado. El destino será visible para quienes reciban el enlace de contacto. La revisión utiliza exclusivamente datos ficticios. No se ha enviado ningún mensaje ni se ha configurado producción. La fase 6 debe completar autenticación, autorización y registro operativo. [Resultados y alcance de las pruebas](registro-subfases.md).
+Configurar `WHATSAPP_NUMBER` en el entorno de servidor autorizado. El destino será visible para quienes reciban el enlace de contacto. La revisión utiliza exclusivamente datos ficticios. No se ha enviado ningún mensaje ni se ha configurado producción. La [guía de 6.3](guia-operacion.md) describe el registro operativo. [Resultados y alcance de las pruebas](registro-subfases.md).

@@ -143,9 +143,10 @@ select is((select count(*) from event_admins),0::bigint,'no membership without s
 
 do $$ begin perform set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000022', true); end $$;
 do $$ begin perform set_config('request.jwt.claims',json_build_object('session_id',auth.uid())::text,true); end $$;
-select is((select count(*) from rsvps), 2::bigint, 'an operator can read RSVPs across assigned events');
+select is((select count(*) from rsvps), 0::bigint, 'legacy operator cannot read RSVPs');
 select is((select count(*) from rsvp_history), 0::bigint, 'an operator cannot read history');
 reset role;
+update event_admins set role='admin' where user_id='00000000-0000-4000-8000-000000000022';
 insert into auth.mfa_factors(id,user_id,factor_type,status,created_at,updated_at)
 values (gen_random_uuid(),'00000000-0000-4000-8000-000000000022','totp','verified',now(),now());
 set local role authenticated;

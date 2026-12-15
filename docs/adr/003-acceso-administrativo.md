@@ -2,7 +2,7 @@
 
 | Campo | Registro |
 | --- | --- |
-| Estado | Aprobada |
+| Estado | Separación de permisos sustituida por [ADR-004](004-administrador-unico.md) en 6.3 |
 | Subfase y RF afectados | 6.1 y RF-18 |
 | Responsable y fecha | Mario Palma, 14 de diciembre de 2026 |
 | Aprobación de Mario Palma | Respuesta expresa sobre DP-09 en la conversación de 6.1 |

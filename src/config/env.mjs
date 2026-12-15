@@ -12,5 +12,6 @@ export const envSchema = {
   SUPABASE_SECRET_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
   INVITATION_EVENT_ID: envField.string({ context: 'server', access: 'secret', optional: true }),
   INVITATION_RATE_LIMIT_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
+  INVITATION_DELIVERY_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
   WHATSAPP_NUMBER: envField.string({ context: 'server', access: 'secret', optional: true }),
 };

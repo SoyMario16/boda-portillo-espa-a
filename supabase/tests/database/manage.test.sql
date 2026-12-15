@@ -16,8 +16,8 @@ insert into event_admins(event_id,user_id,role) values
 create function pg_temp.issue_test(digest text) returns jsonb language sql as $$
   select public.manage_invitations('62000000-0000-4000-8000-000000000001','62000000-0000-4000-8000-000000000002','issue',
     jsonb_build_object('revision',0,'batch','synthetic','rows',jsonb_build_array(
-      jsonb_build_object('name','A','passes',1,'digest',repeat('6',64)),
-      jsonb_build_object('name','B','passes',2,'digest',digest))));
+      jsonb_build_object('name','A','passes',1,'sealed',repeat('x',95),'digest',repeat('6',64)),
+      jsonb_build_object('name','B','passes',2,'sealed',repeat('y',95),'digest',digest))));
 $$;
 set local role service_role;
 select is(manage_invitations('62000000-0000-4000-8000-000000000003','62000000-0000-4000-8000-000000000002','list','{}'),'"denied"'::jsonb,'operator denied');

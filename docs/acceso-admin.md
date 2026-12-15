@@ -16,7 +16,7 @@ Abre `/admin` en la vista local. Sin sesión llegarás a `/admin/login`. Introdu
 | Registro privado y permisos de servidor | Verificado. Altas públicas deshabilitadas en Auth local. Sin ruta de alta. El servidor usa el evento configurado y el rol de la base. Los parámetros y flags del navegador no otorgan permisos. |
 | Acceso mínimo para pruebas | Verificado con cuentas sintéticas. Inicio, estado y cierre de sesión. No se habilitaron cuentas reales, gestión, importación, registro de respuestas ni exportación. |
 
-El administrador podrá gestionar y exportar. El operador podrá registrar respuestas. Ambos mantienen las lecturas por evento de 3.1 y el historial sigue reservado al administrador. La política de permisos de la aplicación se prueba por separado. La [6.2](gestion-invitaciones.md) habilita las rutas de invitaciones para administradores. En 6.3 cada nueva ruta deberá declarar método y permiso, comprobar el ámbito del recurso y revalidar la operación al escribir. El control actual deniega las rutas que no estén expresamente habilitadas.
+Desde la revisión de 6.3 solo [administración](adr/004-administrador-unico.md) tiene acceso al panel. La misma sesión permite [gestionar invitaciones](gestion-invitaciones.md) y [registrar y exportar asistencia](guia-operacion.md).
 
 ## Seguridad y operación
 

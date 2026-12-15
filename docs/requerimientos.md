@@ -12,8 +12,8 @@ La [ficha de contenido de 2.1](contenido.md) reúne las preguntas para resolver 
 | RF-04 | Prescindir de fotografías y galería. | Exclusión confirmada | La aclaración posterior abarca fotografías de los novios y de parejas de stock. |
 | RF-05 | Enlace único por invitado o grupo con nombre y pases asignados. | Confirmado | Vigencia y política posterior al evento pendientes. DP-12. |
 | RF-06 | Usar la lista de invitados y pases. | Disponibilidad declarada, archivo pendiente | La entrevista declara que existe una lista. Falta recibirla, validar cupos y acordar custodia. DP-03. |
-| RF-07 | Recibir RSVP por formulario y por WhatsApp. | Confirmado, operación pendiente | Una sola respuesta vigente. Abrir WhatsApp no registra un RSVP. Falta validar número, operador, cambios y conflictos. DP-04 y DP-08. |
-| RF-08 | Cerrar el RSVP el 05/01/2027. | Fecha confirmada, hora pendiente | El corte se aplica en el servidor. La hora exacta y las excepciones requieren aprobación. DP-07 y DP-08. |
+| RF-07 | Recibir RSVP por formulario y por WhatsApp. | Operación verificada en local | Una sola respuesta vigente. Abrir WhatsApp no registra un RSVP. Validación real de destino y acceso pendiente. DP-04 y DP-08. |
+| RF-08 | Cerrar el RSVP el 05/01/2027. | Corte confirmado | Se acepta el día completo en Guatemala. El 6 de enero a las 00:00 se cierra sin excepciones autorizadas. DP-07 y DP-08. |
 | RF-09 | Permitir la asistencia de niños. | Confirmado | Cada niño ocupa un pase, igual que un adulto. DP-06. |
 | RF-10 | Publicar la ubicación aprobada de ceremonia y recepción. | Contradicción pendiente | Se indicó Salón Los Abuelos para ambas y se respondió que se celebran en lugares distintos. DP-01. |
 | RF-11 | Mostrar los horarios aprobados. | Pendiente | Las 18:00 son un dato de entrevista cuya actividad se desconoce. DP-02. |
@@ -23,4 +23,4 @@ La [ficha de contenido de 2.1](contenido.md) reúne las preguntas para resolver 
 | RF-15 | Omitir la historia. La entrevista no aportó una frase especial. | Exclusión confirmada | Bienvenida y agradecimiento pueden incorporarse con texto aprobado. DP-10. |
 | RF-16 | Omitir vestimenta y colores reservados a invitados. | Exclusión confirmada | Champagne Luxury es la paleta de la interfaz. |
 | RF-17 | Omitir nombres de padres. | Exclusión vigente | La entrevista no aportó nombres. Cualquier inclusión requiere aprobación de cambio de alcance. |
-| RF-18 | Gestionar invitados, pases y RSVP por un mecanismo privado. | Panel mínimo aprobado, sin panel completo | Acceso por evento según [DP-09](adr/003-acceso-administrativo.md). La operación de WhatsApp sigue DP-04 y DP-08. |
+| RF-18 | Gestionar invitados, pases y RSVP por un mecanismo privado. | Panel mínimo aprobado, sin panel completo | Acceso por evento según [DP-09](adr/004-administrador-unico.md). La operación de WhatsApp sigue DP-04 y DP-08. |
