@@ -11,7 +11,7 @@ const { title } = Astro.props
     <title>{title} · Acceso privado</title>
   </head>
   <body>
-    <main>
+    <main class:list={{ wide: Astro.props.wide }}>
       <header>
         <Engraving motif="flourish" />
         <p>Administración del evento</p>
@@ -39,6 +39,7 @@ const { title } = Astro.props
     outline-offset: -7px;
     box-shadow: var(--shadow-paper);
   }
+  main.wide { width: min(100%, 66rem); }
   header { text-align: center; margin-bottom: 1.5rem; }
   header :global(svg) { width: 8rem; margin: 0 auto 1rem; color: var(--color-gold); }
   header p { font-size: .75rem; text-transform: uppercase; letter-spacing: .16em; }

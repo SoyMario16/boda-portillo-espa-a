@@ -3,11 +3,18 @@ import Admin from '../../layouts/Admin.astro'
 export const prerender = false
 const { role } = Astro.locals.admin!
 ---
-<Admin title="Sesión activa">
+<Admin title={role === 'admin' ? 'Invitaciones' : 'Sesión activa'} wide={role === 'admin'}>
   <p>Accediste al evento como <strong>{role === 'admin' ? 'administrador' : 'operador'}</strong>.</p>
-  <p>Las herramientas de gestión aún no están habilitadas.</p>
+  {role === 'admin' ? <div id="groups">Cargando grupos…</div> : <p>El registro manual de respuestas aún no está habilitado.</p>}
   <form action="/api/admin/logout" method="post">
     <button type="submit">Cerrar sesión</button>
   </form>
 </Admin>
+<script>
+  import { createElement } from 'react'
+  import { createRoot } from 'react-dom/client'
+  import Groups from '../../components/admin/Groups'
+  const root = document.getElementById('groups')
+  if (root) createRoot(root).render(createElement(Groups))
+</script>
 <style>p + p { margin-top: .75rem; }</style>
