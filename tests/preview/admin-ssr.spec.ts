@@ -139,8 +139,14 @@ test('comprueba membresía, evento, cambio de rol, revocación y cierre real de 
     expect(repeated.repeated).toBe(true)
     expect((await admin(cookie, { action:'issue', source, ticket: repeated.ticket, separate:false })).status).toBe(409)
     const group = before.groups.find((g: { passes: number }) => g.passes === 3)
-    const rsvp = await service.from('rsvps').insert({ invitation_id: group.id, status:'confirmed', attendee_count:2, source:'web' })
-    expect(rsvp.error).toBeNull()
+    // Carry the same synthetic household from CSV issuance to web and manual reconciliation.
+    const token = new URL(issued[0].url).pathname.slice(3)
+    const rsvp = await invoke(new Request(new URL('/api/rsvp', site), {
+      method: 'POST', headers: { origin: site, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token, status: 'confirmed', attendeeCount: 2, expectedVersion: 0 }),
+    }), { ip: '192.0.2.65' })
+    expect(rsvp.status).toBe(200)
+    expect(await rsvp.json()).toMatchObject({ status: 'confirmed', attendeeCount: 2, version: 1 })
     const edit = { action:'edit', name:'Familia nueva', passes:'1', revision:1 }
     expect((await admin(cookie, edit, group.id)).status).toBe(409)
     expect((await admin(cookie, { ...edit, passes:'2' }, group.id)).status).toBe(200)

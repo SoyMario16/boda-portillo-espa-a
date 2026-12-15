@@ -1,12 +1,14 @@
 # Trazabilidad de requisitos y pruebas
 
+**7.3 · 15 de diciembre de 2026.** [Piloto RF-01–18](qa/piloto.md) sobre `3070f91`. Dos grupos sintéticos y verificación de emisión, respuesta web y conciliación administrativa. [Revisión humana y condiciones de publicación](checklist-release.md).
+
 **7.2 · 14 de diciembre de 2026.** RF-03–04 y RF-10–14 revisados sobre `c96f0fc`. [Recorrido, dispositivos y evidencias](qa/visual.md) y [medición móvil](qa/rendimiento.md). DP-01, DP-02, DP-10, DP-11 y DP-13 determinan el contenido y diseño vigentes. Audio real pendiente de DP-05.
 
 **7.1 · 14 de diciembre de 2026.** [Matriz de seguridad y concurrencia](qa/seguridad.md) para RF-05–09 y RF-18 sobre `ad8849e`. El resultado local cubre PostgreSQL, RLS, navegador y la función compilada. El flujo Calidad se ejecuta al integrar en develop. Quedan pendientes las verificaciones alojadas.
 
 **Revisión visual de 4.1–4.3 · 14 de diciembre de 2026.** Base `234b7dd`. La [auditoría](design/auditoria-visual-fase-4.md) revisa RF-01–05 y RF-10–17 y conserva los resultados históricos. La [evidencia y las propuestas](../artifacts/visual-review/phase-4/report.md) distinguen la invitación sintética privada de las muestras de regalos y audio de desarrollo. Mario Palma aprobó la [implementación de Timeless Romance](../artifacts/visual-review/phase-4/final-report.md) para integrar en `develop`. [Cierre de la fase 4](registro-subfases.md).
 
-La columna de subfases conserva los responsables y apoyos del catálogo del plan. La fase 7 valida la regresión de todos los RF y la fase 8 comprueba entrega, operación y cierre. Cada fila tiene evidencia funcional **pendiente**. Las pruebas de arranque de 1.1 y la revisión documental de 1.2 verifican la base técnica y la cobertura del catálogo, respectivamente.
+La columna de subfases conserva los responsables y apoyos del catálogo del plan. La fase 7 valida la regresión de todos los RF y la fase 8 comprueba entrega, operación y cierre. Cada fila identifica la evidencia y sus límites. Las pruebas de arranque de 1.1 y la revisión documental de 1.2 verifican la base técnica y la cobertura del catálogo, respectivamente.
 
 La base de 1.3 aporta evidencia transversal de arquitectura y calidad para RF-05, RF-07 y RF-18. La prueba HTTP de salud se limita a la disponibilidad de la aplicación y no cambia el estado funcional de esos requisitos. [Arquitectura y límites](arquitectura.md)
 
@@ -30,7 +32,7 @@ La subfase 2.3 aporta a RF-03–04 los [tokens, recursos originales y catálogo 
 | RF-10 | 2.1, 4.2 | Verificar la ubicación de la única celebración y su destino de Google Maps. | El enlace compartido redirige a la ficha de Balneario Atulapa. [Detalles y calendario](evento-calendario.md). |
 | RF-11 | 2.1, 4.2 | Verificar la hora de la única celebración. | Inicio confirmado por Mario y verificado en la ruta SSR. [Detalles y calendario](evento-calendario.md). |
 | RF-12 | 2.1, 4.2 | Corroborar que el texto de lluvia de sobres coincide con la versión aprobada. | Texto aprobado en DP-10 y verificado en SSR con una familia sintética. [Detalles y calendario](evento-calendario.md). |
-| RF-13 | 2.1, 4.3 | Verificar pista autorizada, inicio tras interacción, pausa y continuidad de la página si falla el audio. | Inicio, pausa y errores probados con tono ficticio. La pista definitiva y sus derechos de uso siguen pendientes en DP-05. [Movimiento y audio](movimiento-audio.md). |
+| RF-13 | 2.1, 4.3, 7.3 | Verificar la ausencia de música y controles en la versión aprobada por Mario Palma para revisión. | Omisión autorizada el 15/12/2026 según DP-05. Inicio, pausa y errores probados únicamente con tono de demostración. [Movimiento y audio](movimiento-audio.md). |
 | RF-14 | 4.2 | Comprobar cuenta regresiva y estado final con reloj controlado, ICS y Google Calendar coherentes con los datos aprobados. | Contador y descarga ICS habilitados con el inicio real. Google Calendar se comprobó con datos ficticios y se habilita al confirmar la hora final. [Detalles y calendario](evento-calendario.md). |
 | RF-15 | 2.1, 4.2 | Revisar ausencia de historia y correspondencia de los textos presentes con las aprobaciones editoriales. | Ficha editorial y checklist de contenido. |
 | RF-16 | 2.1, 4.2 | Verificar la ausencia de código de vestimenta y de instrucciones de colores reservados. | Checklist de contenido de la invitación. |
