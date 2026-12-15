@@ -165,6 +165,12 @@ Mario Palma autorizó iniciar 7.1 tras integrar 6.3 en `develop` mediante `ad884
 
 Mario Palma solicitó la 7.2 tras aprobar la 7.1 e integrarla en `develop` mediante `c96f0fc`. Rama `feature/fase-7-2-qa-visual`. [Informe visual](qa/visual.md) y [rendimiento](qa/rendimiento.md). El 15 de diciembre de 2026 Mario Palma aprobó la 7.2 y autorizó subir la rama e integrarla en develop. Pendientes dispositivos físicos, lector de pantalla, zoom nativo e INP de campo. Sin despliegue ni inicio de 7.3.
 
+### 15 de diciembre de 2026 · Subfase 7.3 aprobada
+
+Mario Palma autorizó el piloto desde `develop` tras aprobar la 7.2. Rama `feature/fase-7-3-piloto-release` sobre `3070f91`. [Informe RF-01–18](qa/piloto.md) y [lista de aprobación](checklist-release.md). 193 comprobaciones de regresión aprobadas y recorrido de ambas invitaciones locales verificado. El 15 de diciembre de 2026 Mario Palma aprobó la entrega técnica y autorizó subir la rama e integrarla en develop. Quedan pendientes la revisión de los novios y las condiciones de R6. Sin tag, despliegue, importación real, envío ni inicio de la fase 8.
+
+El 15/12/2026 Mario Palma autorizó expresamente publicar sin música (DP-05, RF-13) y conservar la portada sin frase de bienvenida adicional (DP-10, RF-15). Confirmó en la conversación de 7.3 que la estética y los textos siguen pendientes de revisión por Mario Portillo y Dorita España.
+
 ## Cómo registrar una entrega
 
 Añade una entrada por subfase con su estado, rama, base, referencia revisada y entregables. Registra los criterios, comandos y resultados, las decisiones que cambian el alcance, los riesgos y la evidencia correspondiente. Para un RF verificado, indica versión, prueba, resultado y enlace a la evidencia. Registra la aprobación de Mario Palma con fecha y referencia antes de marcar el cierre.

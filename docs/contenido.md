@@ -1,6 +1,6 @@
 # Ficha de decisiones y contenido editorial · Subfase 2.1
 
-**Responsable de revisión y registro:** Mario Palma. **Estado:** entrega documental aprobada el 12 de diciembre de 2026. Las respuestas de los novios y la aprobación de los textos siguen pendientes.
+**Responsable de revisión y registro:** Mario Palma. Entrega documental aprobada el 12 de diciembre de 2026. El [piloto de 7.3](qa/piloto.md) reúne las verificaciones de la versión actual y las decisiones humanas que faltan.
 
 La ficha toma como base la entrevista y las aclaraciones recogidas en el stack v1.0. Ese documento confirma los datos de partida y conserva las contradicciones de la entrevista. El plan v1.0 define qué debe decidirse en esta subfase. [Stack v1.0, §§ 1.1, 2, 5 y 9](Stack_Tecnologico_Invitacion_Boda_Mario_Dorita_v1.0.md) · [Plan v1.0, subfase 2.1](Plan_Implementacion_Boda_Mario_Dorita_v1.0.md#subfase-21--validación-de-requisitos-y-contenido-editorial)
 
@@ -13,12 +13,12 @@ La ficha toma como base la entrevista y las aclaraciones recogidas en el stack v
 | Fecha límite de confirmación | Todo el 5 de enero de 2027. Cierre exclusivo a las 00:00 del 6 en Guatemala. |
 | Asistencia | Cada persona ocupa un pase, incluidos los niños. Solo se comunica la cantidad total. |
 | Canales | Formulario web y WhatsApp. La familia conserva una sola respuesta vigente. |
-| Regalos y música | Lluvia de sobres y música de fondo con control del usuario. Los textos, la pista y el permiso de uso están pendientes. |
+| Regalos y música | Lluvia de sobres y despedida aprobadas. La música se rige por DP-05. |
 | Exclusiones editoriales | Fotografías, galería, historia de la pareja, vestimenta, colores reservados y nombres de padres. |
 
 ## Ficha para responder con los novios
 
-Las casillas están abiertas. Mario coordina la validación y registra el acuerdo, la fecha y la referencia de aprobación en el [registro de decisiones](decisiones-pendientes.md). Los datos operativos sensibles y la lista real se reciben por canal privado.
+Mario coordina la validación y registra el acuerdo, la fecha y la referencia de aprobación en el [registro de decisiones](decisiones-pendientes.md). Los datos operativos sensibles y la lista real se reciben por canal privado.
 
 ### Lugares y horarios
 
@@ -43,17 +43,17 @@ Las casillas están abiertas. Mario coordina la validación y registra el acuerd
 
 | Decisión | Respuesta que debe quedar acordada | Valida |
 | --- | --- | --- |
-| DP-05 · Música | Confirmar título, versión y archivo autorizado. Documentar el permiso para usarlo en la invitación. Si se prefiere publicar sin música, registrar esa aprobación por separado. | Mario con los novios y quien autorice el uso. |
-| DP-10 · Textos | Aprobar o corregir el borrador de bienvenida. Regalos y despedida tienen versión aprobada. | Mario con los novios. |
-| DP-11 · Calendario y contador | Confirmar el inicio y el lugar que aparecerán en el calendario. Aprobar la alternativa de día completo solo si se desea usar antes de contar con un horario. Confirmar el instante real que inicia el contador. | Mario con los novios. |
+| DP-05 · Música | Publicar sin música ni controles de audio. | Mario Palma, 15/12/2026. |
+| DP-10 · Textos | Mantener la portada actual sin frase adicional. Regalos y despedida tienen versión aprobada. | Mario Palma, 15/12/2026. Revisión de los novios pendiente. |
+| DP-11 · Calendario y contador | Inicio y lugar confirmados. ICS y contador habilitados. Google Calendar espera hora final. | Mario Palma. |
 
 ## Textos editoriales
 
-El 13 de diciembre de 2026 Mario Palma aprobó los textos de lluvia de sobres y despedida que siguen. Solo la bienvenida sigue en revisión.
+El 13 de diciembre de 2026 Mario Palma aprobó los textos de lluvia de sobres y despedida que siguen.
 
 ### Bienvenida
 
-> Nos casamos y nos hace mucha ilusión celebrar este día con ustedes.
+La portada mantiene «Nuestra boda», los nombres y la fecha. Se omite el borrador de bienvenida por decisión del 15 de diciembre.
 
 ### Lluvia de sobres
 
@@ -74,7 +74,7 @@ El 13 de diciembre de 2026 Mario Palma aprobó los textos de lluvia de sobres y 
 | Cuenta regresiva | Mientras falte el instante real de inicio en Guatemala. Una entrada de calendario de día completo no resuelve el inicio del contador. DP-02 y DP-11. |
 | RSVP web para invitados | Faltan la lista y los pases validados, la vigencia de los enlaces y la autorización de publicación. DP-03 y DP-12. |
 | RSVP por WhatsApp | Requiere las reglas RSVP aplicables, el número autorizado, el operador designado y el mecanismo protegido para registrar y conciliar respuestas. Abrir el chat no registra la asistencia. DP-04, DP-08 y DP-09. |
-| Música y textos | La pista requiere permiso de uso y los textos requieren aprobación. La omisión de música en producción requiere autorización expresa. DP-05 y DP-10. |
+| Música y textos | Omitir música según DP-05. Falta la revisión de los novios sobre estética y textos. |
 
 ## Marcadores exclusivos de desarrollo
 

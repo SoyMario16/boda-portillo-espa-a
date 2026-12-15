@@ -1,6 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises'
-import { createServer } from 'node:http'
-import { extname, resolve, sep } from 'node:path'
+import { startPreview } from '../../scripts/preview-server'
+import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { format } from 'node:util'
 import { reviewMobile } from './review-mobile'
@@ -44,7 +44,7 @@ let linkB: URL
 let revokedLink: URL
 let invitationA: string
 let invitationB: string
-let server: ReturnType<typeof createServer>
+let server: Awaited<ReturnType<typeof startPreview>>['server']
 // Each browser scenario represents a separate synthetic household. Reloads
 // within one scenario share a client, including all seven visual viewports.
 let household = 70
@@ -75,43 +75,9 @@ test.beforeAll(async () => {
   const moduleUrl = pathToFileURL(resolve('.netlify/v1/functions/ssr/ssr.mjs')).href
   const entry: { default: Handler } = await import(moduleUrl)
   invoke = entry.default
-  const mime = new Map([
-    ['.css', 'text/css'], ['.js', 'text/javascript'], ['.png', 'image/png'],
-    ['.svg', 'image/svg+xml'], ['.woff2', 'font/woff2'], ['.webp', 'image/webp'],
-  ])
-  server = createServer(async (request, outgoing) => {
-    try {
-      const requestUrl = new URL(request.url ?? '/', origin)
-      const file = resolve(dist, `.${decodeURIComponent(requestUrl.pathname)}`)
-      const contentType = mime.get(extname(file))
-      if (contentType && file.startsWith(dist + sep)) {
-        outgoing.writeHead(200, { 'Content-Type': contentType })
-        outgoing.end(await readFile(file))
-        return
-      }
-      const headers = new Headers(Object.entries(request.headers).flatMap(([key, value]) =>
-        typeof value === 'string' ? [[key, value]] : []))
-      // Translate only the exact loopback origin to the configured test site.
-      if (headers.get('origin') === origin) headers.set('origin', new URL(siteUrl!).origin)
-      const chunks: Buffer[] = []
-      if (request.method === 'POST') {
-        for await (const chunk of request) chunks.push(chunk)
-      }
-      const body = chunks.length ? Buffer.concat(chunks) : undefined
-      const response = await invoke(new Request(requestUrl, { method: request.method, headers, body }), {
-        ip: '192.0.2.' + household,
-      })
-      outgoing.writeHead(response.status, Object.fromEntries(response.headers))
-      outgoing.end(Buffer.from(await response.arrayBuffer()))
-    } catch {
-      if (!outgoing.headersSent) outgoing.writeHead(500)
-      outgoing.end()
-    }
-  })
-  await new Promise<void>((ready) => server.listen(0, '127.0.0.1', ready))
-  const address = server.address()
-  if (!address || typeof address === 'string') throw new Error('No se pudo iniciar la vista previa local.')
-  origin = `http://127.0.0.1:${address.port}`
+  const preview = await startPreview(invoke, siteUrl!, () => '192.0.2.' + household)
+  server = preview.server
+  origin = preview.origin
 })
 
 test.afterAll(async () => {
