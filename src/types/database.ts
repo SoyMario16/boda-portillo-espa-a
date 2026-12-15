@@ -70,6 +70,48 @@ export type Database = {
         }
         Relationships: []
       }
+      invitation_operations: {
+        Row: {
+          action: string
+          actor_id: string | null
+          affected: number
+          batch_key: string | null
+          created_at: string
+          event_id: string
+          invitation_id: string | null
+          revision: number
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          affected: number
+          batch_key?: string | null
+          created_at?: string
+          event_id: string
+          invitation_id?: string | null
+          revision: number
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          affected?: number
+          batch_key?: string | null
+          created_at?: string
+          event_id?: string
+          invitation_id?: string | null
+          revision?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'invitation_operations_event_id_fkey'
+            columns: ['event_id']
+            isOneToOne: false
+            referencedRelation: 'events'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       invitations: {
         Row: {
           active: boolean
@@ -247,6 +289,15 @@ export type Database = {
       consume_invitation_access: {
         Args: { p_client_key: string }
         Returns: boolean
+      }
+      manage_invitations: {
+        Args: {
+          p_action: string
+          p_actor: string
+          p_event: string
+          p_input: Json
+        }
+        Returns: Json
       }
       record_whatsapp_rsvp: {
         Args: {

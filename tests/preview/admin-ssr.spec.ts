@@ -34,7 +34,8 @@ test('deniega sesión anónima, flags, alta pública, métodos y orígenes incor
   expect((await call('/admin')).status).toBe(303)
   expect((await call('/admin/login')).status).toBe(200)
   expect((await call('/api/admin/signup')).status).toBe(404)
-  for (const path of ['/api/admin/export', '/api/admin/invitations', '/api/admin/rsvp']) {
+  expect((await call('/api/admin/invitations')).status).toBe(401)
+  for (const path of ['/api/admin/export', '/api/admin/rsvp']) {
     expect((await call(path)).status).toBe(404)
     expect((await call(path, '', new URLSearchParams())).status).toBe(404)
   }
@@ -77,10 +78,16 @@ test('comprueba membresía, evento, cambio de rol, revocación y cierre real de 
       '-v', 'ON_ERROR_STOP=1', '-c', `insert into public.event_admins(event_id,user_id,role)
         values ('${eventId}','${id}','${role}') on conflict(event_id,user_id) do update set role=excluded.role`])
   }
+  const admin = (cookie: string, payload?: object, group?: string) => invoke(new Request(
+    new URL('/api/admin/invitations' + (group ? '/' + group : ''), site), {
+      method: group ? 'PATCH' : payload ? 'POST' : 'GET',
+      headers: { cookie, origin: site, 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+    }), { ip: '192.0.2.62' })
   const login = () => call('/api/admin/login', '', new URLSearchParams({ email, password }))
   try {
     const fixture = await service.from('events').insert([event, other].map(key => ({
       id: key, slug: 'admin-test-' + key, couple_display_name: 'Evento sintético',
+      invitation_expires_at: new Date(Date.now() + 3600000).toISOString(),
     })))
     expect(fixture.error).toBeNull()
     expect((await login()).headers.get('location')).toContain('error=1')
@@ -95,11 +102,49 @@ test('comprueba membresía, evento, cambio de rol, revocación y cierre real de 
     const cookie = values.map(v => v.split(';')[0]).join('; ')
     const status = () => call('/api/admin/session?role=admin&event=' + other, cookie)
     expect(await (await status()).json()).toEqual({ role: 'operator' })
+    expect((await admin(cookie)).status).toBe(403)
+    expect((await admin(cookie, {action:'preview'})).status).toBe(403)
     execFileSync('docker', ['exec', 'supabase_db_boda-portillo-espa-a', 'psql', '-U', 'postgres',
       '-v', 'ON_ERROR_STOP=1', '-c', `delete from public.event_admins where user_id='${id}' and event_id='${event}'`])
     expect((await status()).status).toBe(401)
     assign(event, 'admin')
     expect(await (await status()).json()).toEqual({ role: 'admin' })
+    const source = { csv: 'display_name,reserved_passes\nFamilia ficticia,3\nFamilia B,1' }
+    const preview = () => admin(cookie, { action: 'preview', source })
+    expect((await admin(cookie, { action: 'preview', source: { csv: source.csv + '\nX,0' } })).status).toBe(422)
+    const { ticket } = await (await preview()).json()
+    const issue = () => admin(cookie, { action: 'issue', source, ticket, separate: false })
+    const attempts = await Promise.all([issue(), issue()])
+    expect(attempts.map(r => r.status).sort()).toEqual([201,409])
+    const emission = attempts.find(r => r.status === 201)!
+    expect(emission.headers.get('cache-control')).toBe('private, no-store')
+    const { issued } = await emission.json()
+    expect(issued.length).toBe(2)
+    const before = await (await admin(cookie)).json()
+    expect(before.groups).toHaveLength(2)
+    expect(JSON.stringify(before).includes('/i/')).toBe(false)
+    expect(Object.keys(before.groups[0]).sort()).toEqual(['active','confirmed','id','name','passes'])
+    const repeated = await (await preview()).json()
+    expect(repeated.repeated).toBe(true)
+    expect((await admin(cookie, { action:'issue', source, ticket: repeated.ticket, separate:false })).status).toBe(409)
+    const group = before.groups.find((g: { passes: number }) => g.passes === 3)
+    const rsvp = await service.from('rsvps').insert({ invitation_id: group.id, status:'confirmed', attendee_count:2, source:'web' })
+    expect(rsvp.error).toBeNull()
+    const edit = { action:'edit', name:'Familia nueva', passes:'1', revision:1 }
+    expect((await admin(cookie, edit, group.id)).status).toBe(409)
+    expect((await admin(cookie, { ...edit, passes:'2' }, group.id)).status).toBe(200)
+    const open = async (url: string) => (await invoke(new Request(url), {ip:'192.0.2.63'})).status
+    expect(await open(issued[0].url)).toBe(200)
+    expect((await admin(cookie, { action:'revoke', revision:2, confirmed:true }, group.id)).status).toBe(200)
+    expect(await open(issued[0].url)).toBe(404)
+    const rotate = { action:'reissue', revision:3, confirmed:true }
+    const replacement = await admin(cookie, rotate, group.id)
+    expect(replacement.status).toBe(200)
+    expect(await open((await replacement.json()).url)).toBe(200)
+    expect(await open(issued[0].url)).toBe(404)
+    expect((await admin(cookie, rotate, group.id)).status).toBe(409)
+    expect((await service.from('rsvps').select('attendee_count,version').eq('invitation_id',group.id).single()).data)
+      .toEqual({ attendee_count:2, version:1 })
     const panel = await call('/admin', cookie)
     expect(panel.status).toBe(200)
     expect((await panel.text()).includes(email)).toBe(false)

@@ -14,7 +14,7 @@ La [ficha de contenido de 2.1](contenido.md) reúne las preguntas para resolver 
 | RF-06 | Usar la lista de invitados y pases. | Disponibilidad declarada, archivo pendiente | La entrevista declara que existe una lista. Falta recibirla, validar cupos y acordar custodia. DP-03. |
 | RF-07 | Recibir RSVP por formulario y por WhatsApp. | Confirmado, operación pendiente | Una sola respuesta vigente. Abrir WhatsApp no registra un RSVP. Falta validar número, operador, cambios y conflictos. DP-04 y DP-08. |
 | RF-08 | Cerrar el RSVP el 05/01/2027. | Fecha confirmada, hora pendiente | El corte se aplica en el servidor. La hora exacta y las excepciones requieren aprobación. DP-07 y DP-08. |
-| RF-09 | Permitir la asistencia de niños. | Confirmado, cómputo pendiente | La forma en que los niños consumen pases sigue abierta. DP-06. |
+| RF-09 | Permitir la asistencia de niños. | Confirmado | Cada niño ocupa un pase, igual que un adulto. DP-06. |
 | RF-10 | Publicar la ubicación aprobada de ceremonia y recepción. | Contradicción pendiente | Se indicó Salón Los Abuelos para ambas y se respondió que se celebran en lugares distintos. DP-01. |
 | RF-11 | Mostrar los horarios aprobados. | Pendiente | Las 18:00 son un dato de entrevista cuya actividad se desconoce. DP-02. |
 | RF-12 | Informar sobre la lluvia de sobres. | Confirmado, texto pendiente | El borrador de 2.1 requiere aprobación editorial. DP-10. |

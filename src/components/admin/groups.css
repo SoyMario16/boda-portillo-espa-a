@@ -1,0 +1,28 @@
+.manager { margin-top: 1rem; overflow-wrap: anywhere; }
+.manager fieldset { min-width: 0; }
+.manager section { padding: 1.4rem 0; border-top: 1px solid var(--color-champagne); }
+.manager h2 { font: 500 1.7rem/1.25 var(--font-display); margin-bottom: 1rem; }
+.manager h3 { font-weight: 600; }
+.manager .tools, .manager form { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.manager form { margin: 1rem 0; }
+main .manager label { flex: 1 1 13rem; min-width: 0; margin-top: 0; }
+main .manager label:has(input[type=number]) { flex: 0 1 7rem; }
+#groups .manager button { margin: .4rem .5rem .4rem 0; width: auto; padding-inline: 1.25rem; }
+#groups .manager :is(form, .tools) button { margin: 0; }
+main .manager .light, main .manager [aria-pressed=false] { background: transparent; color: var(--color-ink); }
+main .manager button:hover { color: white; background: #392d20; }
+main .manager button:disabled { opacity: .55; cursor: default; }
+main .manager input[type=checkbox] { width: 1.2rem; min-height: 1.2rem; vertical-align: middle; margin: 0 .5rem 0 0; }
+main .manager input[type=search] { flex: 1; min-width: 10rem; }
+.manager .review { background: #f1e9dd; padding: 1.25rem; margin-top: 1rem; }
+.manager ol, .manager [role=alert] { max-height: 14rem; overflow: auto; white-space: pre-line; }
+.manager ol { list-style: decimal inside; margin-block: 1rem; }
+.manager details { border-bottom: 1px solid var(--color-champagne); padding-block: .75rem; }
+.manager summary { cursor: pointer; padding-block: .5rem; }
+.manager [role=status]:not(:empty), .manager [role=alert] { padding: .75rem; background: #f1e9dd; }
+@media (max-width: 38rem) {
+  .manager form { display: grid; grid-template-columns: minmax(0, 1fr); }
+  #groups .manager button { padding-inline: .8rem; }
+  #groups .tools button { flex: 1; }
+  body:has(.manager) { padding: .5rem; }
+}
