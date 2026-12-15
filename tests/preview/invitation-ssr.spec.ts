@@ -3,6 +3,7 @@ import { createServer } from 'node:http'
 import { extname, resolve, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { format } from 'node:util'
+import { reviewMobile } from './review-mobile'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { createClient } from '@supabase/supabase-js'
@@ -44,6 +45,10 @@ let revokedLink: URL
 let invitationA: string
 let invitationB: string
 let server: ReturnType<typeof createServer>
+// Each browser scenario represents a separate synthetic household. Reloads
+// within one scenario share a client, including all seven visual viewports.
+let household = 70
+test.beforeEach(() => { household++ })
 
 test.beforeAll(async () => {
   const { error } = await client.from('events').insert({
@@ -94,7 +99,7 @@ test.beforeAll(async () => {
       }
       const body = chunks.length ? Buffer.concat(chunks) : undefined
       const response = await invoke(new Request(requestUrl, { method: request.method, headers, body }), {
-        ip: request.socket.remoteAddress,
+        ip: '192.0.2.' + household,
       })
       outgoing.writeHead(response.status, Object.fromEntries(response.headers))
       outgoing.end(Buffer.from(await response.arrayBuffer()))
@@ -128,6 +133,24 @@ async function invitationState() {
   if (invitations.error || rsvps.error || history.error) throw new Error('No se pudo verificar el estado de RSVP.')
   return { invitations: invitations.data, rsvps: rsvps.data, history: history.data }
 }
+
+test('QA móvil con RSVP abierto, texto largo y navegación por teclado', async ({ page }) => {
+  test.setTimeout(240000)
+  const group = await service.issue({ displayName: 'Familia de prueba con apellidos extensos ' + 'Apellido'.repeat(4), reservedPasses: 4 })
+  const change = async (open: boolean) => {
+    const { error } = await client.from('events').update({
+      web_rsvp_policy: open ? 'editable' : 'disabled',
+      rsvp_deadline_at: new Date(Date.now() + (open ? 1800000 : -3600000)).toISOString(),
+    }).eq('id', eventId!)
+    expect(error).toBeNull()
+  }
+  await change(true)
+  try {
+    await reviewMobile(page, origin + new URL(group.url).pathname)
+  } finally {
+    await change(false)
+  }
+})
 
 test('alterna enlaces, recarga en el mismo navegador y mantiene la portada genérica', async ({ page }) => {
   const externalRequests: string[] = []

@@ -1,5 +1,22 @@
 import { expect, test } from '@playwright/test'
 
+test('el contador se detiene en segundo plano y se sincroniza al volver', async ({ page }) => {
+  await page.clock.install({ time: new Date('2030-02-02T23:58:30Z') })
+  await page.goto('/__evento')
+  const seconds = page.locator('.countdown-units dd').last()
+  await expect(seconds).toBeVisible()
+  const visibility = (hidden: boolean) => page.evaluate(value => {
+    Object.defineProperty(document, 'hidden', { configurable: true, value })
+    document.dispatchEvent(new Event('visibilitychange'))
+  }, hidden)
+  await visibility(true)
+  const before = Number(await seconds.textContent())
+  await page.clock.runFor(5000)
+  await expect(seconds).toHaveText(String(before))
+  await visibility(false)
+  await expect(seconds).toHaveText(String(before - 5))
+})
+
 test('la demostración usa la hora de Guatemala y llega a cero sin mostrar números negativos', async ({ page }) => {
   await page.clock.install({ time: new Date('2030-02-02T23:58:00Z') })
   await page.goto('/__evento')

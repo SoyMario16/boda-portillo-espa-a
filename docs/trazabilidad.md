@@ -1,5 +1,7 @@
 # Trazabilidad de requisitos y pruebas
 
+**7.2 · 14 de diciembre de 2026.** RF-03–04 y RF-10–14 revisados sobre `c96f0fc`. [Recorrido, dispositivos y evidencias](qa/visual.md) y [medición móvil](qa/rendimiento.md). DP-01, DP-02, DP-10, DP-11 y DP-13 determinan el contenido y diseño vigentes. Audio real pendiente de DP-05.
+
 **7.1 · 14 de diciembre de 2026.** [Matriz de seguridad y concurrencia](qa/seguridad.md) para RF-05–09 y RF-18 sobre `ad8849e`. El resultado local cubre PostgreSQL, RLS, navegador y la función compilada. El flujo Calidad se ejecuta al integrar en develop. Quedan pendientes las verificaciones alojadas.
 
 **Revisión visual de 4.1–4.3 · 14 de diciembre de 2026.** Base `234b7dd`. La [auditoría](design/auditoria-visual-fase-4.md) revisa RF-01–05 y RF-10–17 y conserva los resultados históricos. La [evidencia y las propuestas](../artifacts/visual-review/phase-4/report.md) distinguen la invitación sintética privada de las muestras de regalos y audio de desarrollo. Mario Palma aprobó la [implementación de Timeless Romance](../artifacts/visual-review/phase-4/final-report.md) para integrar en `develop`. [Cierre de la fase 4](registro-subfases.md).

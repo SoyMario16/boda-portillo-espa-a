@@ -31,7 +31,11 @@ const env = {
   INVITATION_RATE_LIMIT_SECRET: randomBytes(32).toString('base64url'),
   INVITATION_DELIVERY_KEY: randomBytes(32).toString('base64url'),
 }
-npm([...cli, 'test', 'db'])
-npm(['exec', '--offline', '--', 'vitest', 'run', '--config', 'vitest.integration.config.ts'], env)
+const visual = process.argv.includes('--visual')
+if (!visual) {
+  npm([...cli, 'test', 'db'])
+  npm(['exec', '--offline', '--', 'vitest', 'run', '--config', 'vitest.integration.config.ts'], env)
+}
 npm(['run', 'build'], env)
-npm(['exec', '--offline', '--', 'playwright', 'test', '--config', 'playwright.invitation.config.ts'], env)
+npm(['exec', '--offline', '--', 'playwright', 'test', '--config', 'playwright.invitation.config.ts',
+  ...(visual ? ['--grep', 'QA móvil'] : [])], { ...env, VISUAL_REPORT: visual ? '1' : '0' })

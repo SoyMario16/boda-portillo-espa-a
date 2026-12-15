@@ -87,14 +87,14 @@ const format = (options: Intl.DateTimeFormatOptions) =>
   .date-actions time { display: grid; gap: 1.25rem; }
   .date-actions .script { font-size: clamp(2.9rem,12vw,5rem); }
   .calendar-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
-  [data-countdown-start] { width: min(100%,34rem); min-height: 5rem; display: grid; align-content: center; }
+  [data-countdown-start] { width: min(100%,34rem); min-height: 5rem; display: grid; align-content: center; container-type: inline-size; }
   :global(.countdown-units) {
     display: grid;
     grid-template-columns: repeat(4, minmax(0,1fr));
     font-variant-numeric: tabular-nums;
   }
   :global(.countdown-units > div) { display: grid; position: relative; gap: .5rem; }
-  :global(.countdown-units dt) { font-size: clamp(.68rem,2.8vw,.86rem); text-transform: uppercase; letter-spacing: .06em; }
+  :global(.countdown-units dt) { font-size: clamp(.75rem,2.8vw,.86rem); text-transform: uppercase; letter-spacing: .06em; }
   :global(.timer-toggle) {
     display: inline-block;
     cursor: pointer;
@@ -116,6 +116,11 @@ const format = (options: Intl.DateTimeFormatOptions) =>
     top: 30%;
     left: 0;
     transform: translateX(-50%) rotate(45deg);
+  }
+  @container (width < 18rem) {
+    :global(.countdown-units) { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: .75rem; }
+    :global(.countdown-units div:nth-child(3)::before) { display: none; }
+    :global(.countdown-units dt) { font-size: .68rem; letter-spacing: normal; }
   }
   .activities { display: grid; padding: .65rem; gap: 1rem; background: linear-gradient(#fffcf4,transparent 40%),var(--grain); }
   .activity {

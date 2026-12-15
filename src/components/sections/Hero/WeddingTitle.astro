@@ -32,6 +32,10 @@ import Monogram from '../../ui/Monogram.astro';
     overflow-wrap: anywhere;
   }
   h1:focus-visible { outline: 2px solid transparent; }
+  h1:focus-visible .amp::before, h1:focus-visible .amp::after {
+    height: 3px;
+    background: var(--bronze);
+  }
   .name, .name span { display: block; }
   .name span {
     margin-top: .5rem;

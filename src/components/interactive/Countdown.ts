@@ -14,8 +14,16 @@ export default function Countdown({ start }: { start: number }) {
       if (!next.total && interval !== undefined) window.clearInterval(interval)
       return next.total
     }
-    if (update()) interval = window.setInterval(update, 1000)
-    return () => window.clearInterval(interval)
+    const sync = () => {
+      window.clearInterval(interval)
+      if (!document.hidden && update()) interval = window.setInterval(update, 1000)
+    }
+    sync()
+    document.addEventListener('visibilitychange', sync)
+    return () => {
+      document.removeEventListener('visibilitychange', sync)
+      window.clearInterval(interval)
+    }
   }, [start, paused])
 
   if (!remaining.total) return createElement('p', { role: 'status' }, 'Llegó el gran día.')
