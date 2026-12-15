@@ -157,6 +157,10 @@ Mario Palma solicitó la 6.3 tras aprobar la 6.2. Rama `feature/fase-6-3-asisten
 - Mario Palma actualizó DP-09 durante la revisión de 6.3. [ADR-004](adr/004-administrador-unico.md) sustituye la separación de roles. Se comprobó que una membresía operator no inicia sesión ni obtiene datos ni registra cambios. No se promovieron cuentas. Mario Palma aprobó el 14 de diciembre de 2026 la subfase 6.3, incluido el CSV general, y autorizó el commit, la publicación de la rama y el merge a `develop`.
 - Mario Palma solicitó una entrega general y aprobó cifrado en servidor con reemisión inicial confirmada. [ADR-005](adr/005-entrega-general.md). Se actualizó el panel, la configuración de entorno, el servicio, el repositorio y el CSV. Se añadió el módulo de cifrado y se aplicó `20261214070000_private_delivery.sql` en local. Sin dependencias nuevas. La vista previa de cinco grupos se canceló sin reemitir. En un evento sintético separado se descargaron dos archivos idénticos de cuatro grupos tras recargar. Las pruebas cubren también revocación, cambios de clave, confirmación obsoleta y preservación del RSVP. Pendientes la configuración y respaldo de la clave en el entorno autorizado y la comprobación del dominio público.
 
+### 14 de diciembre de 2026 · Subfase 7.1 aprobada
+
+Mario Palma autorizó iniciar 7.1 tras integrar 6.3 en `develop` mediante `ad8849e`. Rama `feature/fase-7-1-pruebas-seguridad`. [Informe y matriz de pruebas](qa/seguridad.md) para RF-05–09 y RF-18. Mario Palma aprobó la subfase y autorizó subir la rama e integrarla en develop. La validación alojada sigue pendiente. Se mantienen abiertas DP-03, DP-04 y DP-12. Sin despliegue ni inicio de 7.2.
+
 ## Cómo registrar una entrega
 
 Añade una entrada por subfase con su estado, rama, base, referencia revisada y entregables. Registra los criterios, comandos y resultados, las decisiones que cambian el alcance, los riesgos y la evidencia correspondiente. Para un RF verificado, indica versión, prueba, resultado y enlace a la evidencia. Registra la aprobación de Mario Palma con fecha y referencia antes de marcar el cierre.

@@ -13,7 +13,8 @@
     "check": "astro check",
     "build": "astro build",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:private": "node scripts/test-private.mjs"
   },
   "dependencies": {
     "@astrojs/netlify": "8.2.15",
@@ -46,5 +47,8 @@
     "svgo": "4.1.0",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
+  },
+  "overrides": {
+    "tar": "8.0.2"
   }
 }

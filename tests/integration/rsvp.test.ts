@@ -48,6 +48,24 @@ it('serializa duplicados y ediciones diferentes con la misma versión', async ()
   expect(await history()).toHaveLength(2)
 })
 
+it('aísla reintentos simultáneos de dos eventos con cupos y tokens cruzados', async () => {
+  const [a, b] = await Promise.all([fixture(), fixture()])
+  const cross = (eventId: string, tokenHash: string) => repo.submit({
+    eventId, tokenHash, status: 'confirmed', attendeeCount: 2, expectedVersion: 0,
+  })
+  const results = await Promise.all(Array.from({ length: 4 }, () => Promise.all([
+    a.write(4), b.write(1), a.write(5), cross(a.id, b.tokenHash), cross(b.id, a.tokenHash),
+  ])))
+  for (const row of results) {
+    expect(row).toMatchObject([
+      { attendeeCount: 4, version: 1 }, { attendeeCount: 1, version: 1 },
+      'capacity', 'invalid', 'invalid',
+    ])
+  }
+  expect(await a.history()).toEqual([{ old_count: null, new_count: 4, source: 'web' }])
+  expect(await b.history()).toEqual([{ old_count: null, new_count: 1, source: 'web' }])
+})
+
 it('serializa reducción de pases y confirmación', async () => {
   const { write, invitationId, history } = await fixture()
   const [answer, reduction] = await Promise.all([
