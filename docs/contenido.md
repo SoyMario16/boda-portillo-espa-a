@@ -22,9 +22,9 @@ Mario coordina la validación y registra el acuerdo, la fecha y la referencia de
 
 ### Lugares y horarios
 
-**Confirmación del 13 de diciembre de 2026.** Mario Palma confirmó una única celebración el 16 de enero de 2027 a las 18:00 en Balneario Atulapa, Aldea Atulapa, Esquipulas, Chiquimula. Esta confirmación sustituye las ubicaciones y actividades planteadas en la entrevista. La hora final queda pendiente. [Mapa confirmado](https://maps.app.goo.gl/sy5NQehZ2EcwDmUq7).
+**Actualización del 15 de diciembre de 2026.** Mario Palma confirmó una única celebración el 16 de enero de 2027 a las 18:00 en Salón Los Abuelos, Aldea Atulapa, Esquipulas. Esta confirmación sustituye las ubicaciones y actividades planteadas en la entrevista. La hora final queda pendiente. [Mapa confirmado](https://maps.app.goo.gl/sy5NQehZ2EcwDmUq7).
 
-- [x] **DP-01 · Lugar.** Balneario Atulapa.
+- [x] **DP-01 · Lugar.** Salón Los Abuelos.
 - [x] **DP-02 · Inicio.** 18:00 en `America/Guatemala`.
 
 ### Confirmaciones y operación
@@ -32,7 +32,7 @@ Mario coordina la validación y registra el acuerdo, la fecha y la referencia de
 | Decisión | Respuesta que debe quedar acordada | Valida |
 | --- | --- | --- |
 | DP-03 · Lista y pases | Identificar al custodio, el canal privado y la versión aprobada de la lista. Confirmar que incluye el nombre de presentación y la cantidad de pases por grupo, y conciliar los totales al recibirla. | Mario con los novios y el custodio designado. |
-| DP-04 · WhatsApp | Número autorizado por canal privado. Pendiente comprobar destino y acceso antes de publicación. | Mario Portillo recibirá y registrará las respuestas. |
+| DP-04 · WhatsApp | Número autorizado por canal privado. Pendiente comprobar destino y acceso antes de publicación. | Dorita España recibirá las confirmaciones. Se mantiene el registro manual asignado a Mario Portillo hasta nueva indicación. |
 | DP-06 · Niños y pases | Cada niño ocupa un pase. | Aprobado por Mario el 14/12/2026. |
 | DP-07 · Hora de corte | 06/01/2027 a las 00:00 de Guatemala, instante excluido. | Aprobado por Mario el 14/12/2026. |
 | DP-08 · Cambios y conflictos | Edición web hasta el cierre. El operador verifica discrepancias con el grupo y requiere confirmación explícita antes del cierre para sustituir una respuesta. | Aprobado por Mario Palma el 14/12/2026. |
@@ -53,11 +53,13 @@ El 13 de diciembre de 2026 Mario Palma aprobó los textos de lluvia de sobres y 
 
 ### Bienvenida
 
-La portada mantiene «Nuestra boda», los nombres y la fecha. Se omite el borrador de bienvenida por decisión del 15 de diciembre.
+La portada muestra «Nuestra boda» y los nombres. La dedicatoria muestra solo el nombre del destinatario. La fecha se conserva en «El gran día» y los pases en «Tu asistencia».
+
+> Agradecemos confirmar tu asistencia antes del 05 de enero 2027
 
 ### Lluvia de sobres
 
-> Compartir este día con ustedes es nuestro mejor regalo. Si desean tener un detalle con nosotros, habrá una lluvia de sobres.
+> Nos sentimos bendecidos de tener familiares y amigos como tú. Agradeceremos tu detalle en un sobre.
 
 ### Despedida
 
@@ -69,7 +71,7 @@ La portada mantiene «Nuestra boda», los nombres y la fecha. Se omite el borrad
 
 | Función | Cuándo queda bloqueada y cómo se habilita |
 | --- | --- |
-| Detalles del evento y Maps | La celebración, las 18:00 y el enlace al Balneario Atulapa están confirmados en DP-01 y DP-02. |
+| Detalles del evento y Maps | La celebración, las 18:00 y el enlace de Maps para la celebración están confirmados en DP-01 y DP-02. |
 | Calendario con hora | Mientras falte el inicio real o la ubicación aplicable. El archivo ICS y el enlace de Google Calendar deben coincidir con los datos aprobados. La hora final se incluye únicamente si fue confirmada. Un evento de día completo requiere aprobación específica y usa únicamente datos validados. DP-01, DP-02 y DP-11. |
 | Cuenta regresiva | Mientras falte el instante real de inicio en Guatemala. Una entrada de calendario de día completo no resuelve el inicio del contador. DP-02 y DP-11. |
 | RSVP web para invitados | Faltan la lista y los pases validados, la vigencia de los enlaces y la autorización de publicación. DP-03 y DP-12. |
