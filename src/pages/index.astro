@@ -1,10 +1,12 @@
 ---
 import StackCheck from '../components/StackCheck';
+import { EXPECTED_SUPABASE_ORIGIN } from 'astro:env/server';
 import InvitationMetadata from '../components/InvitationMetadata.astro';
 import '../styles/global.css';
 
 // Ejercita el renderizado bajo demanda y el empaquetado del adaptador.
 export const prerender = false;
+const title = EXPECTED_SUPABASE_ORIGIN ? 'Invitación de boda' : 'Verificación técnica';
 ---
 
 <!doctype html>
@@ -12,13 +14,16 @@ export const prerender = false;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Verificación técnica</title>
+    <title>{title}</title>
+    <meta name="robots" content="noindex, nofollow" />
     <InvitationMetadata />
   </head>
   <body>
     <main class="mx-auto max-w-xl p-6">
-      <h1 class="mb-4 text-2xl font-semibold">Verificación técnica</h1>
-      <StackCheck client:load />
+      <h1 class="mb-4 text-2xl font-semibold">{title}</h1>
+      {EXPECTED_SUPABASE_ORIGIN
+        ? <p>Para ver tu invitación, abre el enlace privado que recibiste.</p>
+        : <StackCheck client:load />}
     </main>
   </body>
 </html>

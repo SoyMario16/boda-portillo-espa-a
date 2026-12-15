@@ -1,6 +1,5 @@
 [build]
-  command = "npm run build"
+  command = "node scripts/netlify-build.mjs"
   publish = "dist"
 
-# Configurar las futuras credenciales de Functions por contexto en Netlify.
-# Deploy Previews y Branch Deploys solo reciben credenciales de pruebas.
+# Solo configuración pública en Builds. Ver docs/deploy.md para los ámbitos.

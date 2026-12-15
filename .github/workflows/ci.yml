@@ -33,4 +33,8 @@ jobs:
         run: npm exec --offline -- supabase start -x realtime,storage-api,imgproxy,mailpit,studio,edge-runtime,logflare,vector,supavisor > /dev/null
       - name: PostgreSQL, integración, compilación y SSR privado
         run: npm run test:private
+      - name: Restauración aislada con datos sintéticos
+        run: node scripts/rehearse-recovery.mjs
+      - name: Separación de entornos en la función compilada
+        run: node scripts/check-deployment.mjs
       - run: npm audit --audit-level=high
