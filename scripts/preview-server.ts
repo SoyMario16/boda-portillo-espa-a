@@ -9,7 +9,7 @@ export async function startPreview(invoke: Handler, siteUrl: string, addressForR
   let origin: string
   const mime = new Map([
     ['.css', 'text/css'], ['.js', 'text/javascript'], ['.png', 'image/png'],
-    ['.svg', 'image/svg+xml'], ['.woff2', 'font/woff2'], ['.webp', 'image/webp'],
+    ['.svg', 'image/svg+xml'], ['.woff2', 'font/woff2'], ['.webp', 'image/webp'], ['.mp3', 'audio/mpeg'],
   ])
   const server = createServer(async (request, outgoing) => {
     try {

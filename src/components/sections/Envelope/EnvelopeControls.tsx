@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { setupMusic } from '../../interactive/AudioControl'
 
 type Props = { envelope: HTMLElement; heading: HTMLElement; skip: HTMLAnchorElement }
 
@@ -35,6 +36,8 @@ export default function EnvelopeControls({ envelope, heading, skip }: Props) {
 
   function open() {
     if (cancel.current) return
+    // Keep play() in the original gesture, before motion or asynchronous imports.
+    setupMusic()?.play()
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return reveal()
     setOpening(true)
     let stop: (() => void) | undefined

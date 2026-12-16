@@ -12,7 +12,7 @@ const client = createClient(SUPABASE_URL, SUPABASE_SECRET_KEY, {
 const { default: invoke } = await import('../.netlify/v1/functions/ssr/ssr.mjs')
 const event = await client.from('events').insert({
   id, slug: 'piloto-' + id, couple_display_name: 'Piloto sintético', web_rsvp_policy: 'editable',
-  starts_at: '2027-01-17T00:00:00Z', rsvp_deadline_at: '2027-01-06T06:00:00Z',
+  starts_at: '2027-01-17T00:30:00Z', rsvp_deadline_at: '2027-01-06T06:00:00Z',
   // Fixture only. Production expiry still needs DP-12.
   invitation_expires_at: '2027-01-18T06:00:00Z',
 })

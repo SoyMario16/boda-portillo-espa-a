@@ -12,7 +12,7 @@ El enlace wa.me contiene el número y un único parámetro de texto con el grupo
 
 ## Procedimiento aprobado
 
-Mario Portillo recibe y registra las respuestas. Cada niño ocupa un pase. Se acepta todo el 5 de enero de 2027 en Guatemala. El 6 a las 00:00 ya está cerrado, incluso para discrepancias pendientes.
+Dorita España recibe los mensajes y Mario Palma registra las respuestas. Cada niño ocupa un pase. Se acepta todo el 5 de enero de 2027 en Guatemala. El 6 a las 00:00 ya está cerrado, incluso para discrepancias pendientes.
 
 1. Identifica el evento y grupo por el contacto conocido. El borrador es editable. Si hay homónimos o dudas, aclara la identidad y el total con el grupo antes de registrar. Nunca solicites el enlace privado.
 2. Consulta cupo y versión vigentes. Registra con `record`. Una coincidencia conserva el canal y la versión originales. Una diferencia con la respuesta vigente devuelve `review_required`. Solo la fila de `rsvps` cuenta para asistencia.

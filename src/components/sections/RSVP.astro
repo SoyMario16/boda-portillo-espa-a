@@ -21,7 +21,7 @@ const datePart = (options: Intl.DateTimeFormatOptions) =>
     <Engraving motif="flourish" />
     <h2 id="titulo-rsvp" class="script">Tu asistencia</h2>
     <p class="guest">{displayName}</p>
-    <p class="rubric">{reservedPasses} {reservedPasses === 1 ? 'pase reservado' : 'pases reservados'}</p>
+    <p class="rubric">Hemos reservado {reservedPasses} {reservedPasses === 1 ? 'espacio' : 'espacios'} para ti.</p>
     {reply.mode === 'open' && deadline && <p>{midnight
       ? `Agradecemos confirmar tu asistencia antes del ${datePart({ day: '2-digit' })} de ${datePart({ month: 'long' })} ${datePart({ year: 'numeric' })}`
       : `Agradecemos confirmar tu asistencia antes del ${deadline.toLocaleString('es-GT', { timeZone: eventTimeZone, dateStyle: 'long', timeStyle: 'short' })}`}</p>}
@@ -82,7 +82,7 @@ const datePart = (options: Intl.DateTimeFormatOptions) =>
   }
   .response-paper :global(svg) { margin: auto; }
   .guest { font: italic 400 clamp(1.35rem,5vw,1.8rem)/1.25 var(--font-display); margin: 1.25rem 0 .5rem; }
-  .rubric { margin-bottom: .7rem; }
+  .rubric { margin-bottom: .7rem; text-wrap: balance; }
   .response-paper :global(.reply-summary) {
     margin: 1rem auto;
     padding-block: .7rem;

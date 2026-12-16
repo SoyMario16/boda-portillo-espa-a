@@ -2,11 +2,11 @@
 
 La invitación mantiene el título «El gran día» y la filigrana del cierre visibles en el HTML. Al acercarse a los pases o a los detalles se carga un módulo local con ScrollTrigger, SplitText y DrawSVG. Anima la entrada de los pases, el título, los grabados, el monograma de cierre y la firma una vez por recorrido. El desplazamiento es nativo. Cambiar a movimiento reducido o salir de la página revierte las animaciones y restaura el marcado. [SplitText](https://gsap.com/docs/v3/Plugins/SplitText/) · [DrawSVG](https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/)
 
-El reproductor usa HTMLAudioElement. La fuente se asigna al pulsar «Reproducir audio» y el control alterna reproducción y pausa. Si el navegador rechaza la reproducción o el archivo falla, muestra un mensaje y permite continuar la lectura. La ruta privada solo admite audio local de su propio origen. [HTMLMediaElement.play()](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play)
+El reproductor usa HTMLAudioElement. «Abrir invitación» inicia la reproducción en bucle dentro del gesto de apertura, incluso con movimiento reducido. «Omitir apertura» deja la música en silencio. El botón inferior derecho permite pausar y reanudar desde el mismo punto. Si el navegador bloquea la pista o falla la descarga, el invitado puede reintentar o seguir leyendo. [HTMLMediaElement.play()](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play)
 
-## Pista pendiente
+## Pista autorizada
 
-DP-05 sigue abierto. Para habilitar el reproductor en la invitación, registra la autorización, coloca el archivo local autorizado en `public/audio/` y configura su título y ruta en `src/config/music.ts`. La vista `/__movimiento` ofrece un tono sintético para comprobar los controles durante el desarrollo.
+Mario Palma confirmó el permiso de uso web el 16/12/2026 (DP-05). El recurso estático `public/audio/cancion.mp3` pesa 531 688 bytes y se sirve desde el propio sitio. Su URL es pública y no contiene datos de invitados. El navegador recibe la fuente tras el primer gesto de reproducción. La vista de desarrollo `/__movimiento` conserva el tono sintético para ensayar fallos.
 
 ## Verificación
 
