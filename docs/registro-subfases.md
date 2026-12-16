@@ -185,6 +185,50 @@ Rama fix/ajustes-invitacion-antes-8-2 desde 7cd1093. Mario Palma pidió ajustar 
 
 Se verificaron los dos enlaces de prueba en el [borrador actualizado](https://app.netlify.com/projects/boda-md-pruebas-81/deploys/6b21c8ce13e7d059421ce90d), incluidos el texto exacto del plazo, los cupos en asistencia y el destino de WhatsApp sin enviar mensajes. npm run check, npm test, npm run test:e2e y npm run test:private pasaron con 196 pruebas. La primera ejecución SSR falló por un espacio supuesto entre nombre y flecha. Se corrigió la aserción y se repitió la batería privada completa. Sin dependencias ni migraciones nuevas.
 
+## 8.2 · Carga, emisión y entrega · 15/12/2026
+
+Preparación técnica en revisión por Mario Palma. Rama `feature/fase-8-2-entrega` desde `develop` en `71b227b`, con 8.1 y el ajuste editorial aprobados. RF-05 a RF-07 y RF-18. Sin cambios de arquitectura, dependencias, migraciones, permisos ni despliegues.
+
+Mario Palma facilitó el Excel. Se comprobó en privado la correspondencia fila por fila del CSV y se ejecutó el validador local sin errores. Mario Palma resolvió la discrepancia con el resumen al confirmar los cupos de la hoja de detalle. La nueva validación local coincidió con los 47 grupos y 127 pases aprobados. Entregará personalmente el CSV a los novios, registrará las respuestas recibidas por Dorita España y les enviará el listado de confirmados. Ninguna de estas decisiones autoriza la carga en producción.
+
+| Criterio del plan | Evidencia y estado |
+| --- | --- |
+| Filas resueltas y totales conciliados | [Validador](../scripts/validar-entrega.ts), [pruebas](../tests/unit/entrega.test.ts) y [emisión local](../tests/preview/admin-ssr.spec.ts) con dos grupos sintéticos, cuatro pases y dos enlaces. Pendientes la carga real y su conciliación. |
+| Entrega confidencial y respaldo | [Procedimiento](entrega.md) y exclusiones de Git verificadas para los cuatro nombres de archivo. Pendientes custodia, respaldo cifrado recuperable y entrega personal. El CSV en claro permite abrir todas las invitaciones. |
+| Piloto y recepción confirmados | Probados en local los destinos individuales, metadatos genéricos, formulario y conciliación. Pendientes piloto autorizado, contacto de soporte definitivo, recepción y aprobación del reparto por los novios. |
+
+Se crearon la guía de entrega, el validador, sus pruebas unitarias y el [ejemplo sintético](../tests/fixtures/grupos-sinteticos-8-2.csv). Se ampliaron la prueba SSR administrativa, `.gitignore` y los documentos de operación, contenido, decisiones, requisitos, trazabilidad, registro y [control de salida](checklist-release.md).
+
+El comando de ejemplo de la guía confirmó dos grupos y cuatro pases. `npm run check` terminó sin errores ni advertencias, con una sugerencia previa de fase 4. `npm test` pasó 39 pruebas. `npm run test:private` pasó 122 SQL, 11 de integración, compilación Astro y 15 SSR. El primer intento SSR perdió un módulo generado al coincidir con la comprobación de Astro. Se repitió la batería completa por separado. `npm run test:e2e` pasó 12 pruebas. Total de 199 pruebas aprobadas. `git diff --check` y `git check-ignore` correctos.
+
+Sin datos reales en el repositorio. Producción, importación, piloto real, distribución y envío de mensajes sin ejecutar por falta de insumos y autorizaciones específicas. R6 sigue pendiente. La revisión técnica no cierra 8.2 ni inicia 8.3, cierre de RSVP, reporte y retiro de información.
+
+## Ajustes de invitación durante la pausa de 8.2 · 16/12/2026
+
+Mario Palma solicitó cambiar el inicio al 16 de enero de 2027 a las 18:30 en Guatemala. Se actualizaron la celebración, la cuenta regresiva, el calendario y el piloto local. «Tu asistencia» indica los espacios del grupo en singular o plural. Cupos y cierre de RSVP sin cambios.
+
+En la rama de 8.2 pasaron las 199 pruebas de las mismas cuatro baterías, incluida la compilación. La primera comprobación del piloto encontró la versión anterior en memoria. Tras reiniciar el servidor local, `node scripts/check-pilot.mjs` verificó las vistas de uno y cuatro espacios y el calendario. Sin cambios de dependencias, migraciones, datos reales ni entornos remotos. Pendiente revisión.
+
+Mario Palma aprobó los ajustes el 16/12/2026 y autorizó actualizar únicamente el [borrador de Netlify](https://app.netlify.com/projects/boda-md-pruebas-81/deploys/6b22cc1765808f445d34d502). Se verificaron las 18:30, el contador visible y los mensajes de dos y cuatro espacios en los dos grupos sintéticos existentes. Calendario con inicio a las 00:30 UTC del 17 de enero y salud HTTP 200. Sin envíos, importaciones ni publicación en producción. Pendiente revisión de los novios.
+
+## Música al abrir el sobre · 16/12/2026
+
+Mario Palma aportó el MP3 y confirmó el permiso de uso web y la actualización del [borrador de pruebas](https://app.netlify.com/projects/boda-md-pruebas-81/deploys/6b22d003d39dfe4c9ba7ecd6). RF-13 y DP-05 quedan actualizados. [Control de audio](movimiento-audio.md) con inicio al abrir, omisión silenciosa, bucle, pausa y reanudación. Sin dependencias ni migraciones nuevas.
+
+Pasaron `npm run check`, `npm test`, `npm run test:e2e` y `npm run test:private` con 199 pruebas y compilación. El primer recorrido esperó una sección de asistencia ausente en el caso sintético. Se corrigió el destino del desplazamiento y se repitieron las pruebas de navegador y la batería privada. Se verificó el MP3 contra el original. En Netlify se comprobó el control al abrir, pausar, reanudar y desplazarse. Pendiente revisión en teléfonos físicos y aprobación del cambio. Producción intacta.
+
+## 8.2 · Preparación de la salida solicitada el 16/12/2026
+
+Mario Palma aprobó los cambios con música y pidió pasar a producción. El CSV privado volvió a validar 47 grupos y 127 pases. Las 11 migraciones coinciden con la base de integración. Supabase mostró el proyecto productivo activo en el plan gratuito. La auditoría de npm registró 13 avisos moderados, ninguno alto ni crítico.
+
+Pasaron `node scripts/rehearse-recovery.mjs` con 150 respuestas sintéticas y reintentos y `node scripts/check-deployment.mjs` con HTTP 200 para el origen de prueba correcto y 503 para los dos casos de configuración incorrecta. Se preparó la separación de respaldos y pasó el ensayo local de custodia y generación del rol con un identificador ficticio. No acredita recuperación productiva. Pendientes la activación efectiva, el acceso administrativo, la carga, el piloto real y el acuse privado.
+
+## R6 · Autorización de Mario Palma del 16/12/2026
+
+Mario Palma aprobó expresamente las cuatro propuestas y confirmó la aprobación de los novios del borrador con música. Autoriza commit, push e integración en develop y main, producción gratuita con credenciales exclusivas y carga de 47 grupos con 127 pases tras verificar el sitio. La referencia de contenido es el borrador de música anterior. Registrar el SHA definitivo con el despliegue. Las pruebas físicas de iOS, Android, WhatsApp y accesibilidad quedan pendientes antes del reparto. El piloto real y el acuse de los novios requieren evidencia independiente.
+
+Netlify asignó mario-y-dorita-2027.netlify.app sin conectar el repositorio. Se mantienen el cierre exclusivo del 06/01/2027 a las 00:00 y la celebración del 16/01/2027 a las 18:30. Los enlaces vencen el 01/02/2027 a las 00:00 en Guatemala. Mario Palma asume administración, soporte y custodia de respaldos cifrados diarios a las 19:00. Revisar la conservación el 28/02/2027 sin eliminación automática.
+
 ## Cómo registrar una entrega
 
 Añade una entrada por subfase con su estado, rama, base, referencia revisada y entregables. Registra los criterios, comandos y resultados, las decisiones que cambian el alcance, los riesgos y la evidencia correspondiente. Para un RF verificado, indica versión, prueba, resultado y enlace a la evidencia. Registra la aprobación de Mario Palma con fecha y referencia antes de marcar el cierre.

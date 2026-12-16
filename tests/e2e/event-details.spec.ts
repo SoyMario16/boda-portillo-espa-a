@@ -42,7 +42,7 @@ test('el calendario ficticio es descargable y las acciones externas omiten el re
   const actual = await request.get('/api/calendar.ics')
   expect(actual.status()).toBe(200)
   const actualCalendar = await actual.text()
-  expect(actualCalendar).toContain('DTSTART:20270117T000000Z')
+  expect(actualCalendar).toContain('DTSTART:20270117T003000Z')
   expect(actualCalendar).toContain('LOCATION:Salón Los Abuelos')
   expect(actualCalendar).not.toContain('DTEND:')
   const download = await request.get('/__evento/boda.ics')

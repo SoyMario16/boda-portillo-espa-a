@@ -2,6 +2,12 @@
 
 Rama `feature/fase-6-3-asistencia` desde `develop` en `7b67de4`. Aprobada por Mario Palma el 14 de diciembre de 2026 para RF-05, RF-07, RF-08 y RF-18.
 
+## Responsables desde 8.2
+
+Mario Palma entrega personalmente a los novios el [CSV de invitaciones](entrega.md). Dorita España comunica a Mario Palma por privado el grupo, la decisión y el total recibido por WhatsApp. Mario Palma registra cada respuesta con su cuenta y atiende discrepancias siguiendo los pasos de esta guía.
+
+Para enviar el listado de confirmados, actualiza el panel y descarga el CSV del evento. Trabaja sobre una copia privada. Selecciona solo los confirmados, comprueba las revisiones pendientes y concilia grupos y asistentes con el panel. Conserva únicamente el nombre de presentación y los asistentes vigentes para los novios. Incluye la fecha de corte y avisa si hay casos en revisión. El filtro de pantalla no limita la descarga. Nunca adjuntes el lote de enlaces a este reporte.
+
 ## Acceso y revisión
 
 Inicia sesión en `/admin/login` con tu cuenta personal de administrador. Usa «Invitaciones y pases» para gestionar grupos y enlaces. En «Asistencia y reporte» puedes registrar respuestas, resolver discrepancias, consultar el historial y descargar el CSV. Las dos secciones comparten la sesión. Solo se admite el perfil admin del evento. [Permisos aprobados](adr/004-administrador-unico.md).

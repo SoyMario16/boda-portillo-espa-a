@@ -1,5 +1,11 @@
 # Recuperación y reversión · 8.1
 
+## Separación de respaldos en 8.2
+
+El ejecutor conserva pruebas como destino por defecto. Para producción, usar explícitamente `--production` después del modo del ejecutor y `-Production` en el instalador. La tarea, carpeta del perfil local, rol de lectura, origen de base y material de cifrado se separan por entorno. El ejecutor requiere el UUID del evento en `evento.txt` dentro de `Boda82-Produccion` bajo LocalAppData, y comprueba que sea el único evento y tenga el slug `mario-dorita-2027`.
+
+Tras autorizar la custodia, preparar una sola vez con `node scripts/backup-preview.mjs prepare --production`. Mantener la salida de `provision --production` en un canal privado porque contiene el verificador del rol. Validar el certificado raíz y los privilegios antes de ejecutar `backup --production` y `verify --production`. Comprobar la restauración aislada antes de instalar la tarea y repetir después de importar. Conservar aparte la clave de entrega del servidor. El respaldo de tablas no recupera contraseñas ni sesiones de Auth.
+
 ## Evidencia del 15/12/2026
 
 Con Docker y Supabase local en marcha, ejecutar `node scripts/rehearse-recovery.mjs`. El [ensayo](../scripts/rehearse-recovery.mjs) lee únicamente la definición del esquema Auth local. Inicia un clúster nuevo de PostgreSQL 17 en un contenedor sin red, con trabajo en memoria y sin montar los datos de la instalación. Usa roles de prueba y dos bases independientes.

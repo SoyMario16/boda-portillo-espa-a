@@ -1,6 +1,8 @@
 import { execFileSync } from 'node:child_process'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { createInvitationToken, hashInvitationToken } from '../../src/server/security/invitation-token'
+import { deliveryCsv, type Issued } from '../../src/components/admin/delivery'
+import { reconcile } from '../../scripts/validar-entrega'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { expect, test } from '@playwright/test'
@@ -130,6 +132,19 @@ test('comprueba membresía, evento, cambio de rol, revocación y cierre real de 
     const delivery = async () => (await admin(cookie, {action:'delivery'})).json()
     const initial = await delivery()
     expect(initial.issued.length).toBe(2)
+    expect(reconcile(source.csv, 2, 4, {
+      origin: site, general: deliveryCsv(initial.issued, true), issued: deliveryCsv(issued),
+    })).toEqual({ groups: 2, passes: 4, links: 2 })
+    for (const row of initial.issued as Issued[]) {
+      const page = await invoke(new Request(row.url), { ip: '192.0.2.64' })
+      expect(page.status).toBe(200)
+      const html = await page.text()
+      const head = html.split('</head>')[0]
+      expect(head.includes('property="og:title" content="Invitación de boda"')).toBe(true)
+      expect([row.name, '/i/', new URL(row.url).pathname.slice(3)].some(v => head.includes(v))).toBe(false)
+      expect(html.includes('>' + row.name + '</h2>')).toBe(true)
+      expect(html.includes(row.passes === 1 ? 'Hemos reservado 1 espacio para ti.' : 'Hemos reservado 3 espacios para ti.')).toBe(true)
+    }
     expect(initial.issued.every((row: {url:string}) => issued.some((i: {url:string}) => i.url === row.url))).toBe(true)
     const before = await (await admin(cookie)).json()
     expect(before.groups).toHaveLength(2)

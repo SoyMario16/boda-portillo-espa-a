@@ -4,11 +4,12 @@ import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
-const ref = 'bmeleomfeipmhgmwrohv'
+const production = process.argv[3] === '--production'
+const ref = production ? 'ysnrpbwvjanzkuvevaat' : 'bmeleomfeipmhgmwrohv'
 const image = 'public.ecr.aws/supabase/postgres:17.12.0.006'
-const account = 'boda_backup81'
-const host = 'aws-0-us-west-2.pooler.supabase.com'
-const event = '00000000-0000-4000-8000-000000000081'
+const account = production ? 'boda_backup82' : 'boda_backup81'
+const host = production ? 'aws-2-us-east-1.pooler.supabase.com' : 'aws-0-us-west-2.pooler.supabase.com'
+const slug = production ? 'mario-dorita-2027' : 'revision-81'
 const tables = ['public.events', 'public.invitations', 'public.rsvps', 'public.rsvp_history',
   'public.event_admins', 'public.rsvp_reviews', 'public.invitation_operations',
   'wedding_private.invitation_access_limits', 'wedding_private.delivery_secrets']
@@ -56,12 +57,12 @@ function verifier(password) {
   return 'SCRAM-SHA-256$4096:' + b64(salt) + '$' + b64(stored) + ':' + b64(mac('Server Key'))
 }
 
-function setupSql(password) {
+function setupSql(password, event) {
   return `begin;
 do $$ begin
   if (select count(*) from public.events) <> 1 or not exists
-    (select from public.events where id='${event}' and slug='revision-81')
-    then raise exception 'wrong preview'; end if;
+    (select from public.events where id='${event}' and slug='${slug}')
+    then raise exception 'wrong event'; end if;
 end $$;
 create role ${account} login noinherit nosuperuser nocreatedb nocreaterole noreplication nobypassrls
   connection limit 2 password '${verifier(password)}';
@@ -76,7 +77,7 @@ commit;`
 
 const docker = (args, input, stage) => run(join(process.env.ProgramFiles,'Docker/Docker/resources/bin/docker.exe'),args,input,stage)
 const containerArgs = ['run','--rm','--pull=never','-i','--user','postgres','--tmpfs','/work:rw,mode=1777']
-function snapshot(password, ca) {
+function snapshot(password, ca, event) {
   if (new X509Certificate(ca).fingerprint256 !== '80:70:25:AD:50:D4:ED:21:9D:2C:9C:7D:29:9C:00:4F:82:4E:B0:0C:F7:F6:5A:FE:F6:07:D0:7B:72:E6:CA:FA') throw Error('CA inesperada')
   const sql = `begin isolation level repeatable read read only;
 set local statement_timeout='40s';
@@ -95,11 +96,11 @@ read -r pass; printf %s "$pass" >/work/pgpass; unset pass
 export PGPASSFILE=/work/pgpass PGSSLMODE=verify-full PGSSLROOTCERT=/work/ca PGCONNECT_TIMEOUT=12
 exec psql -XqAtw -v ON_ERROR_STOP=1 -h ${host} -p 5432 -U ${account}.${ref} -d postgres`
   const input = b64(ca) + '\n' + host + ':5432:postgres:' + account + '.' + ref + ':' + password + '\n' + sql
-  const raw = docker([...containerArgs,'--entrypoint','sh',image,'-c',cmd], input, 'No se pudo leer la base de pruebas')
+  const raw = docker([...containerArgs,'--entrypoint','sh',image,'-c',cmd], input, 'No se pudo leer la base de datos')
   const data = JSON.parse(raw)
   const events = data.rows['public.events']
   if (!data.safe || data.role !== account || data.readonly !== 'on' || events.length !== 1 ||
-      events[0].id !== event || events[0].slug !== 'revision-81') throw Error('Destino o privilegios inesperados')
+      events[0].id !== event || events[0].slug !== slug) throw Error('Destino o privilegios inesperados')
   return data
 }
 
@@ -140,7 +141,10 @@ exec psql -XqAt -v ON_ERROR_STOP=1 -d postgres`
 }
 
 function main(mode) {
-  const dir = join(process.env.LOCALAPPDATA,'Boda81-Pruebas')
+  if (process.argv.length > 3 && (!production || process.argv.length !== 4)) throw Error('Destino desconocido')
+  const dir = join(process.env.LOCALAPPDATA, production ? 'Boda82-Produccion' : 'Boda81-Pruebas')
+  const event = production ? read(join(dir,'evento.txt'),'utf8').trim() : '00000000-0000-4000-8000-000000000081'
+  if (!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(event)) throw Error('Identificador de evento incorrecto')
   const vault = join(dir,'custodia.dpapi')
   const copies = join(dir,'copias')
   const config = join(dir,'estructura.json')
@@ -160,7 +164,7 @@ function main(mode) {
     return
   }
   const {password,key} = JSON.parse(dpapi(read(vault),'Unprotect'))
-  if (mode === 'provision') return process.stdout.write(setupSql(password))
+  if (mode === 'provision') return process.stdout.write(setupSql(password,event))
   const secret = Buffer.from(key,'base64')
   const verify = file => restore(JSON.parse(openBackup(read(file),secret)))
   if (mode === 'verify') {
@@ -170,7 +174,7 @@ function main(mode) {
   }
   if (mode !== 'backup') throw Error('Use prepare, provision, backup o verify')
   const structure = JSON.parse(read(config))
-  const data = snapshot(password,read(join(dir,'root.crt')))
+  const data = snapshot(password,read(join(dir,'root.crt')),event)
   if (JSON.stringify(data.versions) !== JSON.stringify(structure.versions)) throw Error('Migraciones distintas. Revisar estructura.')
   const date = new Date().toISOString()
   const dest = join(copies,date.replaceAll(':','-') + '.gcm')

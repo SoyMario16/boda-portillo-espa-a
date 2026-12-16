@@ -13,7 +13,7 @@ export interface EventDetails {
   farewell?: string
 }
 
-const startsAt = '2027-01-17T00:00:00Z'
+const startsAt = '2027-01-17T00:30:00Z'
 const venue: EventVenue = {
   name: 'Salón Los Abuelos',
   address: 'Aldea Atulapa, Esquipulas',

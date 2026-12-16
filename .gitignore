@@ -11,3 +11,9 @@ test-results/
 .env
 .env.*
 !.env.example
+
+# Descargas privadas y lista de trabajo. Guardarlas fuera del repositorio.
+invitaciones-y-pases*.csv
+entrega-privada*.csv
+asistencia*.csv
+lista-aprobada*.csv

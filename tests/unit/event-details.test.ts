@@ -22,7 +22,7 @@ describe('Fechas de evento', () => {
   it('presenta la hora local y pasa de un día a 23:59:59', () => {
     expect(invitationTime('2030-02-03T06:00:00Z')).toBe('12:00 a. m.')
     expect(invitationTime('2030-02-03T18:00:00Z')).toBe('12:00 p. m.')
-    expect(invitationTime(eventDetails.calendar.startsAt)).toBe('6:00 p. m.')
+    expect(invitationTime(eventDetails.calendar.startsAt)).toBe('6:30 p. m.')
     expect(invitationTime(undefined)).toBeNull()
     expect(remainingTime(86400000, 0).days).toBe(1)
     expect(remainingTime(86400000, 1000)).toEqual({ total: 86399, days: 0, hours: 23, minutes: 59, seconds: 59 })
